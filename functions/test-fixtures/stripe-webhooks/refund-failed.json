@@ -1,0 +1,15 @@
+{
+  "id": "evt_test_refund_failure_1",
+  "type": "refund.failed",
+  "created": 1784646180,
+  "data": {
+    "object": {
+      "id": "re_test_partial_2",
+      "created": 1784646150,
+      "status": "failed",
+      "amount": 1500,
+      "currency": "aud",
+      "payment_intent": "pi_test_capture_1"
+    }
+  }
+}

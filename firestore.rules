@@ -1,0 +1,97 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{adminId} {
+      allow read: if isSignedIn() && request.auth.uid == adminId;
+      allow write: if false;
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // SMS jobs are created and changed only by trusted Cloud Functions. Admins can
+    // read them for the dispatch dashboard; the Android gateway uses callable
+    // functions so it never needs direct write access.
+    match /smsJobs/{jobId} {
+      allow read: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /bookingStatuses/{bookingId} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    match /websiteContent/{contentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      // Fare settings are written through the authenticated updateFareSettings
+      // callable so validation cannot be bypassed by a direct client write.
+      allow write: if false;
+    }
+
+    match /stripeEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    // Analytics is written only by trusted Functions and exposed to admins only
+    // through permission-filtered callable reports. Raw identifiers, activity,
+    // rollups, operational events, limits, and health data are never client-readable.
+    match /analyticsBatches/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsEventKeys/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsEvents/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsSessions/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsContributions/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsRollups/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsOperationalEvents/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsOperationalRollups/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsPendingAttribution/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsIngestionAttempts/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsRateLimits/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsReconciliationRuns/{document=**} {
+      allow read, write: if false;
+    }
+    match /analyticsSystem/{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

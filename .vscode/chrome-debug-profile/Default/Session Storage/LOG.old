@@ -1,0 +1,8 @@
+2026/08/04-00:53:48.387 33f8 Reusing MANIFEST D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\Session Storage/MANIFEST-000001
+2026/08/04-00:53:48.389 33f8 Recovering log #3
+2026/08/04-00:53:48.404 33f8 (ignoring error) D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\Session Storage/000003.log: dropping 32761 bytes; Corruption: missing start of fragmented record(1)
+2026/08/04-00:53:48.404 33f8 (ignoring error) D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\Session Storage/000003.log: dropping 4483 bytes; Corruption: missing start of fragmented record(2)
+2026/08/04-00:53:48.408 33f8 Reusing old log D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\Session Storage/000003.log 
+2026/08/04-00:59:46.674 31d8 Level-0 table #5: started
+2026/08/04-00:59:46.718 31d8 Level-0 table #5: 28966 bytes OK
+2026/08/04-00:59:46.837 31d8 Delete type=0 #3

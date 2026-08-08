@@ -1,0 +1,64 @@
+"use client";
+
+import { CarTaxiFront, Phone } from "lucide-react";
+import { businessInfo } from "@/features/company-content/business-info";
+import { trackContactConversion } from "@/lib/google-ads";
+import { trackWebsiteCallClick } from "@/features/analytics/client";
+
+const navItems = [
+  { label: "Book", href: "#book" },
+  { label: "Services", href: "#services" },
+  { label: "How it Works", href: "#how-it-works" },
+  { label: "Contact", href: "#contact" },
+];
+
+export function Header() {
+  function handleCall() {
+    trackContactConversion();
+    trackWebsiteCallClick();
+  }
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur">
+      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <a
+          href="#book"
+          className="flex min-w-0 items-center gap-2 rounded-md text-left transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:gap-3"
+          aria-label={`${businessInfo.name} — go to booking`}
+        >
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-navy text-gold">
+            <CarTaxiFront className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold text-navy sm:text-base">{businessInfo.name}</p>
+            <p className="hidden truncate text-xs font-medium text-slate-500 sm:block">
+              Sydney taxi booking requests
+            </p>
+          </div>
+        </a>
+
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="inline-flex h-9 items-center justify-center rounded-md px-3 text-sm font-semibold text-navy transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <a
+          href={`tel:${businessInfo.phone}`}
+          onClick={handleCall}
+          aria-label={`Call ${businessInfo.phoneDisplay}`}
+          className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md bg-navy px-3 text-sm font-semibold text-white transition-colors hover:bg-[#073B70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:px-4"
+        >
+          <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="whitespace-nowrap">{businessInfo.phoneDisplay}</span>
+        </a>
+      </div>
+    </header>
+  );
+}

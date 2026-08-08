@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-navy: #002d58;
+  --accent-gold: #facc15;
+  --background-light: #f8f9fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+/* iOS Safari paints the rubber-band overscroll (bounce past the page end) with the
+   root <html> background. Keep this matched to the navy footer (CompanyFooter is
+   bg-navy) so over-scrolling past the end of the page doesn't reveal a white blank
+   band. Do not remove this — see memory: ios-overscroll-root-background. */
+html {
+  background-color: var(--primary-navy);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-call-pulse {
+    animation: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--background-light);
+  color: #102033;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  input,
+  textarea,
+  select,
+  input[class],
+  textarea[class],
+  select[class] {
+    font-size: 16px;
+  }
+}
+
+.map-grid {
+  background-image:
+    linear-gradient(rgba(0, 45, 88, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 45, 88, 0.07) 1px, transparent 1px),
+    radial-gradient(circle at 28% 34%, rgba(250, 204, 21, 0.18), transparent 20%),
+    radial-gradient(circle at 74% 62%, rgba(49, 143, 119, 0.18), transparent 22%),
+    linear-gradient(135deg, #e8eef3 0%, #f9fbfc 46%, #dce9e5 100%);
+  background-size:
+    46px 46px,
+    46px 46px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+}
+
+.legal-copy h2 {
+  color: var(--primary-navy);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.legal-copy p {
+  margin-top: 0.75rem;
+  line-height: 1.75;
+}
+
+.legal-copy a {
+  color: var(--primary-navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal-copy ul {
+  margin-top: 0.75rem;
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.legal-copy li {
+  margin-top: 0.5rem;
+  line-height: 1.65;
+}
+
+.legal-copy dl {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.legal-copy dl > div {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  background: #f8fafc;
+  padding: 0.75rem;
+}
+
+.legal-copy dt {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.legal-copy dd {
+  margin-top: 0.25rem;
+  color: var(--primary-navy);
+  font-weight: 700;
+}

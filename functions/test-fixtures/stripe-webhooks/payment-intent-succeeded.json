@@ -1,0 +1,14 @@
+{
+  "id": "evt_test_capture_1",
+  "type": "payment_intent.succeeded",
+  "created": 1784646000,
+  "data": {
+    "object": {
+      "id": "pi_test_capture_1",
+      "status": "succeeded",
+      "amount_received": 6400,
+      "currency": "aud",
+      "metadata": { "bookingId": "booking-test-1" }
+    }
+  }
+}

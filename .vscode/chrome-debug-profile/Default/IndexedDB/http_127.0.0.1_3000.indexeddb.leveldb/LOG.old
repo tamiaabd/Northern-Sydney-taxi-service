@@ -1,0 +1,4 @@
+2026/08/04-01:39:43.652 9a38 Reusing MANIFEST D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/MANIFEST-000001
+2026/08/04-01:39:43.653 9a38 Recovering log #214
+2026/08/04-01:39:43.653 9a38 Reusing old log D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/000214.log 
+2026/08/04-01:39:43.906 9e5c Manual compaction at level-0 from '\x00N\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00O\x00\x00\x00' @ 0 : 0; will stop at (end)

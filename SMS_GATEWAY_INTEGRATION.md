@@ -1,0 +1,34 @@
+# Android SMS Gateway connection
+
+The website and Android app must use the **same Firebase project** and the same Firebase Authentication email/password account. The account must also have a document at `admins/{uid}` in Firestore, exactly like the website administrator.
+
+## Callable Functions
+
+Use the Firebase Functions region `us-central1` (or the value of `NEXT_PUBLIC_FIREBASE_FUNCTIONS_REGION`). The Android app must call these Firebase **callable** functions while signed in:
+
+| Function | Request | Result / use |
+| --- | --- | --- |
+| `claimNextSmsJob` | `{}` | Returns `{ job: null }` or `{ job: { id, phone, message, type, bookingId } }`. Call every 10-20 seconds while gateway mode is active. |
+| `reportSmsJob` | `{ jobId, status: "sent" }` | Call after Android reports the SMS was sent to the carrier. |
+| `reportSmsJob` | `{ jobId, status: "failed", errorMessage }` | Call if Android cannot send the SMS. |
+
+The app must use Android's SIM SMS API after claiming a job. Do not use the Messaging app UI. A job is marked `sending` before it is returned, so report the result for every claimed job.
+
+## Website functions
+
+- `createManualSmsJob({ phone, message })` creates an SMS from the website admin page.
+- `retrySmsJob({ jobId })` moves a failed or stuck job back to `pending`.
+- A booking confirmation job is created automatically in the same database transaction as every new booking.
+
+All functions reject users who are not present in Firestore's `admins` collection. SMS jobs cannot be created or altered directly from a browser or the Android app; only the protected functions can do that.
+
+## Deploy
+
+Deploy the website and backend together after checking the environment values:
+
+```powershell
+npm run build
+firebase deploy --only functions,firestore:rules,firestore:indexes,hosting
+```
+
+After deployment, log in on the Android phone with the same admin email/password, grant SMS permission, enable Gateway mode, and submit a manual SMS from `/admin` → **SMS**.

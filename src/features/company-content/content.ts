@@ -1,0 +1,963 @@
+import { businessInfo } from "@/features/company-content/business-info";
+
+export const COMPANY_CONTENT_COLLECTION = "websiteContent";
+export const COMPANY_CONTENT_DOCUMENT_ID = "main";
+
+export type CompanyWebsiteSection = "top" | "services" | "articles";
+
+export type ServiceIcon =
+  | "airport"
+  | "fare"
+  | "route"
+  | "dispatch"
+  | "passengers"
+  | "local"
+  | "maxi"
+  | "accessible"
+  | "corporate";
+export type ProcessIcon = "route" | "calendar" | "check";
+export type CompanyLegalPageKey =
+  | "about"
+  | "privacy"
+  | "terms"
+  | "fare"
+  | "payment"
+  | "cookies"
+  | "refund"
+  | "cancellation"
+  | "driverBehaviour";
+
+export interface CompanyHeroContent {
+  eyebrow: string;
+  title: string;
+  description: string;
+  primaryActionLabel: string;
+  secondaryActionLabel: string;
+}
+
+export interface CompanyInfoRow {
+  id: string;
+  label: string;
+  value: string;
+}
+
+export interface CompanySectionIntro {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export interface CompanyService {
+  id: string;
+  title: string;
+  eyebrow: string;
+  description: string;
+  metric: string;
+  icon: ServiceIcon;
+  published: boolean;
+}
+
+export interface CompanyProcessStep {
+  id: string;
+  label: string;
+  title: string;
+  text: string;
+  icon: ProcessIcon;
+}
+
+export interface CompanyArticle {
+  id: string;
+  title: string;
+  category: string;
+  date: string;
+  readTime: string;
+  excerpt: string;
+  body: string;
+  published: boolean;
+}
+
+export interface EditableContentSection {
+  id: string;
+  heading: string;
+  body: string;
+}
+
+export interface EditablePageContent {
+  title: string;
+  eyebrow: string;
+  updated: string;
+  imageUrl: string;
+  imageAlt: string;
+  sections: EditableContentSection[];
+}
+
+export interface CompanyWebsiteContent {
+  hero: CompanyHeroContent;
+  infoRows: CompanyInfoRow[];
+  servicesIntro: CompanySectionIntro;
+  services: CompanyService[];
+  processSteps: CompanyProcessStep[];
+  articlesIntro: CompanySectionIntro;
+  articles: CompanyArticle[];
+  footerText: string;
+}
+
+export interface CompanyContent {
+  website: CompanyWebsiteContent;
+  pages: Record<CompanyLegalPageKey, EditablePageContent>;
+}
+
+const serviceIconValues: ServiceIcon[] = [
+  "airport",
+  "fare",
+  "route",
+  "dispatch",
+  "passengers",
+  "local",
+  "maxi",
+  "accessible",
+  "corporate",
+];
+
+const processIconValues: ProcessIcon[] = ["route", "calendar", "check"];
+
+function joinPresent(values: Array<string | null>, separator = "\n") {
+  return values.filter((value): value is string => Boolean(value)).join(separator);
+}
+
+const businessDetailsSummary = joinPresent(
+  [
+    businessInfo.name,
+    businessInfo.operator ? `operated by ${businessInfo.operator}` : null,
+    businessInfo.abn ? `ABN ${businessInfo.abn}` : null,
+    `${businessInfo.bspLicenceStatement}, BSP Licence No: ${businessInfo.bspLicenceNumber}`,
+    businessInfo.address,
+  ],
+  ", ",
+);
+
+const businessDetailsBody = joinPresent([
+  `Business name: ${businessInfo.name}`,
+  businessInfo.operator ? `Operated by: ${businessInfo.operator}` : null,
+  businessInfo.abn ? `ABN: ${businessInfo.abn}` : null,
+  businessInfo.bspLicenceStatement,
+  `BSP Licence No: ${businessInfo.bspLicenceNumber}`,
+  `Address: ${businessInfo.address}`,
+  `Service area: ${businessInfo.serviceArea}`,
+]);
+
+export const defaultCompanyContent: CompanyContent = {
+  website: {
+    hero: {
+      eyebrow: businessInfo.name,
+      title: "Book a cab for Sydney pickups, airport trips, and planned rides",
+      description:
+        "Choose your pickup and destination, add passenger details, and send the job through for confirmation.",
+      primaryActionLabel: "Book a Taxi",
+      secondaryActionLabel: "Booking notes",
+    },
+    infoRows: [
+      {
+        id: "service-area",
+        label: "Service area",
+        value: "Sydney metro and airport trips",
+      },
+      {
+        id: "availability",
+        label: "Availability",
+        value: "Booking requests can be sent anytime; dispatch confirmation depends on availability",
+      },
+      {
+        id: "flow",
+        label: "Flow",
+        value: "Route, fare, contact, confirmation",
+      },
+    ],
+    servicesIntro: {
+      eyebrow: "Our services",
+      title: "Sydney taxi services we cover",
+      description:
+        "Airport, local, maxi, wheelchair-accessible, and pre-booked corporate taxi booking requests across Sydney.",
+    },
+    services: [
+      {
+        id: "airport-taxi",
+        title: "Airport Taxi",
+        eyebrow: "Airport trips",
+        description:
+          "Pickups and drop-offs for Sydney Airport terminals. Add your flight time and pickup point when you book.",
+        metric: "Domestic & international",
+        icon: "airport",
+        published: true,
+      },
+      {
+        id: "local-taxi",
+        title: "Local Taxi",
+        eyebrow: "Point to point",
+        description:
+          "Everyday Sydney trips — home, work, appointments, and nights out — with a clear fare estimate up front.",
+        metric: "Across Sydney metro",
+        icon: "local",
+        published: true,
+      },
+      {
+        id: "maxi-taxi",
+        title: "Maxi Taxi",
+        eyebrow: "Groups & luggage",
+        description:
+          "Larger vehicles for groups, families, and extra luggage. Request up to 11 seats for bigger parties.",
+        metric: "Up to 11 seats",
+        icon: "maxi",
+        published: true,
+      },
+      {
+        id: "wheelchair-accessible-taxi",
+        title: "Wheelchair Accessible Taxi",
+        eyebrow: "Accessible travel",
+        description:
+          "Wheelchair-accessible taxi requests for passengers who need step-free, ramp-equipped vehicles.",
+        metric: "Request on booking",
+        icon: "accessible",
+        published: true,
+      },
+      {
+        id: "corporate-prebooked-taxi",
+        title: "Corporate / Pre-booked Taxi",
+        eyebrow: "Plan ahead",
+        description:
+          "Book ahead for meetings, events, and early departures so a vehicle is arranged for your pickup time.",
+        metric: "Book for later",
+        icon: "corporate",
+        published: true,
+      },
+    ],
+    processSteps: [
+      {
+        id: "enter-pickup-destination",
+        icon: "route",
+        label: "1",
+        title: "Enter pickup & destination",
+        text: "Type your pickup and destination addresses to get a clear fare estimate.",
+      },
+      {
+        id: "choose-vehicle",
+        icon: "calendar",
+        label: "2",
+        title: "Choose vehicle & details",
+        text: "Pick the vehicle, timing, passengers, and add any notes for the driver.",
+      },
+      {
+        id: "submit-or-call",
+        icon: "check",
+        label: "3",
+        title: "Submit request or call",
+        text: "Send the booking request online, or call us to confirm your trip.",
+      },
+    ],
+    articlesIntro: {
+      eyebrow: "Planning",
+      title: "Plain booking notes",
+      description: "",
+    },
+    articles: [
+      {
+        id: "airport-pickup-details",
+        title: "Airport pickup details that help",
+        category: "Airport",
+        date: "2026-05-20",
+        readTime: "2 min read",
+        excerpt: "Put the terminal, flight time, and pickup point in the booking notes.",
+        body:
+          "For airport pickups, include the terminal, flight time, passenger count, and luggage details. These are the details that usually affect the vehicle and pickup timing.\n\nFor early departures, choose a pickup time that leaves room for traffic, check-in, and security. A short note with the pickup point is enough.",
+        published: true,
+      },
+      {
+        id: "using-fixed-fare",
+        title: "Using a fixed fare",
+        category: "Fare",
+        date: "2026-05-20",
+        readTime: "2 min read",
+        excerpt: "Fixed fares apply to the selected route and options.",
+        body:
+          "A fixed fare is based on the pickup, destination, vehicle type, passenger count, baby seat choice, and pickup time selected before the request is sent.\n\nIf any of those details change, dispatch may provide a new fare before continuing.",
+        published: true,
+      },
+      {
+        id: "driver-notes",
+        title: "Driver notes to include",
+        category: "Notes",
+        date: "2026-05-20",
+        readTime: "2 min read",
+        excerpt: "Short notes are easier to use while a driver is on the way.",
+        body:
+          "Good instructions mention the entrance, landmark, gate, or reception point. Keep notes specific and easy to scan.\n\nDo not put payment or contact details in the driver notes. The booking form already has fields for those.",
+        published: true,
+      },
+    ],
+    footerText:
+      "A Sydney taxi booking and dispatch service — you book online or by phone and we arrange a licensed driver for local trips, airport transfers, advance bookings, and passenger requests.",
+  },
+  pages: {
+    about: {
+      title: "About us",
+      eyebrow: businessInfo.name,
+      updated: "",
+      imageUrl: "",
+      imageAlt: `${businessInfo.name} service`,
+      sections: [
+        {
+          id: "about-business",
+          heading: `About ${businessInfo.name}`,
+          body:
+            `${businessInfo.name} is a Sydney taxi booking and dispatch service. You book online or by phone, we arrange a licensed driver or operator, and the driver provides your ride — we are the booking service, not the vehicle operator on the road.\n\n` +
+            `${businessInfo.name} takes booking requests for Sydney pickups, airport transfers, group travel, wheelchair-accessible cab requests where available, baby seat requests, and point-to-point trips.\n\n` +
+            "The booking form collects the trip details needed to quote and confirm the ride. If a booking is urgent or needs a change, call us directly.",
+        },
+        {
+          id: "business-details",
+          heading: "Business details",
+          body: businessDetailsBody,
+        },
+        {
+          id: "contact",
+          heading: "Contact",
+          body:
+            "For urgent bookings or changes, call us. For privacy, booking, or general questions, email us and include your booking reference if you have one.",
+        },
+      ],
+    },
+    privacy: {
+      title: "Privacy policy",
+      eyebrow: "Privacy",
+      updated: "21 July 2026",
+      imageUrl: "",
+      imageAlt: "",
+      sections: [
+        {
+          id: "who-we-are",
+          heading: "Who we are",
+          body:
+            `This Privacy policy explains how ${businessInfo.name} handles personal information for taxi booking, contact, payment, support, advertising, and website operations.\n\n` +
+            `Business details: ${businessDetailsSummary}. Privacy contact: ${businessInfo.email}.`,
+        },
+        {
+          id: "collection-statement",
+          heading: "Collection statement",
+          body:
+            `We collect the personal information you enter because it is reasonably needed to quote, arrange, manage, and support your booking. If required booking details are not provided, we may be unable to calculate a route, provide a fare, contact you, or send the request to dispatch.\n\n` +
+            `Your booking information may be disclosed to dispatch staff, the assigned driver or operator, Stripe, Firebase, Google Maps Platform, communications providers, and advisers or authorities where reasonably required. Privacy enquiries may be sent to ${businessInfo.email}.`,
+        },
+        {
+          id: "information-we-collect",
+          heading: "Information we collect",
+          body:
+            "We may collect and hold the following information when you use the website:\n\n" +
+            "- Passenger name, phone number, country code, and booking reference.\n" +
+            "- Pickup, destination, route distance, route duration, and booking time.\n" +
+            "- Vehicle, passenger count, baby seat, full-vehicle, payment, and driver-note details.\n" +
+            "- Contact messages, support requests, cancellation requests, and privacy enquiries.\n" +
+            "- Technical data such as browser, device, IP address, cookies, and similar identifiers.\n" +
+            "- Airport terminal and direction selections, calculated fare components, minimum-fare and night-pricing adjustments, and the pricing settings used for a confirmed booking.\n" +
+            "- Payment status and Stripe payment identifiers. We do not store full card numbers.\n" +
+            "- Your versioned choices for website analytics and advertising measurement stored in your browser.\n" +
+            "- With Website analytics consent, a random pseudonymous session identifier and fixed categories for website activity, taxi-booking progress, traffic source, campaign status, and landing page. Analytics never includes form values, addresses, names, phone numbers, email addresses, notes, full URLs, query strings, click IDs, or payment details.",
+        },
+        {
+          id: "how-we-collect",
+          heading: "How we collect information",
+          body:
+            "We collect information directly from you when you complete booking forms, use contact links, call or email us, allow browser location access, or complete secure Stripe checkout. Draft booking details such as pickup, destination, contact details, driver notes, and booking status may be temporarily stored in your browser so the booking flow can continue if the page is refreshed. We also collect limited technical information through Firebase, Google Maps, Google Ads, and similar website services.",
+        },
+        {
+          id: "why-we-use",
+          heading: "Why we use information",
+          body:
+            "We use personal information to:\n\n" +
+            "- create, review, dispatch, manage, cancel, and complete bookings;\n" +
+            "- calculate route distance and fare estimates;\n" +
+            "- contact passengers about bookings and support requests;\n" +
+            "- process online card authorization and payment capture through Stripe;\n" +
+            "- keep records for business, tax, fraud prevention, safety, and dispute handling;\n" +
+            "- measure consented website and taxi-booking use, understand funnel drop-off, and improve the service;\n" +
+            "- measure website contact conversions and improve advertising performance when the relevant advertising choice permits it.",
+        },
+        {
+          id: "booking-communications",
+          heading: "Booking communications",
+          body:
+            "By providing a phone number or email address, you ask us to use it for transactional communications needed to quote, dispatch, confirm, update, cancel, support, or complete the booking. These may include calls, SMS messages, and emails from the booking service, dispatch, an assigned driver or operator, or a communications provider acting for us.\n\nDriver contact and arrival times depend on safety, traffic, and operational conditions and are not guaranteed. Booking contact details are not used for unrelated marketing messages unless separate consent is obtained.",
+        },
+        {
+          id: "providers",
+          heading: "Service providers and disclosures",
+          body:
+            "We may disclose information to drivers, dispatch staff, payment processors, hosting and database providers, map and route providers, advertising providers, professional advisers, and regulators where required by law.\n\n" +
+            "The website uses Firebase for hosting, functions, authentication, and Firestore database services. It uses Stripe for secure online checkout, manual card authorization, and payment capture. It uses Google Maps Platform for maps, places, route, geocoding, and distance services.",
+        },
+        {
+          id: "google-maps",
+          heading: "Google Maps",
+          body:
+            "The website includes Google Maps features and content. Your use of Google Maps features is subject to the Google Maps/Google Earth Additional Terms of Service and the Google Privacy Policy. Location, place, route, and device information may be processed by Google when Maps features are used.",
+        },
+        {
+          id: "google-ads",
+          heading: "Google Ads, cookies, and identifiers",
+          body:
+            "We use Google Ads conversion tracking to measure contact actions such as telephone or email link selections. We do not intentionally send names, phone numbers, email addresses, pickup addresses, destinations, driver notes, or booking references to Google Ads as conversion data.\n\n" +
+            "Website analytics and Advertising measurement are separate choices. Google Consent Mode is set to denied before a visitor makes a choice. If optional choices are rejected, Google storage remains denied, although Advanced Consent Mode may send limited cookieless signals. Analytics-only consent grants analytics storage while advertising storage, advertising user data, and advertising personalisation remain denied. Accept all grants the supported signals.\n\n" +
+            "You can change your choice at any time using Cookie settings in the website footer. Learn how Google processes information from sites using Google services at https://business.safety.google/privacy/ and manage personalised advertising at https://adssettings.google.com/.",
+        },
+        {
+          id: "analytics-measurement",
+          heading: "First-party website analytics",
+          body:
+            "Website analytics is optional and begins only after you consent. The website then creates a cryptographically random pseudonymous session identifier in session storage. It rotates after 30 minutes of inactivity and is cleared when consent is revoked. Safe queued events are also cleared and are not replayed after revocation.\n\n" +
+            "We retain consented event-level analytics, pseudonymous contributions, ingestion attempts, and recent activity for up to 90 days. We retain only fixed categories such as Google Ads, Google Organic, Direct, Referral, Other, and fixed landing-page categories. We do not retain the underlying referrer URL, URL path, query string, advertising click ID, search term, arbitrary campaign text, or any booking-form value in analytics. Authoritative booking and payment records follow their separate business and legal retention requirements.",
+        },
+        {
+          id: "cookies-local-storage",
+          heading: "Cookies and browser storage",
+          body:
+            "The website uses necessary browser storage to retain an unfinished booking and your versioned consent choices. If Website analytics is enabled, approved session storage holds the random analytics session and safe pending event queue. Advertising measurement is optional and can be disabled independently; selecting it enables its required analytics dependency. See the Cookie policy for categories, retention, revocation, and Advanced Consent Mode details.",
+        },
+        {
+          id: "security",
+          heading: "Security, retention, and deletion",
+          body:
+            "We use reasonable technical and organisational measures to protect personal information. No online system is completely secure, but access to booking records is limited and full card details are handled by Stripe rather than stored on this website.\n\n" +
+            "We keep consented event-level analytics for up to 90 days. Booking, contact, payment status, and support records follow separate retention periods for business, tax, dispute, safety, legal, and fraud prevention purposes. You may request deletion, but some authoritative records may need to be retained where legally or operationally required.",
+        },
+        {
+          id: "access",
+          heading: "Access, correction, and complaints",
+          body:
+            `You may request access to, correction of, or deletion of personal information we hold about you by emailing ${businessInfo.email}. Include your name, phone number, and booking reference if available.\n\n` +
+            "If you have a privacy complaint, email us first so we can review and respond. If you are not satisfied, you may contact the Office of the Australian Information Commissioner.",
+        },
+        {
+          id: "payment-policy",
+          heading: "Payment policy",
+          body:
+            "Fare estimates are calculated from the route, distance, vehicle/service selection, and fixed-price choice shown in the booking flow. The server recalculates distance and fare before a booking is created.\n\n" +
+            "If you choose online payment, your card may be authorized through Stripe before dispatch and is intended to be captured only when the ride is marked completed. If you choose pay to driver, the fare is paid directly to the driver or operator at the end of the trip.\n\n" +
+            "When a fixed fare is confirmed for the selected route, vehicle/service, passenger count, baby seat choice, and pickup time, we do not add a separate website booking charge on top of it. Additional charges may apply for tolls, airport fees, baby seat, waiting time, or changes requested after confirmation.",
+        },
+        {
+          id: "cancellation-policy",
+          heading: "Cancellation policy",
+          body:
+            "You can cancel an eligible booking from the booking status screen until the ride is marked completed. Please cancel as early as possible so the vehicle can be reassigned. The cancellation option is not shown after a booking is completed, cancelled, or rejected.\n\n" +
+            "There is no website cancellation fee in this booking flow unless clearly stated at the time of booking. Driver or operator terms may apply for late cancellations or no-shows. Dispatch may also cancel a request where it cannot be fulfilled, details are incomplete, the requested service is unavailable, payment cannot be authorized, or there are safety or operational concerns.",
+        },
+        {
+          id: "refund-policy",
+          heading: "Refund policy",
+          body:
+            "If an online card authorization has not been captured, we will request release or cancellation of that authorization through Stripe. The time it takes for a released authorization to disappear from your card or bank account depends on your card issuer or bank.\n\n" +
+            "Pay-to-driver fares are settled directly with the driver or operator, so any pay-to-driver refund or adjustment is handled with them. If a valid duplicate or incorrect website charge occurs, contact us with your booking reference and we will review it and refund where the charge is found to be valid.",
+        },
+      ],
+    },
+    terms: {
+      title: "Terms and conditions",
+      eyebrow: "Terms",
+      updated: "21 July 2026",
+      imageUrl: "",
+      imageAlt: "",
+      sections: [
+        {
+          id: "business-details",
+          heading: "Business details",
+          body: `These terms apply to bookings and website use for ${businessDetailsSummary}. Contact us at ${businessInfo.email} or ${businessInfo.phone}.`,
+        },
+        {
+          id: "bookings",
+          heading: "Bookings",
+          body:
+            "A booking request is not guaranteed until dispatch has reviewed and accepted it. We may contact you to confirm pickup, destination, timing, passenger, vehicle, payment, and driver instruction details.\n\n" +
+            "You are responsible for entering accurate pickup, destination, contact, passenger, and timing details. Incorrect details may delay or prevent the service.",
+        },
+        {
+          id: "fares-payment",
+          heading: "Fares and payment",
+          body:
+            "The booking flow shows a fare estimate and itemised adjustments before submission. The server independently recalculates the route and fare and its confirmed amount is authoritative.\n\n" +
+            "Minimum fares are $30 for a standard booking, $45 for a recognised airport pickup, and $40 for a recognised airport drop-off. After the applicable minimum is enforced, a configurable night percentage applies once when the pickup time falls in the displayed Australia/Sydney night-pricing window. Airport-to-airport trips use the higher airport-pickup minimum. Multi-stop bookings receive the night adjustment only once.\n\n" +
+            "The calculation also reflects route distance, fixed-fare or metered-estimate choice, vehicle/service, eligible extra passengers, baby seat, and the current global fare adjustment. The exact active night percentage and hours are shown in the booking flow. See the Fare pricing policy for the complete calculation order, included items, and possible charges not included in the website amount.\n\n" +
+            "If you choose online payment, Stripe may authorize the fare before dispatch. The card is intended to be captured only when the ride is marked completed. If you choose pay to driver, the fare is paid directly to the driver.\n\n" +
+            "Fixed fare means the fare shown for the selected route, vehicle/service, passenger count, baby seat choice, and pickup time applies to that confirmed booking request. We do not add a separate website booking charge after the fixed fare is confirmed.\n\n" +
+            "If you ask to change the pickup, destination, route, vehicle/service, passenger requirements, pickup time, or add a new service after confirmation, dispatch may provide a new fare before continuing with the changed request.",
+        },
+        {
+          id: "customer-cancellation",
+          heading: "Customer cancellation",
+          body:
+            "Customers may cancel an eligible booking from the booking status screen until the ride is marked completed. The cancellation button is not shown after a booking is completed, cancelled, or rejected.\n\n" +
+            "There is no cancellation fee in this website flow. If an online card authorization has not been captured, we will request release or cancellation of that authorization through Stripe. The time it takes for a released authorization to disappear from your card or bank account depends on your card issuer or bank.",
+        },
+        {
+          id: "dispatch-cancellation",
+          heading: "Dispatch cancellation and service availability",
+          body:
+            "Dispatch may reject or cancel a booking if the booking cannot be fulfilled, details are incomplete, the requested service is unavailable, payment cannot be authorized where required, or there are safety or operational concerns.\n\n" +
+            "Availability may be affected by demand, traffic, weather, airport conditions, driver availability, vehicle availability, and events outside our reasonable control.",
+        },
+        {
+          id: "consumer-law",
+          heading: "Australian Consumer Law",
+          body:
+            "Nothing in these terms excludes, restricts, or modifies any consumer guarantee, right, or remedy you have under the Australian Consumer Law or any other law that cannot lawfully be excluded.",
+        },
+        {
+          id: "google-maps",
+          heading: "Google Maps",
+          body:
+            "This website includes Google Maps features and content. Use of Google Maps features and content is subject to the then-current Google Maps/Google Earth Additional Terms of Service and Google Privacy Policy. Map, route, distance, and time information may differ from actual road, traffic, pickup, and trip conditions.",
+        },
+        {
+          id: "website-information",
+          heading: "Website information",
+          body:
+            "We try to keep website information accurate and useful, but errors can occur. Contact us if you notice incorrect booking, contact, pricing, or service information.\n\n" +
+            "These practical terms are provided for website and booking clarity and are not formal legal advice.",
+        },
+      ],
+    },
+    fare: {
+      title: "Fare pricing policy",
+      eyebrow: "Transparent pricing",
+      updated: "19 July 2026",
+      imageUrl: "",
+      imageAlt: "",
+      sections: [
+        {
+          id: "fare-status",
+          heading: "Estimate and confirmed fare",
+          body:
+            "The website calculates a customer-facing estimate while you enter trip details. Before creating the booking, the server independently recalculates the route and all pricing rules. The server-confirmed amount returned after submission is authoritative and is shown on the booking confirmation and to dispatch.\n\nA booking request is still subject to dispatch acceptance and driver availability. A displayed fare does not guarantee that a driver is available.",
+        },
+        {
+          id: "fare-calculation",
+          heading: "How the website fare is calculated",
+          body:
+            "The website first calculates the existing route fare using route distance, the fixed-fare or metered-estimate choice, vehicle/service selection, eligible extra-passenger adjustments, baby seat, and the active global fare adjustment.\n\nIt then enforces one applicable minimum:\n\n- $45 AUD when the pickup is a recognised Sydney Airport location.\n- $40 AUD when the destination is a recognised Sydney Airport location.\n- $30 AUD for other bookings.\n\nIf both pickup and destination are recognised airport locations, the $45 airport-pickup minimum applies.",
+        },
+        {
+          id: "night-pricing",
+          heading: "Night percentage increase",
+          body:
+            "When night pricing is enabled, the active percentage is added once after the applicable minimum fare has been enforced. It applies to standard and airport bookings, including multi-stop bookings, and is never added once per stop.\n\nThe booking form shows the active percentage and start/end times. Times use Australia/Sydney and account for daylight-saving changes. The start time is included and the end time is excluded. For scheduled bookings, the selected Sydney pickup time is used; for immediate bookings, the current Sydney time is used.",
+        },
+        {
+          id: "fare-breakdown",
+          heading: "What you see before submitting",
+          body:
+            "The fare disclosure identifies the calculated route fare, any minimum-fare adjustment, any night percentage increase, and the estimated total. Only applicable monetary adjustments are added to the total. The pricing-rules notice also states the current minimum fares and active night rule even when a surcharge is not currently applicable.",
+        },
+        {
+          id: "included-excluded",
+          heading: "Included items and possible additional charges",
+          body:
+            "The displayed website fare includes the route and booking inputs itemised in the fare disclosure, including selected baby seat and eligible extra-passenger adjustments.\n\nUnless expressly itemised in the website fare, road tolls, airport or parking access charges, waiting time, cleaning or soiling charges, and costs caused by a customer-requested route, pickup, destination, timing, vehicle, passenger, or service change are not represented as included. A driver or operator may apply a lawful charge for these items. Ask dispatch before travel if you need confirmation about a possible additional charge. No separate website booking fee is added after a fixed website fare has been confirmed.",
+        },
+        {
+          id: "fixed-metered",
+          heading: "Fixed fare and metered estimate",
+          body:
+            "When Fixed fare is selected, the server-confirmed website amount applies to the confirmed route and selected booking inputs, subject to separately disclosed items and later customer-requested changes.\n\nWhen Metered estimate is selected, the website amount is an estimate based on the submitted route and options; the ride provider's lawful metered fare and separately disclosed charges may differ. The booking review identifies which option is selected before submission.",
+        },
+        {
+          id: "settings-snapshot",
+          heading: "Confirmed bookings and later setting changes",
+          body:
+            "Each new booking stores the fare total and an auditable pricing snapshot, including the applicable minimum, airport classification, night percentage and hours, and pricing time. A later admin change to general fare settings does not silently change an already-confirmed booking. If pricing-related trip details are changed, dispatch must provide any revised fare before proceeding.",
+        },
+        {
+          id: "fare-questions",
+          heading: "Questions or fare disputes",
+          body:
+            `Contact ${businessInfo.name} at ${businessInfo.email} or ${businessInfo.phoneDisplay} with your booking reference. Driver conduct or overcharging concerns can also be reported through the Driver behaviour report page. Refund and cancellation rules are available on their dedicated policy pages.`,
+        },
+      ],
+    },
+    payment: {
+      title: "Payment policy",
+      eyebrow: "Payment choices",
+      updated: "19 July 2026",
+      imageUrl: "",
+      imageAlt: "",
+      sections: [
+        {
+          id: "payment-options",
+          heading: "Available payment choices",
+          body:
+            "The booking review shows the payment methods currently available for the selected trip. Options may include online card payment through Stripe, payment directly to the driver, and Cabcharge payment to the driver. The selected method is shown again before submission.",
+        },
+        {
+          id: "online-authorization",
+          heading: "Online card authorization",
+          body:
+            "For eligible online bookings, Stripe is asked to authorize the server-confirmed fare before the request proceeds to dispatch. An authorization reserves funds but is not intended to be the final capture at that time. The website intends to capture the authorized amount only when the ride is marked completed.\n\nBecause card authorizations are time-limited, online payment is available only for pickups within the next six days. For a later pickup, choose pay to driver or Cabcharge. Your bank may display an authorization as pending and controls how quickly a released authorization disappears.",
+        },
+        {
+          id: "driver-payment",
+          heading: "Pay to driver and Cabcharge",
+          body:
+            "When Pay to driver is selected, payment is made directly to the driver or operator at the end of the trip. When Cabcharge is selected, the Cabcharge card or account is presented to the driver or operator. The website does not process those driver-side payments.",
+        },
+        {
+          id: "payment-amount",
+          heading: "Amount and fare changes",
+          body:
+            "The server-confirmed fare is displayed before secure checkout. The Fare pricing policy explains fixed fares, metered estimates, minimums, night pricing, and possible additional driver/operator charges.\n\nA later customer-requested change to pricing-related trip details may require a revised fare. Dispatch must communicate a revised fare before proceeding; general admin fare-setting changes do not silently alter the stored fare snapshot for an already-confirmed booking.",
+        },
+        {
+          id: "payment-cancellation",
+          heading: "Cancellation, failed payment, and release",
+          body:
+            "If an eligible booking is cancelled before capture, the website requests cancellation or release of the Stripe authorization. Dispatch may reject a request if payment cannot be authorized. If capture fails, the booking record identifies the failure for follow-up. Refund and cancellation rights are explained on the dedicated Refund and Cancellation policy pages.",
+        },
+        {
+          id: "payment-security",
+          heading: "Payment security and questions",
+          body:
+            `Stripe hosts secure online checkout and handles card details; this website does not store full card numbers. Contact ${businessInfo.email} or ${businessInfo.phoneDisplay} with your booking reference if you have a payment question or believe an incorrect website charge occurred.`,
+        },
+      ],
+    },
+    cookies: {
+      title: "Cookie policy",
+      eyebrow: "Cookies & choices",
+      updated: "19 July 2026",
+      imageUrl: "",
+      imageAlt: "",
+      sections: [
+        {
+          id: "cookie-overview",
+          heading: "How this website uses browser storage",
+          body:
+            "This policy explains three categories: Necessary, Website analytics, and Advertising measurement. Necessary features remain enabled. Website analytics and advertising measurement are optional and controlled through versioned choices.",
+        },
+        {
+          id: "necessary-storage",
+          heading: "Necessary and functional storage",
+          body:
+            "The website stores an unfinished booking on your device so entered trip details can survive a refresh. It also stores your versioned analytics and advertising choices so the banner does not ask on every page. These necessary entries remain until cleared, replaced, or removed. Firebase authentication storage is used for the restricted admin area.",
+        },
+        {
+          id: "third-party-services",
+          heading: "Maps, payment, and service providers",
+          body:
+            "Google Maps Platform may process location, place, route, device, and technical information when map or address features are used. Stripe may use necessary cookies and technical information when secure checkout is opened. Firebase provides hosting, database, function, and authentication services. These providers handle information under their own terms and privacy policies.",
+        },
+        {
+          id: "analytics-storage",
+          heading: "Website analytics storage",
+          body:
+            "Website analytics begins only after consent. A random pseudonymous session identifier and a safe pending-event queue are stored in session storage. The session rotates after 30 minutes of inactivity. Consented event-level server records are retained for up to 90 days. Analytics stores fixed event and attribution categories only, never names, contact details, addresses, notes, form values, full URLs, query strings, click IDs, search terms, arbitrary campaign values, card details, or booking/payment identifiers in the admin activity view.\n\nIf analytics is rejected, reset, or revoked, first-party tracking stops immediately and the session and queue are removed. Activity observed before consent is not persisted or sent later.",
+        },
+        {
+          id: "advertising-storage",
+          heading: "Google Ads measurement",
+          body:
+            "Google Ads conversion tracking measures contact actions. Advanced Google Consent Mode defaults analytics storage, advertising storage, advertising user data, and advertising personalisation to denied. Reject optional keeps all four denied but may permit Google's documented limited cookieless signals. Analytics-only grants analytics storage while advertising signals remain denied. Accept all grants the supported signals. We do not intentionally include booking or contact-form personal information in Google Ads conversion events.",
+        },
+        {
+          id: "cookie-controls",
+          heading: "Your choices",
+          body:
+            "Use Accept all, Reject optional, or Manage choices in the consent banner. Website analytics may be enabled while advertising measurement remains disabled. Advertising measurement requires analytics, so selecting advertising enables analytics; disabling analytics also disables advertising. Reopen the choices at any time using Cookie settings in the footer. Revoking analytics clears its session and pending queue immediately. Clearing browser storage may also remove an unfinished booking and cause the banner to reappear.\n\nGoogle advertising choices are available at https://adssettings.google.com/. Information about Google's processing of business data is available at https://business.safety.google/privacy/.",
+        },
+        {
+          id: "cookie-contact",
+          heading: "Contact",
+          body: `For questions about cookies, advertising measurement, or privacy, contact ${businessInfo.email}.`,
+        },
+      ],
+    },
+    refund: {
+      title: "Refund policy",
+      eyebrow: "Refunds",
+      updated: "21 May 2026",
+      imageUrl: "",
+      imageAlt: "",
+      sections: [
+        {
+          id: "refund-policy",
+          heading: "Refund policy",
+          body:
+            "If an online card authorization has not been captured, we will request release or cancellation of that authorization through Stripe. The time it takes for a released authorization to disappear from your card or bank account depends on your card issuer or bank.\n\n" +
+            "Pay-to-driver fares are settled directly with the driver or operator, so any pay-to-driver refund or adjustment is handled with them. If a valid duplicate or incorrect website charge occurs, contact us with your booking reference and we will review it and refund where the charge is found to be valid.",
+        },
+        {
+          id: "how-to-request",
+          heading: "How to request a refund",
+          body:
+            `Email ${businessInfo.email} or call ${businessInfo.phoneDisplay} with your booking reference, the trip date, and a short description. We review valid website refund requests and respond by email.`,
+        },
+      ],
+    },
+    cancellation: {
+      title: "Cancellation policy",
+      eyebrow: "Cancellations",
+      updated: "21 May 2026",
+      imageUrl: "",
+      imageAlt: "",
+      sections: [
+        {
+          id: "cancellation-policy",
+          heading: "Cancellation policy",
+          body:
+            "You can cancel an eligible booking from the booking status screen until the ride is marked completed. Please cancel as early as possible so the vehicle can be reassigned. The cancellation option is not shown after a booking is completed, cancelled, or rejected.\n\n" +
+            "There is no website cancellation fee in this booking flow unless clearly stated at the time of booking. Driver or operator terms may apply for late cancellations or no-shows. Dispatch may also cancel a request where it cannot be fulfilled, details are incomplete, the requested service is unavailable, payment cannot be authorized, or there are safety or operational concerns.",
+        },
+      ],
+    },
+    driverBehaviour: {
+      title: "Driver behaviour report",
+      eyebrow: "Safety & conduct",
+      updated: "",
+      imageUrl: "",
+      imageAlt: "",
+      sections: [
+        {
+          id: "about-this-report",
+          heading: "About this report",
+          body:
+            "Passenger safety and respectful, professional driver conduct matter to us. Use this page to report any concern about a driver's behaviour, vehicle condition, route, or how a trip was handled, whether the trip was completed, cancelled, or did not arrive.\n\n" +
+            "Examples of what you can report include unsafe or aggressive driving, rude or inappropriate conduct, overcharging or fare disputes, a vehicle that did not match the booking, or any safety incident during the trip.",
+        },
+        {
+          id: "how-to-report",
+          heading: "How to report a concern",
+          body:
+            `If you have a concern about driver conduct or safety on a recent trip, contact us at ${businessInfo.email} or ${businessInfo.phone}. Include your booking reference, the trip date, and a short description so we can review it.`,
+        },
+      ],
+    },
+  },
+};
+
+export const companyServices = defaultCompanyContent.website.services;
+export const companyArticles = defaultCompanyContent.website.articles;
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+function asString(value: unknown, fallback: string) {
+  return typeof value === "string" ? value : fallback;
+}
+
+function asBoolean(value: unknown, fallback: boolean) {
+  return typeof value === "boolean" ? value : fallback;
+}
+
+function asServiceIcon(value: unknown, fallback: ServiceIcon): ServiceIcon {
+  return typeof value === "string" && serviceIconValues.includes(value as ServiceIcon)
+    ? (value as ServiceIcon)
+    : fallback;
+}
+
+function asProcessIcon(value: unknown, fallback: ProcessIcon): ProcessIcon {
+  return typeof value === "string" && processIconValues.includes(value as ProcessIcon)
+    ? (value as ProcessIcon)
+    : fallback;
+}
+
+function normalizeHero(value: unknown, fallback: CompanyHeroContent): CompanyHeroContent {
+  const record = asRecord(value);
+
+  return {
+    eyebrow: asString(record.eyebrow, fallback.eyebrow),
+    title: asString(record.title, fallback.title),
+    description: asString(record.description, fallback.description),
+    primaryActionLabel: asString(record.primaryActionLabel, fallback.primaryActionLabel),
+    secondaryActionLabel: asString(record.secondaryActionLabel, fallback.secondaryActionLabel),
+  };
+}
+
+function normalizeInfoRows(value: unknown, fallback: CompanyInfoRow[]): CompanyInfoRow[] {
+  const source = Array.isArray(value) && value.length > 0 ? value : fallback;
+
+  return source.map((item, index) => {
+    const record = asRecord(item);
+    const fallbackItem = fallback[index] ?? fallback[0];
+
+    return {
+      id: asString(record.id, fallbackItem.id),
+      label: asString(record.label, fallbackItem.label),
+      value: asString(record.value, fallbackItem.value),
+    };
+  });
+}
+
+function normalizeIntro(value: unknown, fallback: CompanySectionIntro): CompanySectionIntro {
+  const record = asRecord(value);
+
+  return {
+    eyebrow: asString(record.eyebrow, fallback.eyebrow),
+    title: asString(record.title, fallback.title),
+    description: asString(record.description, fallback.description),
+  };
+}
+
+function normalizeServices(value: unknown, fallback: CompanyService[]): CompanyService[] {
+  const source = Array.isArray(value) && value.length > 0 ? value : fallback;
+
+  return source.map((item, index) => {
+    const record = asRecord(item);
+    const fallbackItem = fallback[index] ?? fallback[0];
+
+    return {
+      id: asString(record.id, fallbackItem.id),
+      title: asString(record.title, fallbackItem.title),
+      eyebrow: asString(record.eyebrow, fallbackItem.eyebrow),
+      description: asString(record.description, fallbackItem.description),
+      metric: asString(record.metric, fallbackItem.metric),
+      icon: asServiceIcon(record.icon, fallbackItem.icon),
+      published: asBoolean(record.published, fallbackItem.published),
+    };
+  });
+}
+
+function normalizeProcessSteps(value: unknown, fallback: CompanyProcessStep[]): CompanyProcessStep[] {
+  const source = Array.isArray(value) && value.length > 0 ? value : fallback;
+
+  return source.map((item, index) => {
+    const record = asRecord(item);
+    const fallbackItem = fallback[index] ?? fallback[0];
+
+    return {
+      id: asString(record.id, fallbackItem.id),
+      label: asString(record.label, fallbackItem.label),
+      title: asString(record.title, fallbackItem.title),
+      text: asString(record.text, fallbackItem.text),
+      icon: asProcessIcon(record.icon, fallbackItem.icon),
+    };
+  });
+}
+
+function normalizeArticles(value: unknown, fallback: CompanyArticle[]): CompanyArticle[] {
+  const source = Array.isArray(value) && value.length > 0 ? value : fallback;
+
+  return source.map((item, index) => {
+    const record = asRecord(item);
+    const fallbackItem = fallback[index] ?? fallback[0];
+    const legacyBody = Array.isArray(record.body)
+      ? record.body.filter((bodyItem) => typeof bodyItem === "string").join("\n\n")
+      : record.body;
+
+    return {
+      id: asString(record.id, fallbackItem.id),
+      title: asString(record.title, fallbackItem.title),
+      category: asString(record.category, fallbackItem.category),
+      date: asString(record.date, fallbackItem.date),
+      readTime: asString(record.readTime, fallbackItem.readTime),
+      excerpt: asString(record.excerpt, fallbackItem.excerpt),
+      body: asString(legacyBody, fallbackItem.body),
+      published: asBoolean(record.published, fallbackItem.published),
+    };
+  });
+}
+
+function normalizeSections(value: unknown, fallback: EditableContentSection[]): EditableContentSection[] {
+  const source = Array.isArray(value) && value.length > 0 ? value : fallback;
+  const managedPolicySectionIds = new Set([
+    "business-details",
+    "who-we-are",
+    "collection-statement",
+    "information-we-collect",
+    "google-ads",
+    "analytics-measurement",
+    "analytics-storage",
+    "cookies-local-storage",
+    "fares-payment",
+  ]);
+
+  const normalized = source.map((item, index) => {
+    const record = asRecord(item);
+    const fallbackItem = fallback[index] ?? fallback[0];
+
+    return {
+      id: asString(record.id, fallbackItem.id),
+      heading: asString(record.heading, fallbackItem.heading),
+      body: asString(record.body, fallbackItem.body),
+    };
+  });
+  const normalizedById = new Map(normalized.map((section) => [section.id, section]));
+  const fallbackIds = new Set(fallback.map((section) => section.id));
+
+  return [
+    ...fallback.map((fallbackSection) =>
+      managedPolicySectionIds.has(fallbackSection.id)
+        ? fallbackSection
+        : normalizedById.get(fallbackSection.id) ?? fallbackSection,
+    ),
+    ...normalized.filter((section) => !fallbackIds.has(section.id)),
+  ];
+}
+
+function normalizePage(value: unknown, fallback: EditablePageContent): EditablePageContent {
+  const record = asRecord(value);
+
+  return {
+    title: asString(record.title, fallback.title),
+    eyebrow: asString(record.eyebrow, fallback.eyebrow),
+    updated: asString(record.updated, fallback.updated),
+    imageUrl: asString(record.imageUrl, fallback.imageUrl),
+    imageAlt: asString(record.imageAlt, fallback.imageAlt),
+    sections: normalizeSections(record.sections, fallback.sections),
+  };
+}
+
+function normalizeWebsite(value: unknown, fallback: CompanyWebsiteContent): CompanyWebsiteContent {
+  const record = asRecord(value);
+
+  return {
+    hero: normalizeHero(record.hero, fallback.hero),
+    infoRows: normalizeInfoRows(record.infoRows, fallback.infoRows),
+    servicesIntro: normalizeIntro(record.servicesIntro, fallback.servicesIntro),
+    services: normalizeServices(record.services, fallback.services),
+    processSteps: normalizeProcessSteps(record.processSteps, fallback.processSteps),
+    articlesIntro: normalizeIntro(record.articlesIntro, fallback.articlesIntro),
+    articles: normalizeArticles(record.articles, fallback.articles),
+    footerText: asString(record.footerText, fallback.footerText),
+  };
+}
+
+export function normalizeCompanyContent(value: unknown): CompanyContent {
+  const record = asRecord(value);
+  const pages = asRecord(record.pages);
+
+  return {
+    website: normalizeWebsite(record.website, defaultCompanyContent.website),
+    pages: {
+      about: normalizePage(pages.about, defaultCompanyContent.pages.about),
+      privacy: {
+        ...normalizePage(pages.privacy, defaultCompanyContent.pages.privacy),
+        updated: defaultCompanyContent.pages.privacy.updated,
+      },
+      terms: {
+        ...normalizePage(pages.terms, defaultCompanyContent.pages.terms),
+        updated: defaultCompanyContent.pages.terms.updated,
+      },
+      fare: normalizePage(pages.fare, defaultCompanyContent.pages.fare),
+      payment: normalizePage(pages.payment, defaultCompanyContent.pages.payment),
+      cookies: normalizePage(pages.cookies, defaultCompanyContent.pages.cookies),
+      refund: normalizePage(pages.refund, defaultCompanyContent.pages.refund),
+      cancellation: normalizePage(pages.cancellation, defaultCompanyContent.pages.cancellation),
+      driverBehaviour: normalizePage(
+        pages.driverBehaviour,
+        defaultCompanyContent.pages.driverBehaviour,
+      ),
+    },
+  };
+}
+
+export function cloneCompanyContent(content: CompanyContent): CompanyContent {
+  return normalizeCompanyContent(content);
+}

@@ -1,0 +1,13 @@
+{
+  "id": "evt_test_failure_1",
+  "type": "payment_intent.payment_failed",
+  "created": 1784646060,
+  "data": {
+    "object": {
+      "id": "pi_test_failure_1",
+      "status": "requires_payment_method",
+      "currency": "aud",
+      "metadata": { "bookingId": "booking-test-2" }
+    }
+  }
+}
