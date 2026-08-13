@@ -37,13 +37,14 @@ export type BookingPaymentStatus =
 
 export type BookingCurrency = "AUD";
 
-export type PricingVersion = "v1" | "v2";
+export type PricingVersion = "v1" | "v2" | "v3";
 
 export type BookingSource = "call_booking";
 
 export type RouteMetricsStatus = "calculated" | "unavailable";
 
 export type AirportDirection = "pickup" | "dropoff";
+export type FareDistanceBand = "up_to_12_km" | "over_12_km";
 
 export interface FareBreakdown {
   calculatedFareCents: number;
@@ -52,6 +53,8 @@ export interface FareBreakdown {
   eveningSurchargeCents: number;
   airportPickupTollCents: number;
   finalFareCents: number;
+  distanceBand?: FareDistanceBand;
+  appliedFareMultiplier?: number;
   airportDirection: AirportDirection | null;
   airportTerminalId: string | null;
   eveningPricingApplied: boolean;
@@ -137,7 +140,15 @@ export interface BookingRecord extends BookingRequestPayload {
   isReturn?: boolean;
   callBookingPaymentType?: CallBookingPaymentType;
   routeMetricsStatus?: RouteMetricsStatus;
+  riderPhone?: string;
+  riderAssignedAt?: unknown;
+  riderAssignedByUid?: string;
+  riderAssignmentRequestId?: string;
   taxiNumber?: string;
+  taxiNumberUpdatedAt?: unknown;
+  taxiNumberUpdatedByUid?: string;
+  taxiUpdateRequestId?: string;
+  taxiUpdateEmailRequestId?: string;
   status: BookingStatus;
   paymentStatus?: BookingPaymentStatus;
   fare: number;
@@ -164,6 +175,38 @@ export interface BookingStatusUpdateResult {
   status: BookingStatus;
   paymentStatus: BookingPaymentStatus;
   smsNotification?: "queued" | "already_exists" | "skipped_invalid_phone";
+}
+
+export interface AssignBookingRiderPayload {
+  bookingId: string;
+  riderPhone: string;
+  requestId: string;
+}
+
+export interface AssignBookingRiderResult {
+  bookingId: string;
+  riderPhone: string;
+  smsNotification: "queued" | "already_exists" | "unchanged";
+  jobId?: string;
+}
+
+export interface UpdateBookingTaxiPayload {
+  bookingId: string;
+  taxiNumber: string;
+  requestId: string;
+}
+
+export interface UpdateBookingTaxiResult {
+  bookingId: string;
+  taxiNumber: string;
+  delivery:
+    | "sms_queued"
+    | "sms_already_exists"
+    | "email_sent"
+    | "email_already_exists"
+    | "no_recipient"
+    | "unchanged";
+  jobId?: string;
 }
 
 export interface BookingCancelResult {

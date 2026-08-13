@@ -5,6 +5,8 @@ import type { Unsubscribe } from "firebase/firestore";
 import { httpsCallable } from "firebase/functions";
 import { getClientDb, getClientFunctions } from "@/lib/firebase";
 import type {
+  AssignBookingRiderPayload,
+  AssignBookingRiderResult,
   BookingCheckoutResult,
   BookingCancelResult,
   BookingPaymentStatus,
@@ -14,6 +16,8 @@ import type {
   BookingStatusUpdateResult,
   DispatchBookingStatus,
   PaymentMethod,
+  UpdateBookingTaxiPayload,
+  UpdateBookingTaxiResult,
 } from "@/features/booking/types/booking";
 
 const bookingStatusValues: BookingStatus[] = [
@@ -130,16 +134,46 @@ export async function verifyPurchaseConversionCheckout(
 export async function updateBookingStatus(
   bookingId: string,
   status: DispatchBookingStatus,
-  taxiNumber?: string,
 ): Promise<BookingStatusUpdateResult> {
   const updateStatus = httpsCallable<
-    { bookingId: string; status: DispatchBookingStatus; taxiNumber?: string },
+    { bookingId: string; status: DispatchBookingStatus },
     BookingStatusUpdateResult
   >(getClientFunctions(), "updateBookingStatus");
   const result = await updateStatus({
     bookingId,
     status,
-    ...(taxiNumber ? { taxiNumber } : {}),
+  });
+
+  return result.data;
+}
+
+export async function assignBookingRider(
+  payload: AssignBookingRiderPayload,
+): Promise<AssignBookingRiderResult> {
+  const assignRider = httpsCallable<AssignBookingRiderPayload, AssignBookingRiderResult>(
+    getClientFunctions(),
+    "assignBookingRider",
+  );
+  const result = await assignRider({
+    bookingId: payload.bookingId,
+    riderPhone: payload.riderPhone,
+    requestId: payload.requestId,
+  });
+
+  return result.data;
+}
+
+export async function updateBookingTaxi(
+  payload: UpdateBookingTaxiPayload,
+): Promise<UpdateBookingTaxiResult> {
+  const updateTaxi = httpsCallable<UpdateBookingTaxiPayload, UpdateBookingTaxiResult>(
+    getClientFunctions(),
+    "updateBookingTaxi",
+  );
+  const result = await updateTaxi({
+    bookingId: payload.bookingId,
+    taxiNumber: payload.taxiNumber,
+    requestId: payload.requestId,
   });
 
   return result.data;

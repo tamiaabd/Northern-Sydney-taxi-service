@@ -17,6 +17,11 @@ import {
   reconcileAttribution,
   recordOperationalEvent,
 } from "./analytics.js";
+import {
+  calculateFareAmounts,
+  type FarePricingConfig,
+  type FarePricingResult,
+} from "./fare-pricing.js";
 
 export {
   analyticsHeartbeat,
@@ -45,16 +50,16 @@ const BUSINESS_PHONE_DISPLAY = "1300 046 956";
 const BUSINESS_EMAIL = "book@northernsilvertaxisydney.com.au";
 const BUSINESS_WEBSITE = "northernsilvertaxisydney.com.au";
 const VEHICLE_NAME = "Sedan";
-const WHEELCHAIR_VEHICLE_NAME = "Wheelchair accessible taxi";
 const CURRENCY = "AUD";
-const STANDARD_MINIMUM_FARE = 30;
-const AIRPORT_PICKUP_MINIMUM_FARE = 45;
-const AIRPORT_DROPOFF_MINIMUM_FARE = 40;
-const BABY_SEAT_SURCHARGE = 12;
+const DEFAULT_STANDARD_MINIMUM_FARE = 38;
+const DEFAULT_AIRPORT_PICKUP_MINIMUM_FARE = 45;
+const DEFAULT_AIRPORT_DROPOFF_MINIMUM_FARE = 40;
+const MIN_MINIMUM_FARE = 0;
+const MAX_MINIMUM_FARE = 1_000;
 const MAX_LUGGAGE_COUNT = 7;
 // Pickup + up to 5 destinations per trip => at most 4 intermediate stops. Mirrors the frontend.
 const MAX_STOPS = 4;
-// Admin-controlled global fare multiplier (see settings/fare). Mirrors the frontend's fare-config.
+// Admin-controlled distance adjustments and minimums (see settings/fare).
 const FARE_CONFIG_COLLECTION = "settings";
 const FARE_CONFIG_DOCUMENT_ID = "fare";
 const DEFAULT_FARE_MULTIPLIER = 1;
@@ -77,31 +82,6 @@ const ACTIVE_AIRPORT_TERMINAL_IDS = new Set([
 const SYDNEY_AIRPORT_CENTER = { lat: -33.9399, lng: 151.1753 };
 const SYDNEY_AIRPORT_RECOGNITION_RADIUS_KM = 2;
 const AUTHORIZATION_MAX_MS = 6 * 24 * 60 * 60 * 1000;
-// Per-vehicle multipliers applied to the route distance fare. Sedan is the reduced baseline;
-// Maxi is 40% above Sedan and 11 seater is 2x Sedan.
-const SEDAN_SERVICE_PRICE_MULTIPLIER = 0.9;
-const PREMIUM_SERVICE_PRICE_MULTIPLIER = 1.17; // 1.30 reduced 10%
-const MAXI_SERVICE_PRICE_MULTIPLIER = 1.26; // 1.4 x Sedan
-const ELEVEN_SEATER_SERVICE_PRICE_MULTIPLIER = 1.8; // 2 x Sedan
-const WHEELCHAIR_SERVICE_PRICE_MULTIPLIER = 2.34; // 2.60 reduced 10%
-const SERVICE_PRICE_MULTIPLIERS: Record<string, number> = {
-  Sedan: SEDAN_SERVICE_PRICE_MULTIPLIER,
-  Premium: PREMIUM_SERVICE_PRICE_MULTIPLIER,
-  Maxi: MAXI_SERVICE_PRICE_MULTIPLIER,
-  [WHEELCHAIR_VEHICLE_NAME]: WHEELCHAIR_SERVICE_PRICE_MULTIPLIER,
-  "11 seater": ELEVEN_SEATER_SERVICE_PRICE_MULTIPLIER,
-  // Legacy aliases kept so any in-flight clients with the old vehicle names still resolve.
-  Standard: SEDAN_SERVICE_PRICE_MULTIPLIER,
-  "Wheel chair": WHEELCHAIR_SERVICE_PRICE_MULTIPLIER,
-  "11 seeter": ELEVEN_SEATER_SERVICE_PRICE_MULTIPLIER,
-};
-const INCLUDED_PASSENGERS_BY_VEHICLE: Record<string, number> = {
-  Maxi: 4,
-  "11 seater": 8,
-  // Legacy alias kept so any in-flight clients with the old typo still resolve.
-  "11 seeter": 8,
-};
-const EXTRA_PASSENGER_FARE_RATIO = 0.1;
 const ANALYTICS_SESSION_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -222,22 +202,13 @@ interface ParsedBookingRequestPayload extends BookingRequestPayload {
   analyticsSessionId?: string;
 }
 
-interface FareConfig {
-  fareMultiplier: number;
+interface FareConfig extends FarePricingConfig {
   eveningPricingEnabled: boolean;
-  eveningSurchargePercent: number;
   eveningStartTime: string;
   eveningEndTime: string;
-  airportPickupToll: number;
 }
 
-interface FareBreakdown {
-  calculatedFareCents: number;
-  applicableMinimumFareCents: number;
-  minimumAdjustmentCents: number;
-  eveningSurchargeCents: number;
-  airportPickupTollCents: number;
-  finalFareCents: number;
+interface FareBreakdown extends FarePricingResult {
   airportDirection: AirportDirection | null;
   airportTerminalId: string | null;
   eveningPricingApplied: boolean;
@@ -272,7 +243,18 @@ interface RouteMetrics {
 interface UpdateBookingStatusPayload {
   bookingId: string;
   status: AdminBookingStatus;
-  taxiNumber?: string;
+}
+
+interface AssignBookingRiderPayload {
+  bookingId: string;
+  riderPhone: string;
+  requestId: string;
+}
+
+interface UpdateBookingTaxiPayload {
+  bookingId: string;
+  taxiNumber: string;
+  requestId: string;
 }
 
 interface CancelBookingPayload {
@@ -291,10 +273,14 @@ interface BookingRecord extends BookingRequestPayload {
   currency: typeof CURRENCY;
   routeDistanceKm: number;
   routeDurationText: string | null;
-  pricingVersion: "v1" | "v2";
+  pricingVersion: "v1" | "v2" | "v3";
   fareBreakdown?: FareBreakdown;
   displayId: string;
   taxiNumber?: string;
+  riderPhone?: string;
+  riderAssignmentRequestId?: string;
+  taxiUpdateRequestId?: string;
+  taxiUpdateEmailRequestId?: string;
   stripeCheckoutSessionId?: string | null;
   stripePaymentIntentId?: string | null;
   customerCancelToken?: string | null;
@@ -316,6 +302,8 @@ interface CallBookingRequestPayload {
   fareCents: number;
   taxiNumber?: string;
   instructions: string;
+  bookingType: BookingType;
+  scheduledAt: string | null;
   routeDistanceKm: number | null;
   routeDurationText: string | null;
 }
@@ -337,6 +325,8 @@ interface SmsJobRecord {
   bookingDisplayId?: string;
   bookingStatus?: AdminBookingStatus;
   refundId?: string;
+  purpose?: "rider_assignment" | "taxi_update";
+  requestId?: string;
   createdByUid?: string | null;
   claimedByUid?: string | null;
   attempts: number;
@@ -696,6 +686,51 @@ async function trySendBookingConfirmedEmail(
   }
 }
 
+function getValidBookingEmail(booking: BookingRecord): string | null {
+  const email =
+    booking.contact && typeof booking.contact.email === "string"
+      ? booking.contact.email.trim()
+      : "";
+
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+}
+
+async function sendTaxiNumberUpdateEmail(
+  bookingId: string,
+  displayId: string,
+  recipientEmail: string,
+  taxiNumber: string,
+  requestId: string,
+) {
+  const from = resendFromEmail.value().trim();
+  if (!from) {
+    throw new Error("Resend sender is not configured.");
+  }
+
+  const message = buildTaxiNumberUpdateMessage(taxiNumber);
+  const response = await getResendClient().emails.send(
+    {
+      from,
+      to: recipientEmail,
+      subject: `Taxi number update – ${displayId}`,
+      text: message,
+      html: `<p>${escapeHtml(message)}</p>`,
+      tags: [{ name: "booking_id", value: bookingId }],
+    },
+    { idempotencyKey: `taxi-update-${bookingId}-${requestId}` },
+  );
+
+  if (response.error) {
+    throw new Error(response.error.message);
+  }
+
+  logger.info("Taxi number update email sent", {
+    bookingId,
+    requestId,
+    emailId: response.data?.id,
+  });
+}
+
 async function trySendCustomerBookingEmail(bookingId: string, booking: BookingRecord) {
   const email = booking.contact.email;
   if (!email) return;
@@ -723,35 +758,6 @@ async function trySendCustomerBookingEmail(bookingId: string, booking: BookingRe
   }
 }
 
-function estimateFareForDistance(distanceKm: number, fixedPrice: boolean) {
-  const baseFare = 12.4;
-  const premiumKmRate = 3.35;
-  const bookingFee = fixedPrice ? 5.75 : 3.2;
-  const fixedPriceBuffer = fixedPrice ? 1.08 : 1;
-
-  return Math.round((baseFare + distanceKm * premiumKmRate + bookingFee) * fixedPriceBuffer);
-}
-
-function getServicePriceMultiplier(vehicle: string) {
-  return SERVICE_PRICE_MULTIPLIERS[vehicle] ?? SERVICE_PRICE_MULTIPLIERS[VEHICLE_NAME];
-}
-
-function getExtraPassengerSurcharge(
-  vehicle: string,
-  passengerCount: PassengerCount,
-  baseDistanceFare: number,
-) {
-  const includedPassengers = INCLUDED_PASSENGERS_BY_VEHICLE[vehicle];
-
-  if (!includedPassengers) {
-    return 0;
-  }
-
-  const extraPassengers = Math.max(0, passengerCount - includedPassengers);
-
-  return Math.round(extraPassengers * baseDistanceFare * EXTRA_PASSENGER_FARE_RATIO);
-}
-
 function normalizeFareMultiplier(value: unknown): number {
   const numeric = typeof value === "number" ? value : Number(value);
 
@@ -760,6 +766,19 @@ function normalizeFareMultiplier(value: unknown): number {
   }
 
   return Math.min(MAX_FARE_MULTIPLIER, Math.max(MIN_FARE_MULTIPLIER, numeric));
+}
+
+function normalizeMinimumFare(value: unknown, fallback: number): number {
+  const numeric = typeof value === "number" ? value : Number(value);
+
+  if (!Number.isFinite(numeric)) {
+    return fallback;
+  }
+
+  return (
+    Math.round(Math.min(MAX_MINIMUM_FARE, Math.max(MIN_MINIMUM_FARE, numeric)) * 100) /
+    100
+  );
 }
 
 function normalizeEveningSurchargePercent(value: unknown): number {
@@ -796,6 +815,7 @@ function isValidFareTime(value: unknown): value is string {
 }
 
 function normalizeFareConfig(value: Record<string, unknown> | undefined): FareConfig {
+  const fareMultiplier = normalizeFareMultiplier(value?.fareMultiplier);
   const eveningPricingEnabled =
     typeof value?.eveningPricingEnabled === "boolean"
       ? value.eveningPricingEnabled
@@ -813,7 +833,22 @@ function normalizeFareConfig(value: Record<string, unknown> | undefined): FareCo
   }
 
   return {
-    fareMultiplier: normalizeFareMultiplier(value?.fareMultiplier),
+    fareMultiplier,
+    shortTripFareMultiplier: normalizeFareMultiplier(
+      value?.shortTripFareMultiplier ?? fareMultiplier,
+    ),
+    standardMinimumFare: normalizeMinimumFare(
+      value?.standardMinimumFare,
+      DEFAULT_STANDARD_MINIMUM_FARE,
+    ),
+    airportPickupMinimumFare: normalizeMinimumFare(
+      value?.airportPickupMinimumFare,
+      DEFAULT_AIRPORT_PICKUP_MINIMUM_FARE,
+    ),
+    airportDropoffMinimumFare: normalizeMinimumFare(
+      value?.airportDropoffMinimumFare,
+      DEFAULT_AIRPORT_DROPOFF_MINIMUM_FARE,
+    ),
     eveningPricingEnabled,
     eveningSurchargePercent: normalizeEveningSurchargePercent(
       value?.eveningSurchargePercent,
@@ -831,6 +866,30 @@ function readFareConfigUpdate(data: unknown): FareConfig {
     "fareMultiplier",
     MIN_FARE_MULTIPLIER,
     MAX_FARE_MULTIPLIER,
+  );
+  const shortTripFareMultiplier = readNumber(
+    input.shortTripFareMultiplier,
+    "shortTripFareMultiplier",
+    MIN_FARE_MULTIPLIER,
+    MAX_FARE_MULTIPLIER,
+  );
+  const standardMinimumFare = readNumber(
+    input.standardMinimumFare,
+    "standardMinimumFare",
+    MIN_MINIMUM_FARE,
+    MAX_MINIMUM_FARE,
+  );
+  const airportPickupMinimumFare = readNumber(
+    input.airportPickupMinimumFare,
+    "airportPickupMinimumFare",
+    MIN_MINIMUM_FARE,
+    MAX_MINIMUM_FARE,
+  );
+  const airportDropoffMinimumFare = readNumber(
+    input.airportDropoffMinimumFare,
+    "airportDropoffMinimumFare",
+    MIN_MINIMUM_FARE,
+    MAX_MINIMUM_FARE,
   );
   const eveningSurchargePercent = readNumber(
     input.eveningSurchargePercent,
@@ -867,6 +926,19 @@ function readFareConfigUpdate(data: unknown): FareConfig {
 
   return {
     fareMultiplier,
+    shortTripFareMultiplier,
+    standardMinimumFare: normalizeMinimumFare(
+      standardMinimumFare,
+      DEFAULT_STANDARD_MINIMUM_FARE,
+    ),
+    airportPickupMinimumFare: normalizeMinimumFare(
+      airportPickupMinimumFare,
+      DEFAULT_AIRPORT_PICKUP_MINIMUM_FARE,
+    ),
+    airportDropoffMinimumFare: normalizeMinimumFare(
+      airportDropoffMinimumFare,
+      DEFAULT_AIRPORT_DROPOFF_MINIMUM_FARE,
+    ),
     eveningPricingEnabled: input.eveningPricingEnabled,
     eveningSurchargePercent,
     eveningStartTime: input.eveningStartTime,
@@ -1065,38 +1137,22 @@ function calculateFare(
   fareConfig: FareConfig,
   airportDirection: AirportDirection | null,
 ): FareBreakdown {
-  const distanceFare = estimateFareForDistance(distanceKm, payload.fixedPrice);
-  const baseFare = Math.round(distanceFare * getServicePriceMultiplier(payload.vehicle));
-  const extraPassengerSurcharge = getExtraPassengerSurcharge(
-    payload.vehicle,
-    payload.passengerCount,
-    distanceFare,
-  );
-  const babySeatSurcharge = payload.babySeat ? BABY_SEAT_SURCHARGE : 0;
-  const adjustedFare = Math.round(
-    (baseFare + extraPassengerSurcharge + babySeatSurcharge) * fareConfig.fareMultiplier,
-  );
-  const applicableMinimumFare =
-    airportDirection === "pickup"
-      ? AIRPORT_PICKUP_MINIMUM_FARE
-      : airportDirection === "dropoff"
-        ? AIRPORT_DROPOFF_MINIMUM_FARE
-        : STANDARD_MINIMUM_FARE;
-  const fareAfterMinimum = Math.max(adjustedFare, applicableMinimumFare);
   const eveningPricingApplied = isEveningFareActive(fareConfig, payload);
-  const eveningSurcharge = eveningPricingApplied
-    ? Math.round((fareAfterMinimum * fareConfig.eveningSurchargePercent) / 100)
-    : 0;
-  const airportPickupToll = airportDirection === "pickup" ? fareConfig.airportPickupToll : 0;
-  const finalFare = fareAfterMinimum + eveningSurcharge + airportPickupToll;
+  const amounts = calculateFareAmounts(
+    {
+      distanceKm,
+      fixedPrice: payload.fixedPrice,
+      vehicle: payload.vehicle,
+      passengerCount: payload.passengerCount,
+      babySeat: payload.babySeat,
+      airportDirection,
+      eveningPricingApplied,
+    },
+    fareConfig,
+  );
 
   return {
-    calculatedFareCents: adjustedFare * 100,
-    applicableMinimumFareCents: applicableMinimumFare * 100,
-    minimumAdjustmentCents: Math.max(0, applicableMinimumFare - adjustedFare) * 100,
-    eveningSurchargeCents: eveningSurcharge * 100,
-    airportPickupTollCents: Math.round(airportPickupToll * 100),
-    finalFareCents: finalFare * 100,
+    ...amounts,
     airportDirection,
     airportTerminalId: airportDirection ? payload.airportTerminalId : null,
     eveningPricingApplied,
@@ -1400,6 +1456,9 @@ function readBookingPayload(data: unknown): ParsedBookingRequestPayload {
 
 function readCallBookingRequest(data: unknown): CallBookingRequestPayload {
   const input = asObject(data, "call booking");
+  const bookingType = readBookingType(input.bookingType);
+  const scheduledAt =
+    bookingType === "later" ? readString(input.scheduledAt, "scheduledAt", 80) : null;
   const fareCents = readNumber(input.fareCents, "fareCents", 1, 10_000_000);
   const routeDistanceKm =
     input.routeDistanceKm === undefined || input.routeDistanceKm === null
@@ -1418,6 +1477,25 @@ function readCallBookingRequest(data: unknown): CallBookingRequestPayload {
 
   if (typeof input.isReturn !== "boolean") {
     throw new HttpsError("invalid-argument", "isReturn must be true or false.");
+  }
+
+  if (scheduledAt) {
+    const scheduledTime = parseSydneyDateTimeLocal(scheduledAt)?.getTime();
+
+    if (scheduledTime === undefined) {
+      throw new HttpsError("invalid-argument", "scheduledAt must be a valid Sydney date and time.");
+    }
+
+    if (scheduledTime < Date.now() - 5 * 60 * 1000) {
+      throw new HttpsError("failed-precondition", "Pickup time must be in the future.");
+    }
+
+    if (scheduledTime > Date.now() + 90 * 24 * 60 * 60 * 1000) {
+      throw new HttpsError(
+        "failed-precondition",
+        "Pickup time must be within the next 90 days.",
+      );
+    }
   }
 
   return {
@@ -1439,6 +1517,8 @@ function readCallBookingRequest(data: unknown): CallBookingRequestPayload {
     instructions: readString(input.instructions ?? "", "instructions", 320, {
       required: false,
     }),
+    bookingType,
+    scheduledAt,
     routeDistanceKm: routeDistanceKm && routeDistanceKm > 0 ? routeDistanceKm : null,
     routeDurationText,
   };
@@ -1467,8 +1547,47 @@ function readUpdateBookingStatusPayload(data: unknown): UpdateBookingStatusPaylo
   return {
     bookingId: readString(input.bookingId, "bookingId", 120),
     status: readAdminBookingStatus(input.status),
-    taxiNumber:
-      readString(input.taxiNumber ?? "", "taxiNumber", 40, { required: false }).trim() || undefined,
+  };
+}
+
+function readRequestId(value: unknown) {
+  const requestId = readString(value, "requestId", 80);
+
+  if (requestId.length < 8 || !/^[A-Za-z0-9_-]+$/.test(requestId)) {
+    throw new HttpsError(
+      "invalid-argument",
+      "requestId must be 8 to 80 URL-safe characters.",
+    );
+  }
+
+  return requestId;
+}
+
+function readAssignBookingRiderPayload(data: unknown): AssignBookingRiderPayload {
+  const input = asObject(data, "rider assignment");
+
+  return {
+    bookingId: readString(input.bookingId, "bookingId", 120),
+    riderPhone: normalizeRiderPhone(input.riderPhone),
+    requestId: readRequestId(input.requestId),
+  };
+}
+
+function readUpdateBookingTaxiPayload(data: unknown): UpdateBookingTaxiPayload {
+  const input = asObject(data, "taxi update");
+  const taxiNumber = readString(input.taxiNumber, "taxiNumber", 40);
+
+  if (!/^[A-Za-z0-9][A-Za-z0-9 /-]{0,39}$/.test(taxiNumber)) {
+    throw new HttpsError(
+      "invalid-argument",
+      "taxiNumber may contain only letters, numbers, spaces, slashes, and hyphens.",
+    );
+  }
+
+  return {
+    bookingId: readString(input.bookingId, "bookingId", 120),
+    taxiNumber,
+    requestId: readRequestId(input.requestId),
   };
 }
 
@@ -1688,6 +1807,20 @@ async function assertAdmin(uid?: string) {
   }
 }
 
+function assertActiveDispatchBooking(booking: BookingRecord) {
+  if (
+    booking.status !== "pending" &&
+    booking.status !== "accepted" &&
+    booking.status !== "tomorrow" &&
+    booking.status !== "future"
+  ) {
+    throw new HttpsError(
+      "failed-precondition",
+      "Rider and taxi assignments are available only for active bookings.",
+    );
+  }
+}
+
 function normalizeSmsPhone(value: unknown) {
   if (typeof value !== "string") {
     throw new HttpsError("invalid-argument", "A phone number is required.");
@@ -1704,6 +1837,28 @@ function normalizeSmsPhone(value: unknown) {
   }
 
   return withPlus;
+}
+
+function normalizeRiderPhone(value: unknown) {
+  if (typeof value !== "string") {
+    throw new HttpsError("invalid-argument", "A rider phone number is required.");
+  }
+
+  const compact = value.trim().replace(/[\s().-]/g, "");
+  const candidate = compact.startsWith("00") ? `+${compact.slice(2)}` : compact;
+  const parsedPhone = parsePhoneNumberFromString(
+    candidate,
+    candidate.startsWith("+") ? undefined : "AU",
+  );
+
+  if (!parsedPhone?.isValid()) {
+    throw new HttpsError(
+      "invalid-argument",
+      "Enter a valid Australian or international rider phone number.",
+    );
+  }
+
+  return normalizeSmsPhone(parsedPhone.number);
 }
 
 function readSmsMessage(value: unknown, maxLength = 480) {
@@ -1731,14 +1886,23 @@ function readSmsMessage(value: unknown, maxLength = 480) {
 }
 
 function getBookingSmsPhone(booking: BookingRecord): string | null {
-  const phone = booking.contact.phone.trim();
+  if (!booking.contact || typeof booking.contact !== "object") {
+    return null;
+  }
+
+  const phone = typeof booking.contact.phone === "string" ? booking.contact.phone.trim() : "";
+  const countryCode =
+    typeof booking.contact.countryCode === "string" ? booking.contact.countryCode : "";
   const rawCandidate =
     phone.startsWith("+") || phone.startsWith("00")
       ? phone
-      : `${booking.contact.countryCode}${phone}`;
+      : `${countryCode}${phone}`;
 
-  for (const candidate of [booking.contact.phoneE164, rawCandidate]) {
-    if (!candidate) {
+  const phoneE164 =
+    typeof booking.contact.phoneE164 === "string" ? booking.contact.phoneE164 : "";
+
+  for (const candidate of [phoneE164, rawCandidate]) {
+    if (typeof candidate !== "string" || !candidate) {
       continue;
     }
 
@@ -1784,6 +1948,70 @@ function buildBookingConfirmedMessage(booking: BookingRecord, taxiNumber?: strin
     ].join("\n"),
     640,
   );
+}
+
+function formatRiderPickupTime(booking: BookingRecord) {
+  if (booking.bookingType === "now") {
+    return "Now";
+  }
+
+  if (!booking.scheduledAt) {
+    return "Not provided";
+  }
+
+  const parsed = parseSydneyDateTimeLocal(booking.scheduledAt);
+  if (!parsed) {
+    return booking.scheduledAt.replace("T", " ");
+  }
+
+  return new Intl.DateTimeFormat("en-AU", {
+    timeZone: BUSINESS_TIME_ZONE,
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(parsed);
+}
+
+function buildRiderAssignmentMessage(booking: BookingRecord) {
+  const name =
+    booking.contact && typeof booking.contact.name === "string" ? booking.contact.name : "";
+  const pickupAddress =
+    booking.pickup && typeof booking.pickup.address === "string" ? booking.pickup.address : "";
+  const destinationAddress =
+    booking.destination && typeof booking.destination.address === "string"
+      ? booking.destination.address
+      : "";
+  const stops = Array.isArray(booking.stops) ? booking.stops : [];
+  // Reserve a shared address budget so every stop remains present while the complete
+  // dispatch message always fits the gateway's 640-character ceiling.
+  const addressCount = stops.length + 2;
+  const addressLimit = Math.max(45, Math.floor((390 - stops.length * 10) / addressCount));
+  const notes = typeof booking.notes === "string" ? booking.notes : "";
+
+  return readSmsMessage(
+    [
+      `Name: ${truncateSmsField(name, 60) || "Not provided"}`,
+      `Pickup time: ${formatRiderPickupTime(booking)}`,
+      `Pickup: ${truncateSmsField(pickupAddress, addressLimit)}`,
+      ...stops.map(
+        (stop, index) =>
+          `Stop ${index + 1}: ${truncateSmsField(
+            typeof stop?.address === "string" ? stop.address : "",
+            addressLimit,
+          )}`,
+      ),
+      `Drop-off: ${truncateSmsField(destinationAddress, addressLimit)}`,
+      `Instructions: ${truncateSmsField(notes, 100) || "None"}`,
+    ].join("\n"),
+    640,
+  );
+}
+
+function buildTaxiNumberUpdateMessage(taxiNumber: string) {
+  return `Your Taxi no is ${taxiNumber}.`;
 }
 
 function buildBookingReceivedMessage(booking: BookingRecord): string {
@@ -1930,19 +2158,12 @@ function buildSmsJob(
 }
 
 async function assertManualSmsRateLimit(uid: string) {
-  const hourKey = new Date().toISOString().slice(0, 13).replace(/[-T:]/g, "");
-  const rateRef = getDb().collection("smsRateLimits").doc(`${uid}_${hourKey}`);
+  const rateRef = getManualSmsRateLimitRef(uid);
 
   await getDb().runTransaction(async (transaction) => {
     const snapshot = await transaction.get(rateRef);
     const count = snapshot.exists ? Number(snapshot.get("count") ?? 0) : 0;
-
-    if (count >= 60) {
-      throw new HttpsError(
-        "resource-exhausted",
-        "Manual SMS limit reached. Try again next hour.",
-      );
-    }
+    assertManualSmsRateLimitCount(count);
 
     transaction.set(
       rateRef,
@@ -1950,6 +2171,20 @@ async function assertManualSmsRateLimit(uid: string) {
       { merge: true },
     );
   });
+}
+
+function getManualSmsRateLimitRef(uid: string) {
+  const hourKey = new Date().toISOString().slice(0, 13).replace(/[-T:]/g, "");
+  return getDb().collection("smsRateLimits").doc(`${uid}_${hourKey}`);
+}
+
+function assertManualSmsRateLimitCount(count: number) {
+  if (count >= 60) {
+    throw new HttpsError(
+      "resource-exhausted",
+      "Manual SMS limit reached. Try again next hour.",
+    );
+  }
 }
 
 export const createManualSmsJob = onCall({ region: REGION }, async (request) => {
@@ -1981,8 +2216,8 @@ export const createCallBookingWithSms = onCall({ region: REGION }, async (reques
     pickup: payload.pickup,
     destination: payload.destination,
     stops: payload.stops,
-    bookingType: "now",
-    scheduledAt: null,
+    bookingType: payload.bookingType,
+    scheduledAt: payload.scheduledAt,
     fixedPrice: true,
     paymentMethod: "pay_to_driver",
     vehicle: payload.vehicle,
@@ -2016,7 +2251,7 @@ export const createCallBookingWithSms = onCall({ region: REGION }, async (reques
     routeDistanceKm: payload.routeDistanceKm ?? 0,
     routeDurationText:
       routeMetricsStatus === "calculated" ? payload.routeDurationText : null,
-    pricingVersion: "v2",
+    pricingVersion: "v3",
     displayId,
     ...(payload.taxiNumber ? { taxiNumber: payload.taxiNumber } : {}),
     stripeCheckoutSessionId: null,
@@ -2070,6 +2305,387 @@ export const createCallBookingWithSms = onCall({ region: REGION }, async (reques
     status: "accepted" as const,
   };
 });
+
+export const assignBookingRider = onCall({ region: REGION }, async (request) => {
+  await assertAdmin(request.auth?.uid);
+  const payload = readAssignBookingRiderPayload(request.data);
+  const uid = request.auth!.uid;
+  const bookingRef = getDb().collection("bookings").doc(payload.bookingId);
+  const smsRef = getDb()
+    .collection("smsJobs")
+    .doc(`booking-rider-${payload.bookingId}-${payload.requestId}`);
+  const rateRef = getManualSmsRateLimitRef(uid);
+
+  const result = await getDb().runTransaction(async (transaction) => {
+    const bookingSnapshot = await transaction.get(bookingRef);
+    if (!bookingSnapshot.exists) {
+      throw new HttpsError("not-found", "Booking not found.");
+    }
+
+    const booking = bookingSnapshot.data() as BookingRecord;
+    assertActiveDispatchBooking(booking);
+
+    if (
+      booking.riderAssignmentRequestId === payload.requestId &&
+      booking.riderPhone !== payload.riderPhone
+    ) {
+      throw new HttpsError(
+        "failed-precondition",
+        "This requestId was already used for a different rider phone number.",
+      );
+    }
+
+    const smsSnapshot = await transaction.get(smsRef);
+    if (smsSnapshot.exists) {
+      if (
+        smsSnapshot.get("purpose") !== "rider_assignment" ||
+        smsSnapshot.get("phone") !== payload.riderPhone
+      ) {
+        throw new HttpsError(
+          "failed-precondition",
+          "This requestId was already used for a different rider assignment.",
+        );
+      }
+
+      return {
+        bookingId: payload.bookingId,
+        riderPhone: payload.riderPhone,
+        smsNotification: "already_exists" as const,
+        jobId: smsRef.id,
+      };
+    }
+
+    if (
+      booking.riderPhone === payload.riderPhone &&
+      booking.riderAssignmentRequestId !== payload.requestId
+    ) {
+      return {
+        bookingId: payload.bookingId,
+        riderPhone: payload.riderPhone,
+        smsNotification: "unchanged" as const,
+      };
+    }
+
+    const rateSnapshot = await transaction.get(rateRef);
+    const rateCount = rateSnapshot.exists ? Number(rateSnapshot.get("count") ?? 0) : 0;
+    assertManualSmsRateLimitCount(rateCount);
+
+    const displayId =
+      typeof booking.displayId === "string" && booking.displayId
+        ? booking.displayId
+        : payload.bookingId;
+    const smsJob = buildSmsJob(
+      payload.riderPhone,
+      buildRiderAssignmentMessage(booking),
+      "manual",
+      uid,
+      { id: payload.bookingId, displayId },
+    );
+
+    transaction.update(bookingRef, {
+      riderPhone: payload.riderPhone,
+      riderAssignedAt: FieldValue.serverTimestamp(),
+      riderAssignedByUid: uid,
+      riderAssignmentRequestId: payload.requestId,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    transaction.set(smsRef, {
+      ...smsJob,
+      purpose: "rider_assignment",
+      requestId: payload.requestId,
+      createdAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    transaction.set(
+      rateRef,
+      { count: rateCount + 1, updatedAt: FieldValue.serverTimestamp() },
+      { merge: true },
+    );
+
+    return {
+      bookingId: payload.bookingId,
+      riderPhone: payload.riderPhone,
+      smsNotification: "queued" as const,
+      jobId: smsRef.id,
+    };
+  });
+
+  logger.info("Booking rider assignment processed", {
+    adminUid: uid,
+    bookingId: payload.bookingId,
+    requestId: payload.requestId,
+    smsNotification: result.smsNotification,
+    jobId: result.jobId,
+  });
+
+  return result;
+});
+
+export const updateBookingTaxi = onCall(
+  { region: REGION, secrets: [resendApiKey] },
+  async (request) => {
+    await assertAdmin(request.auth?.uid);
+    const payload = readUpdateBookingTaxiPayload(request.data);
+    const uid = request.auth!.uid;
+    const bookingRef = getDb().collection("bookings").doc(payload.bookingId);
+    const smsRef = getDb()
+      .collection("smsJobs")
+      .doc(`booking-taxi-${payload.bookingId}-${payload.requestId}`);
+    const operationRef = getDb()
+      .collection("bookingDispatchRequests")
+      .doc(`taxi-update-${payload.bookingId}-${payload.requestId}`);
+    const rateRef = getManualSmsRateLimitRef(uid);
+
+    const transactionResult = await getDb().runTransaction(async (transaction) => {
+      const bookingSnapshot = await transaction.get(bookingRef);
+      if (!bookingSnapshot.exists) {
+        throw new HttpsError("not-found", "Booking not found.");
+      }
+
+      const booking = bookingSnapshot.data() as BookingRecord;
+      assertActiveDispatchBooking(booking);
+
+      if (
+        booking.taxiUpdateRequestId === payload.requestId &&
+        booking.taxiNumber !== payload.taxiNumber
+      ) {
+        throw new HttpsError(
+          "failed-precondition",
+          "This requestId was already used for a different taxi number.",
+        );
+      }
+
+      const operationSnapshot = await transaction.get(operationRef);
+      const smsSnapshot = await transaction.get(smsRef);
+
+      if (smsSnapshot.exists) {
+        if (
+          smsSnapshot.get("purpose") !== "taxi_update" ||
+          smsSnapshot.get("message") !== buildTaxiNumberUpdateMessage(payload.taxiNumber)
+        ) {
+          throw new HttpsError(
+            "failed-precondition",
+            "This requestId was already used for a different taxi update.",
+          );
+        }
+
+        return {
+          bookingId: payload.bookingId,
+          taxiNumber: payload.taxiNumber,
+          delivery: "sms_already_exists" as const,
+          jobId: smsRef.id,
+        };
+      }
+
+      if (operationSnapshot.exists) {
+        if (
+          operationSnapshot.get("purpose") !== "taxi_update" ||
+          operationSnapshot.get("taxiNumber") !== payload.taxiNumber
+        ) {
+          throw new HttpsError(
+            "failed-precondition",
+            "This requestId was already used for a different taxi update.",
+          );
+        }
+
+        const delivery = operationSnapshot.get("delivery");
+        if (delivery === "email_sent") {
+          return {
+            bookingId: payload.bookingId,
+            taxiNumber: payload.taxiNumber,
+            delivery: "email_already_exists" as const,
+          };
+        }
+        if (delivery === "no_recipient") {
+          return {
+            bookingId: payload.bookingId,
+            taxiNumber: payload.taxiNumber,
+            delivery: "no_recipient" as const,
+          };
+        }
+        if (delivery === "email_pending") {
+          const recipientEmail = operationSnapshot.get("recipientEmail");
+          const displayId = operationSnapshot.get("bookingDisplayId");
+          if (
+            typeof recipientEmail !== "string" ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail) ||
+            typeof displayId !== "string" ||
+            !displayId
+          ) {
+            throw new HttpsError("internal", "The pending taxi email record is invalid.");
+          }
+
+          return {
+            bookingId: payload.bookingId,
+            taxiNumber: payload.taxiNumber,
+            delivery: "email_pending" as const,
+            recipientEmail,
+            displayId,
+          };
+        }
+      }
+
+      if (
+        booking.taxiNumber === payload.taxiNumber &&
+        booking.taxiUpdateRequestId !== payload.requestId
+      ) {
+        return {
+          bookingId: payload.bookingId,
+          taxiNumber: payload.taxiNumber,
+          delivery: "unchanged" as const,
+        };
+      }
+
+      const customerPhone = getBookingSmsPhone(booking);
+      const displayId =
+        typeof booking.displayId === "string" && booking.displayId
+          ? booking.displayId
+          : payload.bookingId;
+      const bookingUpdate = {
+        taxiNumber: payload.taxiNumber,
+        taxiNumberUpdatedAt: FieldValue.serverTimestamp(),
+        taxiNumberUpdatedByUid: uid,
+        taxiUpdateRequestId: payload.requestId,
+        updatedAt: FieldValue.serverTimestamp(),
+      };
+
+      if (customerPhone) {
+        const rateSnapshot = await transaction.get(rateRef);
+        const rateCount = rateSnapshot.exists ? Number(rateSnapshot.get("count") ?? 0) : 0;
+        assertManualSmsRateLimitCount(rateCount);
+        const smsJob = buildSmsJob(
+          customerPhone,
+          buildTaxiNumberUpdateMessage(payload.taxiNumber),
+          "manual",
+          uid,
+          { id: payload.bookingId, displayId },
+        );
+
+        transaction.update(bookingRef, bookingUpdate);
+        transaction.set(smsRef, {
+          ...smsJob,
+          purpose: "taxi_update",
+          requestId: payload.requestId,
+          createdAt: FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+        transaction.set(
+          rateRef,
+          { count: rateCount + 1, updatedAt: FieldValue.serverTimestamp() },
+          { merge: true },
+        );
+
+        return {
+          bookingId: payload.bookingId,
+          taxiNumber: payload.taxiNumber,
+          delivery: "sms_queued" as const,
+          jobId: smsRef.id,
+        };
+      }
+
+      const recipientEmail =
+        booking.bookingSource !== "call_booking" ? getValidBookingEmail(booking) : null;
+      transaction.update(bookingRef, bookingUpdate);
+
+      if (recipientEmail) {
+        transaction.set(operationRef, {
+          purpose: "taxi_update",
+          bookingId: payload.bookingId,
+          bookingDisplayId: displayId,
+          taxiNumber: payload.taxiNumber,
+          requestId: payload.requestId,
+          recipientEmail,
+          delivery: "email_pending",
+          createdByUid: uid,
+          createdAt: FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+        return {
+          bookingId: payload.bookingId,
+          taxiNumber: payload.taxiNumber,
+          delivery: "email_pending" as const,
+          recipientEmail,
+          displayId,
+        };
+      }
+
+      transaction.set(operationRef, {
+        purpose: "taxi_update",
+        bookingId: payload.bookingId,
+        bookingDisplayId: displayId,
+        taxiNumber: payload.taxiNumber,
+        requestId: payload.requestId,
+        delivery: "no_recipient",
+        createdByUid: uid,
+        createdAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+      return {
+        bookingId: payload.bookingId,
+        taxiNumber: payload.taxiNumber,
+        delivery: "no_recipient" as const,
+      };
+    });
+
+    if (transactionResult.delivery !== "email_pending") {
+      logger.info("Booking taxi update processed", {
+        adminUid: uid,
+        bookingId: payload.bookingId,
+        requestId: payload.requestId,
+        delivery: transactionResult.delivery,
+        jobId: transactionResult.jobId,
+      });
+      return transactionResult;
+    }
+
+    try {
+      await sendTaxiNumberUpdateEmail(
+        payload.bookingId,
+        transactionResult.displayId,
+        transactionResult.recipientEmail,
+        payload.taxiNumber,
+        payload.requestId,
+      );
+    } catch (error) {
+      logger.error("Taxi number update email failed", {
+        bookingId: payload.bookingId,
+        requestId: payload.requestId,
+        error: error instanceof Error ? error.message : "Unknown Resend error.",
+      });
+      throw new HttpsError("internal", "Unable to send the taxi number update email.");
+    }
+
+    await getDb().runTransaction(async (transaction) => {
+      const [operationSnapshot, bookingSnapshot] = await Promise.all([
+        transaction.get(operationRef),
+        transaction.get(bookingRef),
+      ]);
+
+      if (operationSnapshot.exists && operationSnapshot.get("delivery") !== "email_sent") {
+        transaction.update(operationRef, {
+          delivery: "email_sent",
+          deliveredAt: FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+      }
+      if (
+        bookingSnapshot.exists &&
+        bookingSnapshot.get("taxiUpdateRequestId") === payload.requestId
+      ) {
+        transaction.update(bookingRef, {
+          taxiUpdateEmailRequestId: payload.requestId,
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+      }
+    });
+
+    return {
+      bookingId: payload.bookingId,
+      taxiNumber: payload.taxiNumber,
+      delivery: "email_sent" as const,
+    };
+  },
+);
 
 export const retrySmsJob = onCall({ region: REGION }, async (request) => {
   await assertAdmin(request.auth?.uid);
@@ -2703,7 +3319,7 @@ async function persistAdminStatusWithSms(
     if (!existingJob.exists && phone) {
       const job = buildSmsJob(
         phone,
-        buildBookingStatusMessage(booking, status, extraFields.taxiNumber as string | undefined),
+        buildBookingStatusMessage(booking, status),
         "booking_status",
         adminUid,
         { id: bookingId, displayId: booking.displayId },
@@ -2937,7 +3553,7 @@ export const createBookingCheckout = onCall(
       currency: CURRENCY,
       routeDistanceKm: routeMetrics.distanceKm,
       routeDurationText: routeMetrics.durationText,
-      pricingVersion: "v2",
+      pricingVersion: "v3",
       airportDirection,
       fareBreakdown,
       displayId,
@@ -3193,7 +3809,7 @@ export const updateBookingStatus = onCall(
   async (request) => {
     await assertAdmin(request.auth?.uid);
 
-    const { bookingId, status, taxiNumber } = readUpdateBookingStatusPayload(request.data);
+    const { bookingId, status } = readUpdateBookingStatusPayload(request.data);
     const bookingRef = getDb().collection("bookings").doc(bookingId);
     const bookingSnapshot = await bookingRef.get();
 
@@ -3221,7 +3837,6 @@ export const updateBookingStatus = onCall(
           "pay_to_driver",
           {
             paymentMethod: booking.paymentMethod,
-            ...(taxiNumber ? { taxiNumber } : {}),
           },
           request.auth!.uid,
         );
@@ -3233,12 +3848,11 @@ export const updateBookingStatus = onCall(
         "pay_to_driver",
         {
           paymentMethod: booking.paymentMethod,
-          ...(taxiNumber ? { taxiNumber } : {}),
         },
         request.auth!.uid,
       );
       if (status === "accepted") {
-        await trySendBookingConfirmedEmail(bookingId, booking, taxiNumber);
+        await trySendBookingConfirmedEmail(bookingId, booking);
       }
       return result;
     }
@@ -3341,12 +3955,11 @@ export const updateBookingStatus = onCall(
       booking.paymentStatus,
       {
         paymentMethod: "online",
-        ...(taxiNumber ? { taxiNumber } : {}),
       },
       request.auth!.uid,
     );
     if (status === "accepted") {
-      await trySendBookingConfirmedEmail(bookingId, booking, taxiNumber);
+      await trySendBookingConfirmedEmail(bookingId, booking);
     }
     return result;
   },

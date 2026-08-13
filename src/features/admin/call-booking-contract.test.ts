@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 const functionsSourceUrl = new URL("../../../functions/src/index.ts", import.meta.url);
 const smsPanelSourceUrl = new URL("./components/admin-sms-panel.tsx", import.meta.url);
 const dashboardSourceUrl = new URL("./components/admin-dashboard.tsx", import.meta.url);
+const bookingServiceSourceUrl = new URL("../booking/lib/booking-service.ts", import.meta.url);
+const bookingTypesSourceUrl = new URL("../booking/types/booking.ts", import.meta.url);
 
 describe("call booking callable contract", () => {
   it("creates an authenticated accepted booking and linked SMS in one batch", async () => {
@@ -18,6 +20,8 @@ describe("call booking callable contract", () => {
     expect(callable).toContain('bookingSource: "call_booking"');
     expect(callable).toContain('status: "accepted"');
     expect(callable).toContain('paymentMethod: "pay_to_driver"');
+    expect(callable).toContain("bookingType: payload.bookingType");
+    expect(callable).toContain("scheduledAt: payload.scheduledAt");
     expect(callable).toContain('"booking_status"');
     expect(callable).toContain("luggage: payload.luggage");
     expect(callable).toContain("callBookingPaymentType: payload.callBookingPaymentType");
@@ -37,6 +41,8 @@ describe("call booking callable contract", () => {
       "pickup,",
       "destination,",
       "stops: routeWaypoints",
+      "bookingType,",
+      'scheduledAt: bookingType === "later" ? scheduledAt : null',
       "passengerCount,",
       "luggage,",
       "callBookingPaymentType,",
@@ -50,6 +56,17 @@ describe("call booking callable contract", () => {
     }
   });
 
+  it("offers Now/Later scheduling with Sydney bounds and validation", async () => {
+    const source = await readFile(smsPanelSourceUrl, "utf8");
+
+    expect(source).toContain('useState<BookingType>("now")');
+    expect(source).toContain('type="datetime-local"');
+    expect(source).toContain("min={minScheduledAt}");
+    expect(source).toContain("max={maxScheduledAt}");
+    expect(source).toContain("getAdminSmsScheduleError(bookingType, scheduledAt)");
+    expect(source).toContain('bookingType === "later" ? scheduledAt : ""');
+  });
+
   it("validates call-booking luggage and informational payment type", async () => {
     const source = await readFile(functionsSourceUrl, "utf8");
 
@@ -57,6 +74,10 @@ describe("call booking callable contract", () => {
     expect(source).toContain(
       "callBookingPaymentType: readCallBookingPaymentType(input.callBookingPaymentType)",
     );
+    expect(source).toContain("readBookingType(input.bookingType)");
+    expect(source).toContain("scheduledAt");
+    expect(source).toContain("parseSydneyDateTimeLocal(scheduledAt)");
+    expect(source).toContain("90 * 24 * 60 * 60 * 1000");
     expect(source).toContain('value === "cash" || value === "card" || value === "cabcharge"');
   });
 
@@ -73,6 +94,91 @@ describe("call booking callable contract", () => {
     ]) {
       expect(source).toContain(phrase);
     }
+  });
+
+  it("keeps rider assignment and taxi replacement as separate idempotent callables", async () => {
+    const [functionsSource, serviceSource, typesSource, dashboardSource] = await Promise.all([
+      readFile(functionsSourceUrl, "utf8"),
+      readFile(bookingServiceSourceUrl, "utf8"),
+      readFile(bookingTypesSourceUrl, "utf8"),
+      readFile(dashboardSourceUrl, "utf8"),
+    ]);
+
+    for (const callableName of ["assignBookingRider", "updateBookingTaxi"]) {
+      expect(functionsSource).toContain(`export const ${callableName}`);
+      expect(serviceSource).toContain(`"${callableName}"`);
+      expect(dashboardSource).toContain(callableName);
+    }
+
+    for (const payloadField of ["bookingId", "requestId", "riderPhone", "taxiNumber"]) {
+      expect(serviceSource).toContain(payloadField);
+    }
+
+    for (const metadataField of [
+      "riderAssignedAt",
+      "riderAssignedByUid",
+      "riderAssignmentRequestId",
+      "taxiNumberUpdatedAt",
+      "taxiNumberUpdatedByUid",
+      "taxiUpdateRequestId",
+    ]) {
+      expect(functionsSource).toContain(metadataField);
+      expect(typesSource).toContain(metadataField);
+    }
+
+    expect(functionsSource).toContain('purpose: "rider_assignment"');
+    expect(functionsSource).toContain('purpose: "taxi_update"');
+    expect(typesSource).toContain('smsNotification: "queued" | "already_exists" | "unchanged"');
+    for (const delivery of ["sms_queued", "email_sent", "no_recipient", "unchanged"]) {
+      expect(typesSource).toContain(`"${delivery}"`);
+    }
+  });
+
+  it("limits rider dispatch content to the approved fields", async () => {
+    const source = await readFile(functionsSourceUrl, "utf8");
+    const riderMessage = source.slice(
+      source.indexOf("function buildRiderAssignmentMessage"),
+      source.indexOf("function buildTaxiNumberUpdateMessage"),
+    );
+
+    for (const field of [
+      "Name:",
+      "Pickup time:",
+      "Pickup:",
+      "Stop ${index + 1}:",
+      "Drop-off:",
+      "Instructions:",
+    ]) {
+      expect(riderMessage).toContain(field);
+    }
+    for (const forbiddenField of ["Fare:", "Payment:", "Phone:", "Passengers:"]) {
+      expect(riderMessage).not.toContain(forbiddenField);
+    }
+    expect(riderMessage).toContain('|| "None"');
+    expect(riderMessage).toContain("readSmsMessage(");
+    expect(riderMessage).toContain("640");
+  });
+
+  it("uses the exact taxi-only message and website email fallback", async () => {
+    const source = await readFile(functionsSourceUrl, "utf8");
+    const taxiMessage = source.slice(
+      source.indexOf("function buildTaxiNumberUpdateMessage"),
+      source.indexOf("function buildBookingReceivedMessage"),
+    );
+    const taxiCallable = source.slice(
+      source.indexOf("export const updateBookingTaxi"),
+      source.indexOf("export const retrySmsJob"),
+    );
+
+    expect(taxiMessage).toContain("Your Taxi no is ${taxiNumber}.");
+    expect(taxiCallable).toContain("getBookingSmsPhone(booking)");
+    expect(taxiCallable).toContain('booking.bookingSource !== "call_booking"');
+    expect(taxiCallable).toContain("getValidBookingEmail(booking)");
+    expect(taxiCallable).toContain('delivery: "no_recipient"');
+    expect(taxiCallable).toContain('delivery: "email_pending"');
+    expect(taxiCallable).toContain('delivery: "email_sent"');
+    expect(taxiCallable).toContain("taxiUpdateRequestId");
+    expect(taxiCallable).toContain("requestId: payload.requestId");
   });
 
   it("renders backward-compatible call-booking and unavailable-route labels", async () => {

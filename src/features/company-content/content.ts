@@ -462,7 +462,7 @@ export const defaultCompanyContent: CompanyContent = {
     terms: {
       title: "Terms and conditions",
       eyebrow: "Terms",
-      updated: "21 July 2026",
+      updated: "13 August 2026",
       imageUrl: "",
       imageAlt: "",
       sections: [
@@ -483,8 +483,8 @@ export const defaultCompanyContent: CompanyContent = {
           heading: "Fares and payment",
           body:
             "The booking flow shows a fare estimate and itemised adjustments before submission. The server independently recalculates the route and fare and its confirmed amount is authoritative.\n\n" +
-            "Minimum fares are $30 for a standard booking, $45 for a recognised airport pickup, and $40 for a recognised airport drop-off. After the applicable minimum is enforced, a configurable night percentage applies once when the pickup time falls in the displayed Australia/Sydney night-pricing window. Airport-to-airport trips use the higher airport-pickup minimum. Multi-stop bookings receive the night adjustment only once.\n\n" +
-            "The calculation also reflects route distance, fixed-fare or metered-estimate choice, vehicle/service, eligible extra passengers, baby seat, and the current global fare adjustment. The exact active night percentage and hours are shown in the booking flow. See the Fare pricing policy for the complete calculation order, included items, and possible charges not included in the website amount.\n\n" +
+            "Default minimum fares are $38 for a standard booking, $45 for a recognised airport pickup, and $40 for a recognised airport drop-off. The active values are controlled by dispatch fare settings. After the applicable minimum is enforced, a configurable night percentage applies once when the pickup time falls in the displayed Australia/Sydney night-pricing window. Airport-to-airport trips use the airport-pickup minimum. Multi-stop bookings receive the night adjustment only once.\n\n" +
+            "The calculation also reflects total route distance, fixed-fare or metered-estimate choice, vehicle/service, eligible extra passengers, baby seat, and one active distance adjustment: up to and including 12.0 km, or over 12.0 km. The exact active night percentage and hours are shown in the booking flow. See the Fare pricing policy for the complete calculation order, included items, and possible charges not included in the website amount.\n\n" +
             "If you choose online payment, Stripe may authorize the fare before dispatch. The card is intended to be captured only when the ride is marked completed. If you choose pay to driver, the fare is paid directly to the driver.\n\n" +
             "Fixed fare means the fare shown for the selected route, vehicle/service, passenger count, baby seat choice, and pickup time applies to that confirmed booking request. We do not add a separate website booking charge after the fixed fare is confirmed.\n\n" +
             "If you ask to change the pickup, destination, route, vehicle/service, passenger requirements, pickup time, or add a new service after confirmation, dispatch may provide a new fare before continuing with the changed request.",
@@ -527,7 +527,7 @@ export const defaultCompanyContent: CompanyContent = {
     fare: {
       title: "Fare pricing policy",
       eyebrow: "Transparent pricing",
-      updated: "19 July 2026",
+      updated: "13 August 2026",
       imageUrl: "",
       imageAlt: "",
       sections: [
@@ -541,7 +541,7 @@ export const defaultCompanyContent: CompanyContent = {
           id: "fare-calculation",
           heading: "How the website fare is calculated",
           body:
-            "The website first calculates the existing route fare using route distance, the fixed-fare or metered-estimate choice, vehicle/service selection, eligible extra-passenger adjustments, baby seat, and the active global fare adjustment.\n\nIt then enforces one applicable minimum:\n\n- $45 AUD when the pickup is a recognised Sydney Airport location.\n- $40 AUD when the destination is a recognised Sydney Airport location.\n- $30 AUD for other bookings.\n\nIf both pickup and destination are recognised airport locations, the $45 airport-pickup minimum applies.",
+            "The website first calculates the route fare using the exact total route distance, the fixed-fare or metered-estimate choice, vehicle/service selection, eligible extra-passenger adjustments, and baby seat. It then applies exactly one active distance adjustment: the short-trip setting for routes up to and including 12.0 km, or the long-trip setting for routes over 12.0 km.\n\nIt then enforces one applicable minimum. The defaults are:\n\n- $45 AUD when the pickup is a recognised Sydney Airport location.\n- $40 AUD when the destination is a recognised Sydney Airport location.\n- $38 AUD for other bookings.\n\nDispatch can update these values in the fare settings. If both pickup and destination are recognised airport locations, the airport-pickup minimum applies.",
         },
         {
           id: "night-pricing",
@@ -553,7 +553,7 @@ export const defaultCompanyContent: CompanyContent = {
           id: "fare-breakdown",
           heading: "What you see before submitting",
           body:
-            "The fare disclosure identifies the calculated route fare, any minimum-fare adjustment, any night percentage increase, and the estimated total. Only applicable monetary adjustments are added to the total. The pricing-rules notice also states the current minimum fares and active night rule even when a surcharge is not currently applicable.",
+            "The fare disclosure identifies the calculated route fare, any minimum-fare adjustment, any night percentage increase, and the estimated total. Only applicable monetary adjustments are added to the total. The exact route distance remains part of the calculation even when it contains a decimal value.",
         },
         {
           id: "included-excluded",
@@ -571,7 +571,7 @@ export const defaultCompanyContent: CompanyContent = {
           id: "settings-snapshot",
           heading: "Confirmed bookings and later setting changes",
           body:
-            "Each new booking stores the fare total and an auditable pricing snapshot, including the applicable minimum, airport classification, night percentage and hours, and pricing time. A later admin change to general fare settings does not silently change an already-confirmed booking. If pricing-related trip details are changed, dispatch must provide any revised fare before proceeding.",
+            "Each new booking stores the fare total and an auditable pricing snapshot, including the applied distance band and multiplier, applicable minimum, airport classification, night percentage and hours, and pricing time. A later admin change to general fare settings does not silently change an already-confirmed booking. If pricing-related trip details are changed, dispatch must provide any revised fare before proceeding.",
         },
         {
           id: "fare-questions",
@@ -876,6 +876,8 @@ function normalizeSections(value: unknown, fallback: EditableContentSection[]): 
     "analytics-storage",
     "cookies-local-storage",
     "fares-payment",
+    "fare-calculation",
+    "fare-breakdown",
   ]);
 
   const normalized = source.map((item, index) => {

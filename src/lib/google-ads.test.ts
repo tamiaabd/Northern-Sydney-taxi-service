@@ -146,6 +146,7 @@ describe("google ads multi-account config", () => {
       "G-2QX2CWQ2P7",
       "AW-18168503671",
       "AW-18318314053",
+      "AW-18375232449",
     ];
     const { setMeasurementConsent } = await import("@/lib/google-ads");
 

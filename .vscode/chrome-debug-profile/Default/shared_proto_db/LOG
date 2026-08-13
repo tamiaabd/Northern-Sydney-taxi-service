@@ -1,4 +1,7 @@
-2026/08/04-01:37:07.239 8e38 Reusing MANIFEST D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\shared_proto_db/MANIFEST-000001
-2026/08/04-01:37:07.240 8e38 Recovering log #4
-2026/08/04-01:37:07.243 8e38 (ignoring error) D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\shared_proto_db/000004.log: dropping 4694 bytes; Corruption: missing start of fragmented record(2)
-2026/08/04-01:37:07.243 8e38 Reusing old log D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\shared_proto_db/000004.log 
+2026/08/11-15:45:12.330 96f8 Reusing MANIFEST D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\shared_proto_db/MANIFEST-000001
+2026/08/11-15:45:12.477 96f8 Recovering log #4
+2026/08/11-15:45:12.893 96f8 (ignoring error) D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\shared_proto_db/000004.log: dropping 4694 bytes; Corruption: missing start of fragmented record(2)
+2026/08/11-15:45:12.894 96f8 Reusing old log D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\shared_proto_db/000004.log 
+2026/08/11-15:45:18.161 96b0 Level-0 table #8: started
+2026/08/11-15:45:18.242 96b0 Level-0 table #8: 113481 bytes OK
+2026/08/11-15:45:18.397 96b0 Delete type=0 #4

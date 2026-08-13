@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { httpsCallable } from "firebase/functions";
 import { collection, doc, limit, onSnapshot, orderBy, query } from "firebase/firestore";
-import { MessageSquare, Plus, RefreshCw, Send, X } from "lucide-react";
+import { CalendarDays, MessageSquare, Plus, RefreshCw, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import {
   buildAdminBookingSmsMessage,
+  getAdminSmsScheduleBounds,
+  getAdminSmsScheduleError,
   MAX_SMS_MESSAGE_LENGTH,
   toggleReturnFareCents,
 } from "@/features/admin/lib/admin-sms-message";
@@ -42,6 +44,7 @@ import {
   MAX_DESTINATIONS_TOTAL,
 } from "@/features/booking/store/booking-store";
 import type {
+  BookingType,
   CallBookingPaymentType,
   Location,
   LuggageCount,
@@ -65,6 +68,7 @@ interface SmsJob {
   bookingDisplayId?: string;
   bookingStatus?: string;
   refundId?: string;
+  purpose?: "rider_assignment" | "taxi_update";
   attempts?: number;
   lastError?: string | null;
   createdAt?: { toDate?: () => Date } | null;
@@ -82,6 +86,8 @@ interface CreateCallBookingRequest {
   pickup: Location;
   destination: Location;
   stops: Location[];
+  bookingType: BookingType;
+  scheduledAt: string | null;
   vehicle: ServiceName;
   passengerCount: PassengerCount;
   luggage: LuggageCount;
@@ -130,7 +136,15 @@ function formatDate(value: SmsJob["createdAt"]) {
 
 function formatSmsJobLabel(job: SmsJob) {
   const bookingId = job.bookingDisplayId ?? "";
-  if (job.type === "manual") return "Manual message";
+  if (job.type === "manual") {
+    if (job.purpose === "rider_assignment") {
+      return `Rider assignment ${bookingId}`.trim();
+    }
+    if (job.purpose === "taxi_update") {
+      return `Taxi update ${bookingId}`.trim();
+    }
+    return "Manual message";
+  }
   if (job.type === "booking_refund") return `Refund ${bookingId}`.trim();
   if (job.type === "booking_status") {
     const status = job.bookingStatus
@@ -167,6 +181,8 @@ export function AdminSmsPanel() {
   const [pickup, setPickup] = useState<Location | null>(null);
   const [destination, setDestination] = useState<Location | null>(null);
   const [stops, setStops] = useState<AdminDestinationStop[]>([]);
+  const [bookingType, setBookingType] = useState<BookingType>("now");
+  const [scheduledAt, setScheduledAt] = useState("");
   const [passengerCount, setPassengerCount] =
     useState<PassengerCount>(DEFAULT_PASSENGER_COUNT);
   const [luggage, setLuggage] = useState<LuggageCount>(DEFAULT_LUGGAGE_COUNT);
@@ -188,6 +204,10 @@ export function AdminSmsPanel() {
   const lastAutomaticPricingKeyRef = useRef("");
   const nextStopKeyRef = useRef(0);
   const db = useMemo(() => getClientDb(), []);
+  const { minScheduledAt, maxScheduledAt } = useMemo(
+    () => getAdminSmsScheduleBounds(),
+    [],
+  );
   const routeWaypoints = useMemo(
     () =>
       stops
@@ -221,11 +241,21 @@ export function AdminSmsPanel() {
         luggage,
         babySeat: false,
         fareConfig,
-        bookingType: "now",
-        scheduledAt: "",
+        bookingType,
+        scheduledAt: bookingType === "later" ? scheduledAt : "",
         airportTerminalId: null,
       }),
-    [destination, fareConfig, luggage, passengerCount, pickup, routeMetrics.distanceKm, vehicle],
+    [
+      bookingType,
+      destination,
+      fareConfig,
+      luggage,
+      passengerCount,
+      pickup,
+      routeMetrics.distanceKm,
+      scheduledAt,
+      vehicle,
+    ],
   );
   const automaticPricingKey = useMemo(() => {
     if (!automaticFareBreakdown || !pickup || !destination || routeMetrics.distanceKm === null) {
@@ -236,11 +266,17 @@ export function AdminSmsPanel() {
       pickup.id,
       destination.id,
       routeMetrics.distanceKm,
+      bookingType,
+      bookingType === "later" ? scheduledAt : "",
       passengerCount,
       luggage,
       vehicle,
       ...routeWaypoints.map((location) => location.id),
       fareConfig.fareMultiplier,
+      fareConfig.shortTripFareMultiplier,
+      fareConfig.standardMinimumFare,
+      fareConfig.airportPickupMinimumFare,
+      fareConfig.airportDropoffMinimumFare,
       fareConfig.eveningPricingEnabled,
       fareConfig.eveningSurchargePercent,
       fareConfig.eveningStartTime,
@@ -249,6 +285,7 @@ export function AdminSmsPanel() {
     ].join("|");
   }, [
     automaticFareBreakdown,
+    bookingType,
     destination,
     fareConfig,
     passengerCount,
@@ -256,6 +293,7 @@ export function AdminSmsPanel() {
     pickup,
     routeMetrics.distanceKm,
     routeWaypoints,
+    scheduledAt,
     vehicle,
   ]);
 
@@ -265,6 +303,8 @@ export function AdminSmsPanel() {
         name,
         pickup: pickup?.address ?? "",
         destinations: messageDestinations,
+        bookingType,
+        scheduledAt: bookingType === "later" ? scheduledAt : "",
         passengerCount,
         luggage,
         paymentType: callBookingPaymentType,
@@ -275,6 +315,7 @@ export function AdminSmsPanel() {
         instructions,
       }),
     [
+      bookingType,
       fareCents,
       instructions,
       isReturn,
@@ -284,6 +325,7 @@ export function AdminSmsPanel() {
       luggage,
       callBookingPaymentType,
       pickup?.address,
+      scheduledAt,
       taxiNumber,
       vehicle,
     ],
@@ -413,6 +455,8 @@ export function AdminSmsPanel() {
     setPickup(null);
     setDestination(null);
     setStops([]);
+    setBookingType("now");
+    setScheduledAt("");
     setPassengerCount(DEFAULT_PASSENGER_COUNT);
     setLuggage(DEFAULT_LUGGAGE_COUNT);
     setCallBookingPaymentType(DEFAULT_PAYMENT_TYPE);
@@ -445,6 +489,11 @@ export function AdminSmsPanel() {
       setError("Select or enter the pickup and every destination address.");
       return;
     }
+    const scheduleError = getAdminSmsScheduleError(bookingType, scheduledAt);
+    if (scheduleError) {
+      setError(scheduleError);
+      return;
+    }
     if (fareCents === null || fareCents <= 0) {
       setError("Enter a fare greater than zero.");
       return;
@@ -468,6 +517,8 @@ export function AdminSmsPanel() {
         pickup,
         destination,
         stops: routeWaypoints,
+        bookingType,
+        scheduledAt: bookingType === "later" ? scheduledAt : null,
         vehicle,
         passengerCount,
         luggage,
@@ -582,6 +633,56 @@ export function AdminSmsPanel() {
               <Plus className="h-4 w-4" aria-hidden="true" />
               Add destination
             </button>
+          )}
+
+          <div
+            className="grid grid-cols-2 rounded-md bg-slate-100 p-1"
+            role="group"
+            aria-label="Pickup timing"
+          >
+            {(["now", "later"] as const).map((type) => (
+              <button
+                key={type}
+                type="button"
+                aria-pressed={bookingType === type}
+                onClick={() => setBookingType(type)}
+                className={`h-10 rounded text-sm font-semibold transition ${
+                  bookingType === type
+                    ? "bg-white text-navy shadow-sm"
+                    : "text-slate-600 hover:text-navy"
+                }`}
+              >
+                {type === "now" ? "Now" : "Later"}
+              </button>
+            ))}
+          </div>
+
+          {bookingType === "later" && (
+            <div>
+              <Label className="font-bold text-navy" htmlFor="sms-scheduled-at">
+                Date &amp; Time <span className="font-normal text-slate-500">(Sydney time)</span>
+              </Label>
+              <div className="relative mt-1">
+                <CalendarDays
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                  aria-hidden="true"
+                />
+                <Input
+                  id="sms-scheduled-at"
+                  type="datetime-local"
+                  value={scheduledAt}
+                  min={minScheduledAt}
+                  max={maxScheduledAt}
+                  step={60}
+                  className="pl-10"
+                  onChange={(event) => setScheduledAt(event.target.value)}
+                  required
+                />
+              </div>
+              <p className="mt-1 text-xs text-slate-500">
+                Choose a pickup within the next 90 days.
+              </p>
+            </div>
           )}
 
           {routeMetrics.isCalculating && (

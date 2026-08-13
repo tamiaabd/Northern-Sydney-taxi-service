@@ -18,6 +18,7 @@ import type {
 import {
   DEFAULT_FARE_CONFIG,
   DEFAULT_FARE_MULTIPLIER,
+  SHORT_TRIP_MAX_DISTANCE_KM,
   type FareConfig,
   isEveningFareActive,
   normalizeFareConfig,
@@ -75,10 +76,7 @@ const FINAL_STEP = 4;
 export const ONLINE_AUTHORIZATION_MAX_MS = 6 * 24 * 60 * 60 * 1000;
 // Pickup + up to this many destinations (final + intermediate stops) per trip.
 export const MAX_DESTINATIONS_TOTAL = 5;
-const STANDARD_MINIMUM_FARE = 30;
-const AIRPORT_PICKUP_MINIMUM_FARE = 45;
-const AIRPORT_DROPOFF_MINIMUM_FARE = 40;
-const BABY_SEAT_SURCHARGE = 12;
+const BABY_SEAT_SURCHARGE_CENTS = 1_200;
 const DEFAULT_PASSENGER_COUNT: PassengerCount = 1;
 const DEFAULT_LUGGAGE_COUNT: LuggageCount = 0;
 // Per-vehicle multipliers applied to the route distance fare. Sedan is the reduced baseline;
@@ -121,7 +119,7 @@ function normalizeVehicleName(vehicle: string) {
 function getExtraPassengerSurcharge(
   vehicle: string,
   passengerCount: PassengerCount,
-  baseDistanceFare: number,
+  baseDistanceFareCents: number,
 ) {
   const includedPassengers = INCLUDED_PASSENGERS_BY_VEHICLE[vehicle];
 
@@ -131,7 +129,7 @@ function getExtraPassengerSurcharge(
 
   const extraPassengers = Math.max(0, passengerCount - includedPassengers);
 
-  return Math.round(extraPassengers * baseDistanceFare * EXTRA_PASSENGER_FARE_RATIO);
+  return Math.round(extraPassengers * baseDistanceFareCents * EXTRA_PASSENGER_FARE_RATIO);
 }
 
 export function getDisallowedVehicles(passengerCount: PassengerCount): readonly string[] {
@@ -215,7 +213,9 @@ function estimateFareForDistance(distanceKm: number, fixedPrice: boolean) {
   const bookingFee = fixedPrice ? 5.75 : 3.2;
   const fixedPriceBuffer = fixedPrice ? 1.08 : 1;
 
-  return Math.round((baseFare + distanceKm * premiumKmRate + bookingFee) * fixedPriceBuffer);
+  return Math.round(
+    (baseFare + distanceKm * premiumKmRate + bookingFee) * fixedPriceBuffer * 100,
+  );
 }
 
 function getServicePriceMultiplier(vehicle: string) {
@@ -259,43 +259,59 @@ export function calculateFareBreakdown({
     return null;
   }
 
-  const distanceFare = estimateFareForDistance(routeDistanceKm, fixedPrice);
-  const baseFare = Math.round(distanceFare * getServicePriceMultiplier(vehicle));
-  const extraPassengerSurcharge = getExtraPassengerSurcharge(
+  const distanceFareCents = estimateFareForDistance(routeDistanceKm, fixedPrice);
+  const baseFareCents = Math.round(
+    distanceFareCents * getServicePriceMultiplier(vehicle),
+  );
+  const extraPassengerSurchargeCents = getExtraPassengerSurcharge(
     vehicle,
     passengerCount,
-    distanceFare,
+    distanceFareCents,
   );
-  const babySeatSurcharge = babySeat ? BABY_SEAT_SURCHARGE : 0;
-  const adjustedFare = Math.round(
-    (baseFare + extraPassengerSurcharge + babySeatSurcharge) * fareConfig.fareMultiplier,
+  const babySeatSurchargeCents = babySeat ? BABY_SEAT_SURCHARGE_CENTS : 0;
+  const distanceBand =
+    routeDistanceKm <= SHORT_TRIP_MAX_DISTANCE_KM ? "up_to_12_km" : "over_12_km";
+  const appliedFareMultiplier =
+    distanceBand === "up_to_12_km"
+      ? fareConfig.shortTripFareMultiplier
+      : fareConfig.fareMultiplier;
+  const adjustedFareCents = Math.round(
+    (baseFareCents + extraPassengerSurchargeCents + babySeatSurchargeCents) *
+      appliedFareMultiplier,
   );
   const airportDirection = deriveAirportDirection(pickup, destination);
-  const applicableMinimumFare =
-    airportDirection === "pickup"
-      ? AIRPORT_PICKUP_MINIMUM_FARE
+  const applicableMinimumFareCents = Math.round(
+    (airportDirection === "pickup"
+      ? fareConfig.airportPickupMinimumFare
       : airportDirection === "dropoff"
-        ? AIRPORT_DROPOFF_MINIMUM_FARE
-        : STANDARD_MINIMUM_FARE;
-  const fareAfterMinimum = Math.max(applicableMinimumFare, adjustedFare);
+        ? fareConfig.airportDropoffMinimumFare
+        : fareConfig.standardMinimumFare) * 100,
+  );
+  const fareAfterMinimumCents = Math.max(applicableMinimumFareCents, adjustedFareCents);
   const eveningPricingApplied = isEveningFareActive(
     fareConfig,
     bookingType,
     scheduledAt,
   );
-  const eveningSurcharge = eveningPricingApplied
-    ? Math.round((fareAfterMinimum * fareConfig.eveningSurchargePercent) / 100)
+  const eveningSurchargeCents = eveningPricingApplied
+    ? Math.round((fareAfterMinimumCents * fareConfig.eveningSurchargePercent) / 100)
     : 0;
-  const airportPickupToll = airportDirection === "pickup" ? fareConfig.airportPickupToll : 0;
-  const finalFare = fareAfterMinimum + eveningSurcharge + airportPickupToll;
+  const airportPickupTollCents =
+    airportDirection === "pickup"
+      ? Math.round(fareConfig.airportPickupToll * 100)
+      : 0;
+  const finalFareCents =
+    fareAfterMinimumCents + eveningSurchargeCents + airportPickupTollCents;
 
   return {
-    calculatedFareCents: adjustedFare * 100,
-    applicableMinimumFareCents: applicableMinimumFare * 100,
-    minimumAdjustmentCents: Math.max(0, applicableMinimumFare - adjustedFare) * 100,
-    eveningSurchargeCents: eveningSurcharge * 100,
-    airportPickupTollCents: Math.round(airportPickupToll * 100),
-    finalFareCents: finalFare * 100,
+    calculatedFareCents: adjustedFareCents,
+    applicableMinimumFareCents,
+    minimumAdjustmentCents: Math.max(0, applicableMinimumFareCents - adjustedFareCents),
+    eveningSurchargeCents,
+    airportPickupTollCents,
+    finalFareCents,
+    distanceBand,
+    appliedFareMultiplier,
     airportDirection,
     airportTerminalId: airportDirection ? airportTerminalId : null,
     eveningPricingApplied,

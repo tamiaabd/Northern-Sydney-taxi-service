@@ -137,7 +137,7 @@ function FareFormulaDisclosure() {
     })),
   );
   const breakdown = calculateFareBreakdown(pricing);
-  const money = (cents: number) => `$${(cents / 100).toFixed(0)}`;
+  const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
   return (
     <details className="group relative inline-flex">
@@ -820,7 +820,11 @@ export function BookingDetailsStep({ onRequestGoogleMapsLoad }: BookingDetailsSt
           <div className="flex flex-wrap items-start justify-end gap-2">
             {fare > 0 && <FareFormulaDisclosure />}
             <div className="rounded-md bg-gold/15 px-3 py-1 text-sm font-bold text-navy">
-              {!pickup || !destination ? "Trip required" : fare > 0 ? `$${fare}` : "Calculating"}
+              {!pickup || !destination
+                ? "Trip required"
+                : fare > 0
+                  ? `$${fare.toFixed(2)}`
+                  : "Calculating"}
             </div>
           </div>
         </div>
@@ -1204,7 +1208,7 @@ export function PaymentReviewStep() {
           <div className="flex flex-wrap items-start justify-end gap-2">
             <FarePolicyDisclosure />
             <div className="rounded-md bg-gold/15 px-3 py-1 text-sm font-bold text-navy">
-              ${fare} AUD
+              ${fare.toFixed(2)} AUD
             </div>
           </div>
         </div>

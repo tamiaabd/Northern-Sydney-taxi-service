@@ -11,8 +11,8 @@ import {
   normalizeFareConfig,
 } from "@/features/booking/lib/fare-config";
 
-// Keeps the booking store's fare multiplier in sync with the admin-controlled
-// `settings/fare` document so displayed fares match what the server will charge.
+// Keeps distance adjustments, minimums, tolls, and night pricing in sync with
+// `settings/fare` so displayed fares match what the server will charge.
 export function FareConfigSync() {
   useEffect(() => {
     if (!isFirebaseConfigured) {

@@ -17,8 +17,12 @@ The app must use Android's SIM SMS API after claiming a job. Do not use the Mess
 ## Website functions
 
 - `createManualSmsJob({ phone, message })` creates an SMS from the website admin page.
+- `assignBookingRider({ bookingId, riderPhone, requestId })` stores the latest rider assignment and queues the booking's dispatch details for that rider.
+- `updateBookingTaxi({ bookingId, taxiNumber, requestId })` stores a replacement taxi number and queues the taxi-only customer update; website bookings fall back to email when no valid SMS number is available.
 - `retrySmsJob({ jobId })` moves a failed or stuck job back to `pending`.
 - A booking confirmation job is created automatically in the same database transaction as every new booking.
+
+Rider and taxi jobs keep `type: "manual"` for Android compatibility. Their Firestore records include `purpose: "rider_assignment"` or `purpose: "taxi_update"` for the admin history. The Android gateway does not need special handling for these purposes.
 
 All functions reject users who are not present in Firestore's `admins` collection. SMS jobs cannot be created or altered directly from a browser or the Android app; only the protected functions can do that.
 

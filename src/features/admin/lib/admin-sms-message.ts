@@ -1,4 +1,14 @@
+import {
+  parseSydneyDateTimeLocal,
+  toSydneyDateTimeLocalValue,
+} from "@/features/booking/lib/fare-config";
+import type { BookingType } from "@/features/booking/types/booking";
+
 export const MAX_SMS_MESSAGE_LENGTH = 640;
+export const ADMIN_SMS_SCHEDULE_MAX_DAYS = 90;
+
+const ADMIN_SMS_SCHEDULE_MAX_MS =
+  ADMIN_SMS_SCHEDULE_MAX_DAYS * 24 * 60 * 60 * 1000;
 
 const FIELD_LIMITS = {
   name: 30,
@@ -15,6 +25,8 @@ export interface AdminSmsMessageInput {
   name: string;
   pickup: string;
   destinations: string[];
+  bookingType: BookingType;
+  scheduledAt: string;
   passengerCount: number;
   luggage: number;
   paymentType: "cash" | "card" | "cabcharge";
@@ -30,6 +42,56 @@ const PAYMENT_TYPE_LABELS: Record<AdminSmsMessageInput["paymentType"], string> =
   card: "Card",
   cabcharge: "Cabcharge",
 };
+
+export function getAdminSmsScheduleBounds(now = new Date()) {
+  return {
+    minScheduledAt: toSydneyDateTimeLocalValue(now),
+    maxScheduledAt: toSydneyDateTimeLocalValue(
+      new Date(now.getTime() + ADMIN_SMS_SCHEDULE_MAX_MS),
+    ),
+  };
+}
+
+export function getAdminSmsScheduleError(
+  bookingType: BookingType,
+  scheduledAt: string,
+  now = new Date(),
+) {
+  if (bookingType === "now") {
+    return null;
+  }
+
+  if (!scheduledAt) {
+    return "Choose a pickup date and time.";
+  }
+
+  if (!parseSydneyDateTimeLocal(scheduledAt)) {
+    return "Enter a valid pickup date and time.";
+  }
+
+  const { minScheduledAt, maxScheduledAt } = getAdminSmsScheduleBounds(now);
+
+  if (scheduledAt < minScheduledAt) {
+    return "Pickup time can't be in the past.";
+  }
+
+  if (scheduledAt > maxScheduledAt) {
+    return `Pickup time must be within ${ADMIN_SMS_SCHEDULE_MAX_DAYS} days.`;
+  }
+
+  return null;
+}
+
+export function formatAdminSmsPickupTime(
+  bookingType: BookingType,
+  scheduledAt: string,
+) {
+  if (bookingType === "now") {
+    return "Book for now";
+  }
+
+  return scheduledAt ? `${scheduledAt.replace("T", " ")} (Sydney time)` : "Not provided";
+}
 
 export function truncateSmsValue(value: string, maxLength: number) {
   const trimmed = value.trim();
@@ -83,6 +145,8 @@ export function buildAdminBookingSmsMessage({
   name,
   pickup,
   destinations,
+  bookingType,
+  scheduledAt,
   passengerCount,
   luggage,
   paymentType,
@@ -113,6 +177,7 @@ export function buildAdminBookingSmsMessage({
 
 📍 Pickup: ${safePickup}
 ${destinationLine}
+📅 Pickup time: ${formatAdminSmsPickupTime(bookingType, scheduledAt)}
 👥 Passengers: ${passengerCount}
 🧳 Luggage: ${luggage}
 🚕 Vehicle: ${safeVehicle}
@@ -122,7 +187,6 @@ ${destinationLine}
 
 ${taxiLine}
 
-Need assistance or booking your next ride?
 📞 1300 046 956
 📱 Reply to this message
 📧 book@northernsilvertaxisydney.com.au

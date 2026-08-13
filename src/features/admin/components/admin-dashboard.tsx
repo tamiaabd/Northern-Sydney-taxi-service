@@ -53,13 +53,16 @@ import { AdminContentEditor } from "@/features/admin/components/admin-content-ed
 import { AdminAnalytics } from "@/features/admin/components/admin-analytics";
 import { AdminFareControl } from "@/features/admin/components/admin-fare-control";
 import { AdminSmsPanel } from "@/features/admin/components/admin-sms-panel";
+import { normalizePhoneNumber } from "@/features/booking/lib/phone-number";
 import { getClientAuth, getClientDb, isFirebaseConfigured } from "@/lib/firebase";
 import { cn } from "@/lib/utils";
 import type {
+  AssignBookingRiderResult,
   BookingPaymentStatus,
   BookingRecord,
   BookingStatus,
   DispatchBookingStatus,
+  UpdateBookingTaxiResult,
 } from "@/features/booking/types/booking";
 
 const bookingStatuses: DispatchBookingStatus[] = [
@@ -77,6 +80,53 @@ const COPIED_MESSAGE_TIMEOUT = 2200;
 const COPY_HOLD_DURATION = 650;
 const FULL_BOOKING_COPY_HEADING = "New Northern Silver Taxi Sydney booking request";
 const JOB_COPY_HEADING = "Northern Silver Taxi Sydney – Job";
+
+const ACTIVE_DISPATCH_STATUSES = new Set<BookingStatus>([
+  "pending",
+  "accepted",
+  "tomorrow",
+  "future",
+]);
+
+interface StableDispatchRequest {
+  key: string;
+  requestId: string;
+}
+
+function createDispatchRequestId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+
+  return `dispatch-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
+}
+
+function getRiderAssignmentNotice(result: AssignBookingRiderResult) {
+  if (result.smsNotification === "queued") {
+    return "Rider assigned and the job SMS was queued.";
+  }
+  if (result.smsNotification === "already_exists") {
+    return "Rider assigned; this job SMS was already queued.";
+  }
+  return "This rider number is already assigned to the booking.";
+}
+
+function getTaxiUpdateNotice(result: UpdateBookingTaxiResult) {
+  switch (result.delivery) {
+    case "sms_queued":
+      return "Taxi number updated and the customer SMS was queued.";
+    case "sms_already_exists":
+      return "Taxi number updated; the customer SMS was already queued.";
+    case "email_sent":
+      return "Taxi number updated and emailed to the customer.";
+    case "email_already_exists":
+      return "Taxi number updated; the customer email was already sent.";
+    case "no_recipient":
+      return "Taxi number updated, but the customer has no valid phone number or email.";
+    case "unchanged":
+      return "This taxi number is already assigned to the booking.";
+  }
+}
 
 type BookingFilter = "all" | "ready_now" | "past" | "tomorrow" | "future";
 export type AdminPageView = "home" | "bookings" | "call-bookings" | "fare" | "analytics" | "content" | "history" | "profile";
@@ -332,6 +382,10 @@ function formatMoney(amount: number, currency: string) {
   return `${amount.toFixed(2)} ${currency}`;
 }
 
+function formatFareCents(cents: number) {
+  return (cents / 100).toFixed(2);
+}
+
 function formatRouteMetrics(booking: BookingRecord) {
   if (booking.routeMetricsStatus === "unavailable") {
     return "Route unavailable — manual fare";
@@ -538,12 +592,26 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [isLoadingOlder, setIsLoadingOlder] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState<DispatchBookingStatus | null>(null);
+  const [riderPhone, setRiderPhone] = useState("");
   const [taxiNumber, setTaxiNumber] = useState("");
+  const [assigningRiderBookingId, setAssigningRiderBookingId] = useState<string | null>(null);
+  const [updatingTaxiBookingId, setUpdatingTaxiBookingId] = useState<string | null>(null);
+  const [riderNotice, setRiderNotice] = useState<string | null>(null);
+  const [riderError, setRiderError] = useState<string | null>(null);
+  const [taxiNotice, setTaxiNotice] = useState<string | null>(null);
+  const [taxiNoticeIsWarning, setTaxiNoticeIsWarning] = useState(false);
+  const [taxiError, setTaxiError] = useState<string | null>(null);
+  const [dispatchBookingId, setDispatchBookingId] = useState<string | null>(null);
+  const [riderPhoneDefault, setRiderPhoneDefault] = useState("");
+  const [taxiNumberDefault, setTaxiNumberDefault] = useState("");
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const hasLoadedOlderBookingsRef = useRef(false);
   const copiedMessageTimerRef = useRef<number | null>(null);
   const copyHoldStartedAtRef = useRef<number | null>(null);
   const didCopyFullDetailsRef = useRef(false);
+  const riderRequestRef = useRef<StableDispatchRequest | null>(null);
+  const taxiRequestRef = useRef<StableDispatchRequest | null>(null);
+  const selectedBookingIdRef = useRef<string | null>(null);
 
   const auth = useMemo(() => (isFirebaseConfigured ? getClientAuth() : null), []);
   const db = useMemo(() => (isFirebaseConfigured ? getClientDb() : null), []);
@@ -702,13 +770,43 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
   const selectedBooking =
     filteredBookings.find((booking) => booking.id === effectiveSelectedBookingId) ?? null;
 
-  const [prevSelectedBookingId, setPrevSelectedBookingId] = useState<string | null>(null);
   const selectedBookingKey = selectedBooking?.id ?? null;
-  if (selectedBookingKey !== prevSelectedBookingId) {
-    setPrevSelectedBookingId(selectedBookingKey);
-    setTaxiNumber(selectedBooking?.taxiNumber ?? "");
+  const selectedRiderPhone = selectedBooking?.riderPhone ?? "";
+  const selectedTaxiNumber = selectedBooking?.taxiNumber ?? "";
+  const canManageSelectedDispatch = selectedBooking
+    ? ACTIVE_DISPATCH_STATUSES.has(selectedBooking.status)
+    : false;
+
+  if (selectedBookingKey !== dispatchBookingId) {
+    setDispatchBookingId(selectedBookingKey);
+    setRiderPhoneDefault(selectedRiderPhone);
+    setTaxiNumberDefault(selectedTaxiNumber);
+    setRiderPhone(selectedRiderPhone);
+    setTaxiNumber(selectedTaxiNumber);
+    setRiderNotice(null);
+    setRiderError(null);
+    setTaxiNotice(null);
+    setTaxiNoticeIsWarning(false);
+    setTaxiError(null);
     setStatusNotice(null);
+  } else {
+    if (selectedRiderPhone !== riderPhoneDefault) {
+      setRiderPhoneDefault(selectedRiderPhone);
+      if (riderPhone === riderPhoneDefault) {
+        setRiderPhone(selectedRiderPhone);
+      }
+    }
+    if (selectedTaxiNumber !== taxiNumberDefault) {
+      setTaxiNumberDefault(selectedTaxiNumber);
+      if (taxiNumber === taxiNumberDefault) {
+        setTaxiNumber(selectedTaxiNumber);
+      }
+    }
   }
+
+  useEffect(() => {
+    selectedBookingIdRef.current = selectedBookingKey;
+  }, [selectedBookingKey]);
 
   async function handleSignIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -736,6 +834,152 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
     }
   }
 
+  function handleRiderPhoneChange(value: string) {
+    setRiderPhone(value);
+    setRiderError(null);
+    setRiderNotice(null);
+    riderRequestRef.current = null;
+  }
+
+  function handleTaxiNumberChange(value: string) {
+    setTaxiNumber(value);
+    setTaxiError(null);
+    setTaxiNotice(null);
+    setTaxiNoticeIsWarning(false);
+    taxiRequestRef.current = null;
+  }
+
+  async function handleAssignRider() {
+    const booking = selectedBooking;
+    if (!booking || !ACTIVE_DISPATCH_STATUSES.has(booking.status)) {
+      return;
+    }
+
+    setRiderError(null);
+    setRiderNotice(null);
+
+    const normalizedPhone = normalizePhoneNumber(riderPhone, "AU");
+    if (normalizedPhone.status !== "valid") {
+      setRiderError(
+        "Enter a valid Australian number such as 0412 345 678, or an international number beginning with +.",
+      );
+      return;
+    }
+
+    const requestKey = `${booking.id}:${normalizedPhone.e164}`;
+    const currentRequest = riderRequestRef.current;
+    const stableRequest =
+      currentRequest?.key === requestKey
+        ? currentRequest
+        : { key: requestKey, requestId: createDispatchRequestId() };
+    riderRequestRef.current = stableRequest;
+    setAssigningRiderBookingId(booking.id);
+
+    try {
+      const { assignBookingRider } = await import("@/features/booking/lib/booking-service");
+      const result = await assignBookingRider({
+        bookingId: booking.id,
+        riderPhone: normalizedPhone.e164,
+        requestId: stableRequest.requestId,
+      });
+
+      if (riderRequestRef.current?.requestId === stableRequest.requestId) {
+        riderRequestRef.current = null;
+      }
+      if (selectedBookingIdRef.current === booking.id) {
+        setRiderPhone(result.riderPhone);
+        setRiderNotice(getRiderAssignmentNotice(result));
+      }
+    } catch (assignmentError) {
+      if (selectedBookingIdRef.current === booking.id) {
+        setRiderError(
+          assignmentError instanceof Error
+            ? assignmentError.message
+            : "Unable to assign this rider.",
+        );
+      }
+    } finally {
+      setAssigningRiderBookingId((currentId) =>
+        currentId === booking.id ? null : currentId,
+      );
+    }
+  }
+
+  async function handleTaxiUpdate() {
+    const booking = selectedBooking;
+    if (!booking || !ACTIVE_DISPATCH_STATUSES.has(booking.status)) {
+      return;
+    }
+
+    setTaxiError(null);
+    setTaxiNotice(null);
+    setTaxiNoticeIsWarning(false);
+
+    const nextTaxiNumber = taxiNumber.trim();
+    if (!nextTaxiNumber) {
+      setTaxiError("Enter the new taxi number.");
+      return;
+    }
+    if (nextTaxiNumber.length > 40) {
+      setTaxiError("Taxi number must be 40 characters or fewer.");
+      return;
+    }
+    if (!/^[A-Za-z0-9][A-Za-z0-9 /-]{0,39}$/.test(nextTaxiNumber)) {
+      setTaxiError(
+        "Taxi number may contain only letters, numbers, spaces, slashes, and hyphens.",
+      );
+      return;
+    }
+
+    const requestKey = `${booking.id}:${nextTaxiNumber}`;
+    const currentRequest = taxiRequestRef.current;
+    const persistedRequestId =
+      booking.taxiNumber === nextTaxiNumber &&
+      typeof booking.taxiUpdateRequestId === "string" &&
+      /^[A-Za-z0-9_-]{8,80}$/.test(booking.taxiUpdateRequestId)
+        ? booking.taxiUpdateRequestId
+        : null;
+    const stableRequest =
+      currentRequest?.key === requestKey
+        ? currentRequest
+        : {
+            key: requestKey,
+            requestId: persistedRequestId ?? createDispatchRequestId(),
+          };
+    taxiRequestRef.current = stableRequest;
+    setUpdatingTaxiBookingId(booking.id);
+
+    try {
+      const { updateBookingTaxi } = await import("@/features/booking/lib/booking-service");
+      const result = await updateBookingTaxi({
+        bookingId: booking.id,
+        taxiNumber: nextTaxiNumber,
+        requestId: stableRequest.requestId,
+      });
+
+      if (taxiRequestRef.current?.requestId === stableRequest.requestId) {
+        taxiRequestRef.current = null;
+      }
+      if (selectedBookingIdRef.current === booking.id) {
+        setTaxiNumber(result.taxiNumber);
+        setTaxiNotice(getTaxiUpdateNotice(result));
+        setTaxiNoticeIsWarning(result.delivery === "no_recipient");
+      }
+    } catch (updateError) {
+      if (selectedBookingIdRef.current === booking.id) {
+        setTaxiError(
+          updateError instanceof Error
+            ? updateError.message
+            : "Unable to update the taxi number.",
+        );
+      }
+    } finally {
+      setUpdatingTaxiBookingId((currentId) =>
+        currentId === booking.id ? null : currentId,
+      );
+    }
+  }
+
   async function handleStatusUpdate(status: DispatchBookingStatus) {
     if (!db || !selectedBooking || selectedBooking.status === status) {
       return;
@@ -752,7 +996,6 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
       const result = await updateBookingStatusRequest(
         selectedBooking.id,
         status,
-        status === "accepted" ? taxiNumber.trim() || undefined : undefined,
       );
       const smsNotice =
         result.smsNotification === "queued"
@@ -1221,7 +1464,7 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
                     <InfoBlock
                       icon={CheckCircle2}
                       label="Fare"
-                      value={`$${selectedBooking.fare} ${selectedBooking.currency}`}
+                      value={`$${formatMoney(selectedBooking.fare, selectedBooking.currency)}`}
                       detail={selectedBooking.fixedPrice ? "Fixed price" : "Metered estimate"}
                     />
                     <InfoBlock
@@ -1262,16 +1505,31 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
                       <dl className="mt-3 grid gap-2 text-sm text-slate-600 sm:grid-cols-2">
                         <div className="flex justify-between gap-3">
                           <dt>Calculated fare</dt>
-                          <dd>${selectedBooking.fareBreakdown.calculatedFareCents / 100}</dd>
+                          <dd>${formatFareCents(selectedBooking.fareBreakdown.calculatedFareCents)}</dd>
                         </div>
+                        {selectedBooking.fareBreakdown.distanceBand &&
+                          selectedBooking.fareBreakdown.appliedFareMultiplier !== undefined && (
+                            <div className="flex justify-between gap-3">
+                              <dt>
+                                Distance adjustment (
+                                {selectedBooking.fareBreakdown.distanceBand === "up_to_12_km"
+                                  ? "≤12.0 km"
+                                  : ">12.0 km"}
+                                )
+                              </dt>
+                              <dd>
+                                ×{selectedBooking.fareBreakdown.appliedFareMultiplier.toFixed(2)}
+                              </dd>
+                            </div>
+                          )}
                         <div className="flex justify-between gap-3">
                           <dt>Applicable minimum</dt>
-                          <dd>${selectedBooking.fareBreakdown.applicableMinimumFareCents / 100}</dd>
+                          <dd>${formatFareCents(selectedBooking.fareBreakdown.applicableMinimumFareCents)}</dd>
                         </div>
                         {selectedBooking.fareBreakdown.minimumAdjustmentCents > 0 && (
                           <div className="flex justify-between gap-3">
                             <dt>Minimum adjustment</dt>
-                            <dd>+${selectedBooking.fareBreakdown.minimumAdjustmentCents / 100}</dd>
+                            <dd>+${formatFareCents(selectedBooking.fareBreakdown.minimumAdjustmentCents)}</dd>
                           </div>
                         )}
                         {selectedBooking.fareBreakdown.eveningSurchargeCents > 0 && (
@@ -1280,18 +1538,18 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
                               Night increase (
                               {selectedBooking.fareBreakdown.eveningSurchargePercent}%)
                             </dt>
-                            <dd>+${selectedBooking.fareBreakdown.eveningSurchargeCents / 100}</dd>
+                            <dd>+${formatFareCents(selectedBooking.fareBreakdown.eveningSurchargeCents)}</dd>
                           </div>
                         )}
                         {selectedBooking.fareBreakdown.airportPickupTollCents > 0 && (
                           <div className="flex justify-between gap-3">
                             <dt>Airport pickup toll</dt>
-                            <dd>+${selectedBooking.fareBreakdown.airportPickupTollCents / 100}</dd>
+                            <dd>+${formatFareCents(selectedBooking.fareBreakdown.airportPickupTollCents)}</dd>
                           </div>
                         )}
                         <div className="flex justify-between gap-3 font-bold text-navy">
                           <dt>Final fare</dt>
-                          <dd>${selectedBooking.fareBreakdown.finalFareCents / 100}</dd>
+                          <dd>${formatFareCents(selectedBooking.fareBreakdown.finalFareCents)}</dd>
                         </div>
                       </dl>
                     </div>
@@ -1321,50 +1579,189 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
                   </div>
                 </div>
 
-                <aside className="rounded-md border border-slate-200 p-4">
-                  <h3 className="font-bold text-navy">Update status</h3>
-                  <div className="mt-4">
-                    <label className="text-sm font-bold text-navy" htmlFor="taxi-number">
-                      Taxi number <span className="font-normal text-slate-500">(optional)</span>
-                    </label>
-                    <Input
-                      id="taxi-number"
-                      className="mt-1"
-                      value={taxiNumber}
-                      onChange={(event) => setTaxiNumber(event.target.value)}
-                      placeholder="e.g. T4796"
-                    />
-                    <p className="mt-1 text-xs text-slate-500">
-                      Sent in the confirmation email &amp; SMS when you Accept.
+                <aside className="space-y-4">
+                  <section className="rounded-md border border-slate-200 p-4">
+                    <h3 className="font-bold text-navy">Dispatch assignment</h3>
+                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                      Send dispatch details to a rider, or notify the customer when their taxi changes.
                     </p>
-                  </div>
-                  <div className="mt-4 grid gap-2">
-                    {bookingStatuses.map((status) => (
-                      <Button
-                        key={status}
-                        type="button"
-                        variant={selectedBooking.status === status ? "default" : "outline"}
-                        onClick={() => handleStatusUpdate(status)}
-                        disabled={
-                          updatingStatus !== null ||
-                          selectedBooking.status === status ||
-                          (selectedBooking.paymentStatus === "captured" && status !== "completed")
-                        }
-                      >
-                        {updatingStatus === status ? "Updating..." : statusLabels[status]}
-                      </Button>
-                    ))}
-                  </div>
-                  {statusNotice && (
-                    <div className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-900">
-                      {statusNotice}
+
+                    {canManageSelectedDispatch ? (
+                      <div className="mt-4 space-y-5">
+                        <form
+                          onSubmit={(event) => {
+                            event.preventDefault();
+                            void handleAssignRider();
+                          }}
+                        >
+                          <label className="text-sm font-bold text-navy" htmlFor="rider-phone">
+                            Rider number
+                          </label>
+                          <div className="mt-1 flex gap-2">
+                            <Input
+                              id="rider-phone"
+                              type="tel"
+                              inputMode="tel"
+                              autoComplete="off"
+                              maxLength={40}
+                              value={riderPhone}
+                              onChange={(event) => handleRiderPhoneChange(event.target.value)}
+                              placeholder="0412 345 678"
+                              aria-invalid={Boolean(riderError)}
+                              aria-describedby="rider-phone-help"
+                            />
+                            <Button
+                              type="submit"
+                              className="shrink-0 px-3"
+                              disabled={assigningRiderBookingId === selectedBooking.id}
+                            >
+                              {assigningRiderBookingId === selectedBooking.id
+                                ? "Assigning..."
+                                : "Assign"}
+                            </Button>
+                          </div>
+                          <p id="rider-phone-help" className="mt-1 text-xs text-slate-500">
+                            Sends this booking&apos;s job details to the rider by SMS.
+                          </p>
+                          {riderNotice && (
+                            <p
+                              className="mt-2 rounded-md border border-emerald-200 bg-emerald-50 p-2 text-xs font-semibold text-emerald-900"
+                              role="status"
+                            >
+                              {riderNotice}
+                            </p>
+                          )}
+                          {riderError && (
+                            <p
+                              className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-xs font-semibold text-red-900"
+                              role="alert"
+                            >
+                              {riderError}
+                            </p>
+                          )}
+                        </form>
+
+                        <form
+                          className="border-t border-slate-200 pt-5"
+                          onSubmit={(event) => {
+                            event.preventDefault();
+                            void handleTaxiUpdate();
+                          }}
+                        >
+                          <label className="text-sm font-bold text-navy" htmlFor="taxi-number">
+                            Taxi number
+                          </label>
+                          <div className="mt-1 flex gap-2">
+                            <Input
+                              id="taxi-number"
+                              maxLength={40}
+                              value={taxiNumber}
+                              onChange={(event) => handleTaxiNumberChange(event.target.value)}
+                              placeholder="e.g. T4796"
+                              aria-invalid={Boolean(taxiError)}
+                              aria-describedby="taxi-number-help"
+                            />
+                            <Button
+                              type="submit"
+                              className="shrink-0 px-3"
+                              disabled={updatingTaxiBookingId === selectedBooking.id}
+                            >
+                              {updatingTaxiBookingId === selectedBooking.id
+                                ? "Updating..."
+                                : "Update"}
+                            </Button>
+                          </div>
+                          <p id="taxi-number-help" className="mt-1 text-xs text-slate-500">
+                            Saves the replacement taxi and sends only the new taxi number to the customer.
+                          </p>
+                          {taxiNotice && (
+                            <p
+                              className={cn(
+                                "mt-2 rounded-md border p-2 text-xs font-semibold",
+                                taxiNoticeIsWarning
+                                  ? "border-amber-200 bg-amber-50 text-amber-900"
+                                  : "border-emerald-200 bg-emerald-50 text-emerald-900",
+                              )}
+                              role="status"
+                            >
+                              {taxiNotice}
+                            </p>
+                          )}
+                          {taxiError && (
+                            <p
+                              className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-xs font-semibold text-red-900"
+                              role="alert"
+                            >
+                              {taxiError}
+                            </p>
+                          )}
+                        </form>
+                      </div>
+                    ) : (
+                      <div className="mt-4 space-y-3">
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                            Rider number
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-navy">
+                            {selectedBooking.riderPhone || "Not assigned"}
+                          </p>
+                          {selectedBooking.riderAssignedAt != null && (
+                            <p className="mt-0.5 text-xs text-slate-500">
+                              Assigned {formatDateTime(selectedBooking.riderAssignedAt)}
+                            </p>
+                          )}
+                        </div>
+                        <div className="border-t border-slate-200 pt-3">
+                          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                            Taxi number
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-navy">
+                            {selectedBooking.taxiNumber || "Not assigned"}
+                          </p>
+                          {selectedBooking.taxiNumberUpdatedAt != null && (
+                            <p className="mt-0.5 text-xs text-slate-500">
+                              Updated {formatDateTime(selectedBooking.taxiNumberUpdatedAt)}
+                            </p>
+                          )}
+                        </div>
+                        <p className="rounded-md bg-slate-100 p-2 text-xs font-medium text-slate-600">
+                          Dispatch assignments are read-only for closed bookings.
+                        </p>
+                      </div>
+                    )}
+                  </section>
+
+                  <section className="rounded-md border border-slate-200 p-4">
+                    <h3 className="font-bold text-navy">Update status</h3>
+                    <div className="mt-4 grid gap-2">
+                      {bookingStatuses.map((status) => (
+                        <Button
+                          key={status}
+                          type="button"
+                          variant={selectedBooking.status === status ? "default" : "outline"}
+                          onClick={() => handleStatusUpdate(status)}
+                          disabled={
+                            updatingStatus !== null ||
+                            selectedBooking.status === status ||
+                            (selectedBooking.paymentStatus === "captured" && status !== "completed")
+                          }
+                        >
+                          {updatingStatus === status ? "Updating..." : statusLabels[status]}
+                        </Button>
+                      ))}
                     </div>
-                  )}
-                  {error && (
-                    <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-900">
-                      {error}
-                    </div>
-                  )}
+                    {statusNotice && (
+                      <div className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-900">
+                        {statusNotice}
+                      </div>
+                    )}
+                    {error && (
+                      <div className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-900">
+                        {error}
+                      </div>
+                    )}
+                  </section>
                 </aside>
               </div>
             </div>

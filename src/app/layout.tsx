@@ -8,6 +8,7 @@ import "./globals.css";
 const GOOGLE_ANALYTICS_ID = "G-2QX2CWQ2P7";
 const GOOGLE_ADS_ID = "AW-18168503671";
 const GOOGLE_ADS_PURCHASE_ID = "AW-18318314053";
+const GOOGLE_ADS_CODE_LAB_ID = "AW-18375232449";
 
 const googleTagBootstrap = `
 window.dataLayer = window.dataLayer || [];
@@ -25,10 +26,12 @@ if (!window.location.pathname.startsWith('/admin')) {
   window.gtag('config', '${GOOGLE_ANALYTICS_ID}');
   window.gtag('config', '${GOOGLE_ADS_ID}');
   window.gtag('config', '${GOOGLE_ADS_PURCHASE_ID}');
+  window.gtag('config', '${GOOGLE_ADS_CODE_LAB_ID}');
   window.nstGoogleTagConfigured = [
     '${GOOGLE_ANALYTICS_ID}',
     '${GOOGLE_ADS_ID}',
-    '${GOOGLE_ADS_PURCHASE_ID}'
+    '${GOOGLE_ADS_PURCHASE_ID}',
+    '${GOOGLE_ADS_CODE_LAB_ID}'
   ];
 }
 `;
@@ -95,7 +98,7 @@ export default function RootLayout({
       <head>
         <script
           async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_CODE_LAB_ID}`}
         />
         <script dangerouslySetInnerHTML={{ __html: googleTagBootstrap }} />
       </head>

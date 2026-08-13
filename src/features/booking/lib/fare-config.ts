@@ -5,6 +5,13 @@ export const DEFAULT_FARE_MULTIPLIER = 1;
 export const MIN_FARE_MULTIPLIER = 0.5;
 export const MAX_FARE_MULTIPLIER = 1.5;
 export const FARE_MULTIPLIER_STEP = 0.05;
+export const SHORT_TRIP_MAX_DISTANCE_KM = 12;
+
+export const DEFAULT_STANDARD_MINIMUM_FARE = 38;
+export const DEFAULT_AIRPORT_PICKUP_MINIMUM_FARE = 45;
+export const DEFAULT_AIRPORT_DROPOFF_MINIMUM_FARE = 40;
+export const MIN_MINIMUM_FARE = 0;
+export const MAX_MINIMUM_FARE = 1_000;
 
 export const DEFAULT_EVENING_PRICING_ENABLED = true;
 export const DEFAULT_EVENING_SURCHARGE_PERCENT = 20;
@@ -21,6 +28,10 @@ export const MAX_AIRPORT_PICKUP_TOLL = 100;
 
 export interface FareConfig {
   fareMultiplier: number;
+  shortTripFareMultiplier: number;
+  standardMinimumFare: number;
+  airportPickupMinimumFare: number;
+  airportDropoffMinimumFare: number;
   eveningPricingEnabled: boolean;
   eveningSurchargePercent: number;
   eveningStartTime: string;
@@ -30,6 +41,10 @@ export interface FareConfig {
 
 export const DEFAULT_FARE_CONFIG: FareConfig = {
   fareMultiplier: DEFAULT_FARE_MULTIPLIER,
+  shortTripFareMultiplier: DEFAULT_FARE_MULTIPLIER,
+  standardMinimumFare: DEFAULT_STANDARD_MINIMUM_FARE,
+  airportPickupMinimumFare: DEFAULT_AIRPORT_PICKUP_MINIMUM_FARE,
+  airportDropoffMinimumFare: DEFAULT_AIRPORT_DROPOFF_MINIMUM_FARE,
   eveningPricingEnabled: DEFAULT_EVENING_PRICING_ENABLED,
   eveningSurchargePercent: DEFAULT_EVENING_SURCHARGE_PERCENT,
   eveningStartTime: DEFAULT_EVENING_START_TIME,
@@ -46,6 +61,19 @@ export function normalizeFareMultiplier(value: unknown): number {
   }
 
   return Math.min(MAX_FARE_MULTIPLIER, Math.max(MIN_FARE_MULTIPLIER, numeric));
+}
+
+export function normalizeMinimumFare(value: unknown, fallback: number): number {
+  const numeric = typeof value === "number" ? value : Number(value);
+
+  if (!Number.isFinite(numeric)) {
+    return fallback;
+  }
+
+  return (
+    Math.round(Math.min(MAX_MINIMUM_FARE, Math.max(MIN_MINIMUM_FARE, numeric)) * 100) /
+    100
+  );
 }
 
 export function normalizeEveningSurchargePercent(value: unknown): number {
@@ -84,6 +112,7 @@ export function normalizeFareTime(value: unknown, fallback: string): string {
 }
 
 export function normalizeFareConfig(value: Record<string, unknown> | undefined): FareConfig {
+  const fareMultiplier = normalizeFareMultiplier(value?.fareMultiplier);
   const eveningPricingEnabled =
     typeof value?.eveningPricingEnabled === "boolean"
       ? value.eveningPricingEnabled
@@ -101,7 +130,24 @@ export function normalizeFareConfig(value: Record<string, unknown> | undefined):
   }
 
   return {
-    fareMultiplier: normalizeFareMultiplier(value?.fareMultiplier),
+    fareMultiplier,
+    // Legacy settings used one global multiplier. Inherit it for short trips
+    // until an administrator explicitly saves a separate short-trip value.
+    shortTripFareMultiplier: normalizeFareMultiplier(
+      value?.shortTripFareMultiplier ?? fareMultiplier,
+    ),
+    standardMinimumFare: normalizeMinimumFare(
+      value?.standardMinimumFare,
+      DEFAULT_STANDARD_MINIMUM_FARE,
+    ),
+    airportPickupMinimumFare: normalizeMinimumFare(
+      value?.airportPickupMinimumFare,
+      DEFAULT_AIRPORT_PICKUP_MINIMUM_FARE,
+    ),
+    airportDropoffMinimumFare: normalizeMinimumFare(
+      value?.airportDropoffMinimumFare,
+      DEFAULT_AIRPORT_DROPOFF_MINIMUM_FARE,
+    ),
     eveningPricingEnabled,
     eveningSurchargePercent: normalizeEveningSurchargePercent(
       value?.eveningSurchargePercent,

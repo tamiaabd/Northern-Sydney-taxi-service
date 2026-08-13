@@ -46,6 +46,10 @@ import {
 
 const FINAL_STEP = 4;
 
+function formatFareCents(cents: number) {
+  return (cents / 100).toFixed(2);
+}
+
 function ConfirmedFareAdjustments({
   booking,
 }: {
@@ -68,7 +72,7 @@ function ConfirmedFareAdjustments({
                 ? "Airport drop-off minimum"
                 : "Minimum fare adjustment"}
           </span>
-          <span>+${breakdown.minimumAdjustmentCents / 100}</span>
+          <span>+${formatFareCents(breakdown.minimumAdjustmentCents)}</span>
         </div>
       )}
       {breakdown.eveningSurchargeCents > 0 && (
@@ -76,13 +80,13 @@ function ConfirmedFareAdjustments({
           <span className="font-semibold">
             Night increase ({breakdown.eveningSurchargePercent}%)
           </span>
-          <span>+${breakdown.eveningSurchargeCents / 100}</span>
+          <span>+${formatFareCents(breakdown.eveningSurchargeCents)}</span>
         </div>
       )}
       {breakdown.airportPickupTollCents > 0 && (
         <div className="flex justify-between gap-3">
           <span className="font-semibold">Airport pickup toll</span>
-          <span>+${breakdown.airportPickupTollCents / 100}</span>
+          <span>+${formatFareCents(breakdown.airportPickupTollCents)}</span>
         </div>
       )}
     </>
@@ -482,7 +486,7 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
                       <div className="flex justify-between gap-3">
                         <span className="font-semibold">Fare</span>
                         <span>
-                          ${submittedBooking.fare} {submittedBooking.currency}
+                          ${submittedBooking.fare.toFixed(2)} {submittedBooking.currency}
                         </span>
                       </div>
                       <ConfirmedFareAdjustments booking={submittedBooking} />
@@ -562,7 +566,7 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
                       <div className="flex justify-between gap-3">
                         <span className="font-semibold">Confirmed fare</span>
                         <span>
-                          ${submittedBooking.fare} {submittedBooking.currency}
+                          ${submittedBooking.fare.toFixed(2)} {submittedBooking.currency}
                         </span>
                       </div>
                       <ConfirmedFareAdjustments booking={submittedBooking} />
