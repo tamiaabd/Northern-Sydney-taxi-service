@@ -56,6 +56,16 @@ describe("call booking callable contract", () => {
     }
   });
 
+  it("submits the current fare field value and rebuilds the SMS from that same fare", async () => {
+    const source = await readFile(smsPanelSourceUrl, "utf8");
+
+    expect(source).toContain('name="fare"');
+    expect(source).toContain('new FormData(event.currentTarget).get("fare")');
+    expect(source).toContain("fareCents: submittedFareCents");
+    expect(source).toContain("message: submittedMessage");
+    expect(source).not.toContain("const [fareCents, setFareCents]");
+  });
+
   it("offers Now/Later scheduling with Sydney bounds and validation", async () => {
     const source = await readFile(smsPanelSourceUrl, "utf8");
 

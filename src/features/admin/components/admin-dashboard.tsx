@@ -228,7 +228,11 @@ function parseScheduledAt(scheduledAt: string | null) {
 }
 
 function getBookingFilterCategory(booking: BookingRecord): Exclude<BookingFilter, "all"> | null {
-  if (booking.status === "completed" || booking.status === "cancelled") {
+  if (
+    booking.status === "completed" ||
+    booking.status === "cancelled" ||
+    booking.status === "rejected"
+  ) {
     return "past";
   }
 
@@ -719,11 +723,12 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
 
   const scopedBookings = useMemo(() => {
     if (view === "history") return bookings.filter(isClosedBooking);
-    const openBookings = bookings.filter((booking) => !isClosedBooking(booking));
     if (view === "call-bookings" || bookingHubView === "call") {
-      return openBookings.filter((booking) => booking.bookingSource === "call_booking");
+      return bookings.filter((booking) => booking.bookingSource === "call_booking");
     }
-    if (view === "bookings" && bookingHubView === "all") return openBookings;
+    if (view === "bookings" && bookingHubView === "all") return bookings;
+
+    const openBookings = bookings.filter((booking) => !isClosedBooking(booking));
     return openBookings.filter((booking) => booking.bookingSource !== "call_booking");
   }, [bookingHubView, bookings, view]);
 

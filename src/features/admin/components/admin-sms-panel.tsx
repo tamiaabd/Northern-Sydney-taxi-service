@@ -192,7 +192,6 @@ export function AdminSmsPanel() {
   const [vehicleToRestore, setVehicleToRestore] = useState<ServiceName | null>(null);
   const [isReturn, setIsReturn] = useState(false);
   const [fareInput, setFareInput] = useState("");
-  const [fareCents, setFareCents] = useState<number | null>(null);
   const [taxiNumber, setTaxiNumber] = useState("");
   const [instructions, setInstructions] = useState("");
   const [fareConfig, setFareConfig] = useState<FareConfig>(DEFAULT_FARE_CONFIG);
@@ -228,6 +227,7 @@ export function AdminSmsPanel() {
     ],
     [destination, routeWaypoints],
   );
+  const fareCents = useMemo(() => parseFareInput(fareInput), [fareInput]);
 
   const automaticFareBreakdown = useMemo(
     () =>
@@ -366,12 +366,10 @@ export function AdminSmsPanel() {
     const nextFareCents = isReturn
       ? automaticFareBreakdown.finalFareCents * 2
       : automaticFareBreakdown.finalFareCents;
-    setFareCents(nextFareCents);
     setFareInput(formatFareInput(nextFareCents));
   }, [automaticFareBreakdown, automaticPricingKey, isReturn]);
 
   function clearAutomaticFare() {
-    setFareCents(null);
     setFareInput("");
   }
 
@@ -440,13 +438,11 @@ export function AdminSmsPanel() {
     const nextIsReturn = checked === true;
     const nextFareCents = toggleReturnFareCents(fareCents, nextIsReturn);
     setIsReturn(nextIsReturn);
-    setFareCents(nextFareCents);
     setFareInput(nextFareCents === null ? "" : formatFareInput(nextFareCents));
   }
 
   function handleFareChange(value: string) {
     setFareInput(value);
-    setFareCents(parseFareInput(value));
   }
 
   function resetForm() {
@@ -464,7 +460,6 @@ export function AdminSmsPanel() {
     setVehicleToRestore(null);
     setIsReturn(false);
     setFareInput("");
-    setFareCents(null);
     setTaxiNumber("");
     setInstructions("");
     lastAutomaticPricingKeyRef.current = "";
@@ -476,6 +471,25 @@ export function AdminSmsPanel() {
     setNotice(null);
 
     const normalizedPhone = normalizeSmsPhone(phone);
+    const submittedFareValue = new FormData(event.currentTarget).get("fare");
+    const submittedFareCents = parseFareInput(
+      typeof submittedFareValue === "string" ? submittedFareValue : "",
+    );
+    const submittedMessage = buildAdminBookingSmsMessage({
+      name,
+      pickup: pickup?.address ?? "",
+      destinations: messageDestinations,
+      bookingType,
+      scheduledAt: bookingType === "later" ? scheduledAt : "",
+      passengerCount,
+      luggage,
+      paymentType: callBookingPaymentType,
+      vehicle,
+      isReturn,
+      fareCents: submittedFareCents,
+      taxiNumber,
+      instructions,
+    });
 
     if (!name.trim()) {
       setError("Customer name is required.");
@@ -494,11 +508,11 @@ export function AdminSmsPanel() {
       setError(scheduleError);
       return;
     }
-    if (fareCents === null || fareCents <= 0) {
+    if (submittedFareCents === null || submittedFareCents <= 0) {
       setError("Enter a fare greater than zero.");
       return;
     }
-    if (message.length > MAX_SMS_MESSAGE_LENGTH) {
+    if (submittedMessage.length > MAX_SMS_MESSAGE_LENGTH) {
       setError(`Message must be ${MAX_SMS_MESSAGE_LENGTH} characters or fewer.`);
       return;
     }
@@ -512,7 +526,7 @@ export function AdminSmsPanel() {
       >(getClientFunctions(), "createCallBookingWithSms");
       const result = await createCallBooking({
         phone: normalizedPhone,
-        message,
+        message: submittedMessage,
         name: name.trim(),
         pickup,
         destination,
@@ -524,7 +538,7 @@ export function AdminSmsPanel() {
         luggage,
         callBookingPaymentType,
         isReturn,
-        fareCents,
+        fareCents: submittedFareCents,
         taxiNumber: taxiNumber.trim(),
         instructions: instructions.trim(),
         routeDistanceKm: routeMetrics.distanceKm,
@@ -790,14 +804,18 @@ export function AdminSmsPanel() {
             <Label className="font-bold text-navy" htmlFor="sms-fare">Fare (AUD)</Label>
             <Input
               id="sms-fare"
+              name="fare"
               className="mt-1"
               type="number"
               min="0.01"
               step="0.01"
               value={fareInput}
               onChange={(event) => handleFareChange(event.target.value)}
-              onBlur={() => {
-                if (fareCents !== null) setFareInput(formatFareInput(fareCents));
+              onBlur={(event) => {
+                const currentFareCents = parseFareInput(event.currentTarget.value);
+                if (currentFareCents !== null) {
+                  setFareInput(formatFareInput(currentFareCents));
+                }
               }}
               placeholder={routeMetrics.isCalculating ? "Calculating…" : "e.g. 45.00"}
               required
