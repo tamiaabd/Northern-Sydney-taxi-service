@@ -9,6 +9,7 @@ export type LocationKind = "pickup" | "destination";
 export type LocationSource = "places" | "map" | "preset" | "manual" | "current";
 
 export type PaymentMethod = "online" | "pay_to_driver" | "cabcharge";
+export type OnlinePaymentType = "stripe_card";
 
 export type CallBookingPaymentType = "cash" | "card" | "cabcharge";
 
@@ -37,14 +38,21 @@ export type BookingPaymentStatus =
 
 export type BookingCurrency = "AUD";
 
-export type PricingVersion = "v1" | "v2" | "v3";
+export type PricingVersion = "v1" | "v2" | "v3" | "v4";
 
 export type BookingSource = "call_booking";
 
 export type RouteMetricsStatus = "calculated" | "unavailable";
 
 export type AirportDirection = "pickup" | "dropoff";
-export type FareDistanceBand = "up_to_12_km" | "over_12_km";
+export type FareDistanceBand =
+  | "up_to_12_km"
+  | "over_12_km"
+  | "under_12_km"
+  | "up_to_20_km"
+  | "over_20_to_35_km"
+  | "over_35_to_60_km"
+  | "over_60_km";
 
 export interface FareBreakdown {
   calculatedFareCents: number;
@@ -53,6 +61,10 @@ export interface FareBreakdown {
   eveningSurchargeCents: number;
   airportPickupTollCents: number;
   finalFareCents: number;
+  rideFareCents?: number;
+  estimateLowerCents?: number;
+  estimateUpperCents?: number;
+  estimateVersion?: "fare_estimate_v1";
   distanceBand?: FareDistanceBand;
   appliedFareMultiplier?: number;
   airportDirection: AirportDirection | null;
@@ -85,6 +97,7 @@ export interface ContactDetails {
 }
 
 export interface RouteMetrics {
+  distanceMeters: number | null;
   distanceKm: number | null;
   durationText: string | null;
 }
@@ -98,6 +111,7 @@ export interface BookingRequestPayload {
   scheduledAt: string | null;
   fixedPrice: boolean;
   paymentMethod: PaymentMethod;
+  onlinePaymentType?: OnlinePaymentType | null;
   vehicle: string;
   passengerCount: PassengerCount;
   luggage: LuggageCount;
@@ -106,6 +120,9 @@ export interface BookingRequestPayload {
   airportDirection: AirportDirection | null;
   airportTerminalId: string | null;
   clientEstimatedFareCents?: number;
+  acknowledgedPricingFingerprint?: string;
+  acknowledgedPaymentTotalCents?: number;
+  checkoutAttemptId?: string;
   contact: ContactDetails;
   notes: string;
   legalAccepted: boolean;
@@ -122,8 +139,40 @@ export interface BookingCheckoutResult {
   fare: number;
   currency: BookingCurrency;
   routeDistanceKm: number;
+  routeDistanceMeters?: number;
   routeDurationText: string | null;
   fareBreakdown?: FareBreakdown;
+  rideFareCents?: number;
+  estimateLowerCents?: number;
+  estimateUpperCents?: number;
+  onlinePaymentSurchargePercent?: number;
+  onlinePaymentSurchargeCents?: number;
+  paymentTotalCents?: number;
+  rideFareRefundedCents?: number;
+  onlinePaymentSurchargeRefundedCents?: number;
+  grossRefundedCents?: number;
+  remainingRideFareCents?: number;
+  remainingOnlinePaymentSurchargeCents?: number;
+  unallocatedRefundCents?: number;
+  refundReconciliationRequired?: boolean;
+}
+
+export interface BookingPricingPreview {
+  estimateLowerCents: number;
+  estimateUpperCents: number;
+  estimateVersion: "fare_estimate_v1";
+  rideFareCents: number;
+  onlinePaymentSurchargePercent: number;
+  onlinePaymentSurchargeCents: number;
+  paymentTotalCents: number;
+  routeDistanceMeters: number;
+  routeDistanceKm: number;
+  routeDurationText: string | null;
+  pricingVersion: "v4";
+  pricingFingerprint: string;
+  onlinePaymentAvailable: boolean;
+  onlinePaymentUnavailableReason?: string;
+  fareBreakdown: FareBreakdown;
 }
 
 export interface BookingStatusSnapshot {
@@ -154,13 +203,28 @@ export interface BookingRecord extends BookingRequestPayload {
   fare: number;
   currency: BookingCurrency;
   routeDistanceKm: number;
+  routeDistanceMeters?: number;
   routeDurationText: string | null;
   pricingVersion: PricingVersion;
   fareBreakdown?: FareBreakdown;
   stripeCheckoutSessionId?: string | null;
   stripePaymentIntentId?: string | null;
   amountCents?: number;
+  rideFareCents?: number;
+  estimateLowerCents?: number;
+  estimateUpperCents?: number;
+  estimateVersion?: "fare_estimate_v1";
+  onlinePaymentSurchargePercent?: number;
+  onlinePaymentSurchargeCents?: number;
+  paymentTotalCents?: number;
   captureDeadline?: unknown;
+  rideFareRefundedCents?: number;
+  onlinePaymentSurchargeRefundedCents?: number;
+  grossRefundedCents?: number;
+  remainingRideFareCents?: number;
+  remainingOnlinePaymentSurchargeCents?: number;
+  unallocatedRefundCents?: number;
+  refundReconciliationRequired?: boolean;
   authorizedAt?: unknown;
   capturedAt?: unknown;
   authorizationCancelledAt?: unknown;
@@ -213,4 +277,12 @@ export interface BookingCancelResult {
   bookingId: string;
   status: BookingStatus;
   paymentStatus: BookingPaymentStatus;
+}
+
+export interface RefundBookingPaymentResult {
+  rideFareRefundCents: number;
+  surchargeRefundCents: number;
+  grossRefundCents: number;
+  stripeRefundId: string;
+  status: string;
 }

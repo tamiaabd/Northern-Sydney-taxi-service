@@ -31,8 +31,8 @@ export function useRouteMetrics(): RouteMetricsState {
   );
 
   useEffect(() => {
-    setRouteMetrics(metrics.distanceKm, metrics.durationText);
-  }, [metrics.distanceKm, metrics.durationText, setRouteMetrics]);
+    setRouteMetrics(metrics.distanceMeters, metrics.distanceKm, metrics.durationText);
+  }, [metrics.distanceKm, metrics.distanceMeters, metrics.durationText, setRouteMetrics]);
 
   return {
     isCalculating: metrics.isCalculating,

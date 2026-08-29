@@ -108,26 +108,23 @@ function BookingHero() {
           </a>
         </div>
 
-        <div className="mt-4 flex justify-center">
+        <div className="mx-auto mt-4 grid w-full max-w-xl grid-cols-2 gap-2 sm:gap-3">
           <button
             type="button"
             onClick={handleBookOnline}
             aria-label="Book a taxi now"
-            className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-navy px-7 text-lg font-bold text-white shadow-lg transition hover:scale-[1.02] hover:bg-[#073B70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:h-16 sm:px-9 sm:text-xl"
+            className="inline-flex h-14 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-navy px-2 text-xs font-bold text-white shadow-lg transition hover:scale-[1.02] hover:bg-[#073B70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 min-[360px]:gap-2 min-[360px]:text-sm sm:h-16 sm:gap-3 sm:px-5 sm:text-lg"
           >
-            <CarFront className="h-6 w-6 shrink-0" aria-hidden="true" />
+            <CarFront className="h-4 w-4 shrink-0 min-[360px]:h-5 min-[360px]:w-5 sm:h-6 sm:w-6" aria-hidden="true" />
             Book online
           </button>
-        </div>
-
-        <div className="mt-3 flex justify-center">
           <button
             type="button"
             onClick={handleAirportBooking}
             aria-label="Book an airport pickup or drop-off"
-            className="inline-flex h-14 items-center justify-center gap-3 rounded-full border-2 border-navy bg-transparent px-7 text-lg font-bold text-navy shadow-sm transition hover:scale-[1.02] hover:bg-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 sm:h-16 sm:px-9 sm:text-xl"
+            className="inline-flex h-14 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-navy bg-transparent px-2 text-xs font-bold text-navy shadow-sm transition hover:scale-[1.02] hover:bg-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 min-[360px]:gap-2 min-[360px]:text-sm sm:h-16 sm:gap-3 sm:px-5 sm:text-lg"
           >
-            <Plane className="h-6 w-6 shrink-0" aria-hidden="true" />
+            <Plane className="h-4 w-4 shrink-0 min-[360px]:h-5 min-[360px]:w-5 sm:h-6 sm:w-6" aria-hidden="true" />
             Airport booking
           </button>
         </div>

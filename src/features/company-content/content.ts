@@ -2,6 +2,7 @@ import { businessInfo } from "@/features/company-content/business-info";
 
 export const COMPANY_CONTENT_COLLECTION = "websiteContent";
 export const COMPANY_CONTENT_DOCUMENT_ID = "main";
+const PRICING_POLICY_UPDATED_DATE = "28 August 2026";
 
 export type CompanyWebsiteSection = "top" | "services" | "articles";
 
@@ -273,13 +274,13 @@ export const defaultCompanyContent: CompanyContent = {
       },
       {
         id: "using-fixed-fare",
-        title: "Using a fixed fare",
+        title: "Using a pre-calculated fare estimate",
         category: "Fare",
-        date: "2026-05-20",
+        date: "2026-08-28",
         readTime: "2 min read",
-        excerpt: "Fixed fares apply to the selected route and options.",
+        excerpt: "Fare estimates are based on the selected route and options.",
         body:
-          "A fixed fare is based on the pickup, destination, vehicle type, passenger count, baby seat choice, and pickup time selected before the request is sent.\n\nIf any of those details change, dispatch may provide a new fare before continuing.",
+          "A pre-calculated fare estimate is based on the pickup, destination, vehicle type, passenger count, extras, and pickup time selected before the request is sent. The customer-facing range is derived from the complete formula-calculated ride fare; distance bands select only a multiplier and never a fixed price range.\n\nFor eligible online card payment, the exact server-calculated ride fare, any configured website online-payment surcharge, and the exact amount to be authorized are disclosed before Stripe checkout. Once accepted, that authorization settles the submitted booking inputs. A later customer-requested pricing change requires cancellation and a newly disclosed authorization, or an explicit payment/refund adjustment.",
         published: true,
       },
       {
@@ -329,7 +330,7 @@ export const defaultCompanyContent: CompanyContent = {
     privacy: {
       title: "Privacy policy",
       eyebrow: "Privacy",
-      updated: "21 July 2026",
+      updated: PRICING_POLICY_UPDATED_DATE,
       imageUrl: "",
       imageAlt: "",
       sections: [
@@ -439,9 +440,9 @@ export const defaultCompanyContent: CompanyContent = {
           id: "payment-policy",
           heading: "Payment policy",
           body:
-            "Fare estimates are calculated from the route, distance, vehicle/service selection, and fixed-price choice shown in the booking flow. The server recalculates distance and fare before a booking is created.\n\n" +
-            "If you choose online payment, your card may be authorized through Stripe before dispatch and is intended to be captured only when the ride is marked completed. If you choose pay to driver, the fare is paid directly to the driver or operator at the end of the trip.\n\n" +
-            "When a fixed fare is confirmed for the selected route, vehicle/service, passenger count, baby seat choice, and pickup time, we do not add a separate website booking charge on top of it. Additional charges may apply for tolls, airport fees, baby seat, waiting time, or changes requested after confirmation.",
+            "Fare estimates are calculated from the complete existing pricing formula. The server recalculates route distance in metres, the exact ride fare, the estimate range, and payment amounts before a booking is created.\n\n" +
+            "For eligible website-processed Stripe card payments, the review shows the estimated ride-fare range, any configured online card surcharge and its percentage, and the exact amount authorized. That accepted amount settles the submitted booking inputs and is captured only when the ride is marked completed. No website online-payment surcharge is added to Pay to Driver or Cabcharge.\n\n" +
+            "Later pricing changes require an explicit new authorization or post-capture adjustment. Separately disclosed lawful driver or operator charges may apply for items not included in the website calculation.",
         },
         {
           id: "cancellation-policy",
@@ -454,15 +455,15 @@ export const defaultCompanyContent: CompanyContent = {
           id: "refund-policy",
           heading: "Refund policy",
           body:
-            "If an online card authorization has not been captured, we will request release or cancellation of that authorization through Stripe. The time it takes for a released authorization to disappear from your card or bank account depends on your card issuer or bank.\n\n" +
-            "Pay-to-driver fares are settled directly with the driver or operator, so any pay-to-driver refund or adjustment is handled with them. If a valid duplicate or incorrect website charge occurs, contact us with your booking reference and we will review it and refund where the charge is found to be valid.",
+            "If an online card authorization has not been captured, we request release or cancellation through Stripe. The issuer controls how quickly a released authorization disappears.\n\n" +
+            "For a full captured-payment refund, the remaining ride fare and its remaining website surcharge are refunded. For a partial ride-fare adjustment, the corresponding cumulative surcharge reduction is included using nearest-cent rounding. Pay-to-driver and externally handled Cabcharge adjustments are handled with the driver or operator. Contact us with your booking reference if a website payment is incorrect.",
         },
       ],
     },
     terms: {
       title: "Terms and conditions",
       eyebrow: "Terms",
-      updated: "13 August 2026",
+      updated: PRICING_POLICY_UPDATED_DATE,
       imageUrl: "",
       imageAlt: "",
       sections: [
@@ -482,12 +483,11 @@ export const defaultCompanyContent: CompanyContent = {
           id: "fares-payment",
           heading: "Fares and payment",
           body:
-            "The booking flow shows a fare estimate and itemised adjustments before submission. The server independently recalculates the route and fare and its confirmed amount is authoritative.\n\n" +
+            "The booking flow shows a formula-based range labelled Est. The exact ride fare remains an internal operational amount until the payment review. Before online card payment, the server recalculates all submitted inputs and clearly discloses the estimated ride-fare range, the online card surcharge, and the exact amount to be authorized.\n\n" +
             "Default minimum fares are $38 for a standard booking, $45 for a recognised airport pickup, and $40 for a recognised airport drop-off. The active values are controlled by dispatch fare settings. After the applicable minimum is enforced, a configurable night percentage applies once when the pickup time falls in the displayed Australia/Sydney night-pricing window. Airport-to-airport trips use the airport-pickup minimum. Multi-stop bookings receive the night adjustment only once.\n\n" +
-            "The calculation also reflects total route distance, fixed-fare or metered-estimate choice, vehicle/service, eligible extra passengers, baby seat, and one active distance adjustment: up to and including 12.0 km, or over 12.0 km. The exact active night percentage and hours are shown in the booking flow. See the Fare pricing policy for the complete calculation order, included items, and possible charges not included in the website amount.\n\n" +
-            "If you choose online payment, Stripe may authorize the fare before dispatch. The card is intended to be captured only when the ride is marked completed. If you choose pay to driver, the fare is paid directly to the driver.\n\n" +
-            "Fixed fare means the fare shown for the selected route, vehicle/service, passenger count, baby seat choice, and pickup time applies to that confirmed booking request. We do not add a separate website booking charge after the fixed fare is confirmed.\n\n" +
-            "If you ask to change the pickup, destination, route, vehicle/service, passenger requirements, pickup time, or add a new service after confirmation, dispatch may provide a new fare before continuing with the changed request.",
+            "The calculation also reflects total route distance, pricing mode, vehicle/service, eligible extra passengers, baby seat, and at most one distance adjustment: the under-12 multiplier below 12,000 metres, no adjustment from 12,000 through 20,000 metres, the over-20 multiplier through 35,000 metres, the over-35 multiplier through 60,000 metres, or the over-60 multiplier above 60,000 metres. Distance selects a multiplier only and never a fixed displayed price.\n\n" +
+            "When enabled, eligible website-processed Stripe card and card-backed wallet payments include a separately disclosed website online-payment surcharge. Its configured percentage is shown before payment, cannot exceed the current 5% inclusive-of-GST NSW cap, and is rounded to the nearest cent. No website online-payment surcharge is added to Pay to Driver or Cabcharge.\n\n" +
+            "The exact amount accepted in Stripe settles the submitted pickup, stops, destination, time, vehicle, passengers, extras, and payment method. It is not silently repriced later. A customer-requested pricing change requires cancellation or release and a fresh disclosed authorization, or an explicit post-capture refund or payment adjustment. Separately disclosed lawful driver or operator charges may still apply where described in the Fare pricing policy.",
         },
         {
           id: "customer-cancellation",
@@ -527,21 +527,21 @@ export const defaultCompanyContent: CompanyContent = {
     fare: {
       title: "Fare pricing policy",
       eyebrow: "Transparent pricing",
-      updated: "13 August 2026",
+      updated: PRICING_POLICY_UPDATED_DATE,
       imageUrl: "",
       imageAlt: "",
       sections: [
         {
           id: "fare-status",
-          heading: "Estimate and confirmed fare",
+          heading: "Formula-based fare estimate",
           body:
-            "The website calculates a customer-facing estimate while you enter trip details. Before creating the booking, the server independently recalculates the route and all pricing rules. The server-confirmed amount returned after submission is authoritative and is shown on the booking confirmation and to dispatch.\n\nA booking request is still subject to dispatch acceptance and driver availability. A displayed fare does not guarantee that a driver is available.",
+            "The website calculates the complete ride fare using the current formula, then displays a clean range labelled Est. The range is not a fixed price for a distance band. It is created from 95% to 105% of the complete calculated ride fare, rounded outward to $1 increments below a $50 exact fare and $5 increments from $50 upward. The exact calculated fare always remains inside the range.\n\nBefore online card payment, the server recalculates the route and all pricing rules and discloses the exact ride fare, surcharge, and amount to be authorized. A booking request remains subject to dispatch acceptance and driver availability.",
         },
         {
           id: "fare-calculation",
           heading: "How the website fare is calculated",
           body:
-            "The website first calculates the route fare using the exact total route distance, the fixed-fare or metered-estimate choice, vehicle/service selection, eligible extra-passenger adjustments, and baby seat. It then applies exactly one active distance adjustment: the short-trip setting for routes up to and including 12.0 km, or the long-trip setting for routes over 12.0 km.\n\nIt then enforces one applicable minimum. The defaults are:\n\n- $45 AUD when the pickup is a recognised Sydney Airport location.\n- $40 AUD when the destination is a recognised Sydney Airport location.\n- $38 AUD for other bookings.\n\nDispatch can update these values in the fare settings. If both pickup and destination are recognised airport locations, the airport-pickup minimum applies.",
+            "The website preserves this calculation order: route/distance formula and pricing-mode branch; vehicle pricing; passenger and extras adjustments; exactly one distance-band multiplier; applicable minimum fare; night pricing; then airport pickup toll and other final additions.\n\nRoutes below 12,000 metres use the under-12 multiplier. Routes from exactly 12,000 through 20,000 metres receive no distance adjustment. Routes from 20,001 to 35,000 metres use the over-20 multiplier; 35,001 to 60,000 metres use the over-35 multiplier; and routes above 60,000 metres use the over-60 multiplier. These multipliers never stack.\n\nIt then enforces one applicable minimum. Current defaults are $45 for a recognised Sydney Airport pickup, $40 for a recognised Sydney Airport destination, and $38 for other bookings. Dispatch can update these settings. If both endpoints are recognised airport locations, the airport-pickup minimum applies.",
         },
         {
           id: "night-pricing",
@@ -553,19 +553,19 @@ export const defaultCompanyContent: CompanyContent = {
           id: "fare-breakdown",
           heading: "What you see before submitting",
           body:
-            "The fare disclosure identifies the calculated route fare, any minimum-fare adjustment, any night percentage increase, and the estimated total. Only applicable monetary adjustments are added to the total. The exact route distance remains part of the calculation even when it contains a decimal value.",
+            "The customer sees a range such as Est. $90–$105 derived from the complete formula-calculated ride fare. Example ranges are display examples only and are never assigned to distance bands. For online card payment, the payment review separately shows the estimated ride-fare range, the online card surcharge, and the exact amount authorized online. Route distance is carried in integer metres through pricing and the booking snapshot.",
         },
         {
           id: "included-excluded",
           heading: "Included items and possible additional charges",
           body:
-            "The displayed website fare includes the route and booking inputs itemised in the fare disclosure, including selected baby seat and eligible extra-passenger adjustments.\n\nUnless expressly itemised in the website fare, road tolls, airport or parking access charges, waiting time, cleaning or soiling charges, and costs caused by a customer-requested route, pickup, destination, timing, vehicle, passenger, or service change are not represented as included. A driver or operator may apply a lawful charge for these items. Ask dispatch before travel if you need confirmation about a possible additional charge. No separate website booking fee is added after a fixed website fare has been confirmed.",
+            "The displayed website estimate is derived from the complete calculated ride fare, including the submitted route and applicable booking inputs such as a selected baby seat and eligible extra-passenger adjustments.\n\nUnless expressly itemised in the website calculation, road tolls, airport or parking access charges, waiting time, cleaning or soiling charges, and costs caused by a customer-requested route, pickup, destination, timing, vehicle, passenger, or service change are not represented as included. A driver or operator may apply a lawful separately disclosed charge for these items. Ask dispatch before travel if you need clarification.",
         },
         {
           id: "fixed-metered",
-          heading: "Fixed fare and metered estimate",
+          heading: "Pre-calculated and metered fare estimates",
           body:
-            "When Fixed fare is selected, the server-confirmed website amount applies to the confirmed route and selected booking inputs, subject to separately disclosed items and later customer-requested changes.\n\nWhen Metered estimate is selected, the website amount is an estimate based on the submitted route and options; the ride provider's lawful metered fare and separately disclosed charges may differ. The booking review identifies which option is selected before submission.",
+            "When Pre-calculated fare estimate is selected, the website uses its existing pre-calculated pricing branch and shows a customer estimate range for the submitted route and options. When Metered fare estimate is selected, the website uses its existing metered-estimate branch. The internal calculation branches are preserved; neither label promises a fixed or guaranteed customer fare.\n\nFor online card payment, the exact authorization disclosed and accepted for the submitted inputs is the website payment settlement amount. Later changes occur only through an explicit cancellation/new authorization or an explicit post-capture adjustment.",
         },
         {
           id: "settings-snapshot",
@@ -584,7 +584,7 @@ export const defaultCompanyContent: CompanyContent = {
     payment: {
       title: "Payment policy",
       eyebrow: "Payment choices",
-      updated: "19 July 2026",
+      updated: PRICING_POLICY_UPDATED_DATE,
       imageUrl: "",
       imageAlt: "",
       sections: [
@@ -598,19 +598,19 @@ export const defaultCompanyContent: CompanyContent = {
           id: "online-authorization",
           heading: "Online card authorization",
           body:
-            "For eligible online bookings, Stripe is asked to authorize the server-confirmed fare before the request proceeds to dispatch. An authorization reserves funds but is not intended to be the final capture at that time. The website intends to capture the authorized amount only when the ride is marked completed.\n\nBecause card authorizations are time-limited, online payment is available only for pickups within the next six days. For a later pickup, choose pay to driver or Cabcharge. Your bank may display an authorization as pending and controls how quickly a released authorization disappears.",
+            "For eligible online bookings, the payment review shows the formula-based ride-fare estimate, any configured online card surcharge and its percentage, and the exact total Stripe will authorize. The authorization reserves that exact amount and is captured when the submitted ride is marked completed; it is not silently repriced later.\n\nBecause card authorizations are time-limited, online payment is available only for pickups within the next six days. For a later pickup, choose Pay to Driver or Cabcharge. Your bank may display an authorization as pending and controls how quickly a released authorization disappears.",
         },
         {
           id: "driver-payment",
           heading: "Pay to driver and Cabcharge",
           body:
-            "When Pay to driver is selected, payment is made directly to the driver or operator at the end of the trip. When Cabcharge is selected, the Cabcharge card or account is presented to the driver or operator. The website does not process those driver-side payments.",
+            "When Pay to Driver is selected, payment is made directly to the driver or operator at the end of the trip. When Cabcharge is selected, the Cabcharge card or account is presented to the driver or operator. The website does not process those driver-side payments. No website online-payment surcharge is added to Pay to Driver or Cabcharge. This statement does not exclude another lawful, separately disclosed driver or operator charge.",
         },
         {
           id: "payment-amount",
           heading: "Amount and fare changes",
           body:
-            "The server-confirmed fare is displayed before secure checkout. The Fare pricing policy explains fixed fares, metered estimates, minimums, night pricing, and possible additional driver/operator charges.\n\nA later customer-requested change to pricing-related trip details may require a revised fare. Dispatch must communicate a revised fare before proceeding; general admin fare-setting changes do not silently alter the stored fare snapshot for an already-confirmed booking.",
+            "Before secure checkout, the website distinguishes Estimated ride fare, any applicable Online card surcharge with its configured percentage, and Amount authorized online. Stripe authorizes the exact disclosed total, not a range. The accepted amount settles the submitted booking inputs.\n\nA pricing-related customer change requires cancellation or release and a newly disclosed authorization, or an explicit post-capture payment/refund adjustment. General admin setting changes never alter a stored booking snapshot.",
         },
         {
           id: "payment-cancellation",
@@ -679,7 +679,7 @@ export const defaultCompanyContent: CompanyContent = {
     refund: {
       title: "Refund policy",
       eyebrow: "Refunds",
-      updated: "21 May 2026",
+      updated: PRICING_POLICY_UPDATED_DATE,
       imageUrl: "",
       imageAlt: "",
       sections: [
@@ -687,8 +687,8 @@ export const defaultCompanyContent: CompanyContent = {
           id: "refund-policy",
           heading: "Refund policy",
           body:
-            "If an online card authorization has not been captured, we will request release or cancellation of that authorization through Stripe. The time it takes for a released authorization to disappear from your card or bank account depends on your card issuer or bank.\n\n" +
-            "Pay-to-driver fares are settled directly with the driver or operator, so any pay-to-driver refund or adjustment is handled with them. If a valid duplicate or incorrect website charge occurs, contact us with your booking reference and we will review it and refund where the charge is found to be valid.",
+            "If an online card authorization has not been captured, we request release or cancellation through Stripe. Your card issuer or bank controls how quickly the pending authorization disappears.\n\n" +
+            "A full captured-payment refund returns the remaining ride-fare payment and its remaining website online-payment surcharge. A partial ride-fare adjustment includes the corresponding surcharge reduction, calculated cumulatively to avoid rounding drift. Pay-to-driver fares and externally handled Cabcharge payments are settled with the driver or operator, so their refund or adjustment is handled with them. Manual Stripe refunds whose ride-fare and surcharge allocation cannot be verified are flagged for reconciliation.",
         },
         {
           id: "how-to-request",
@@ -843,8 +843,9 @@ function normalizeProcessSteps(value: unknown, fallback: CompanyProcessStep[]): 
 
 function normalizeArticles(value: unknown, fallback: CompanyArticle[]): CompanyArticle[] {
   const source = Array.isArray(value) && value.length > 0 ? value : fallback;
+  const managedArticleIds = new Set(["using-fixed-fare"]);
 
-  return source.map((item, index) => {
+  const normalized = source.map((item, index) => {
     const record = asRecord(item);
     const fallbackItem = fallback[index] ?? fallback[0];
     const legacyBody = Array.isArray(record.body)
@@ -862,6 +863,17 @@ function normalizeArticles(value: unknown, fallback: CompanyArticle[]): CompanyA
       published: asBoolean(record.published, fallbackItem.published),
     };
   });
+  const normalizedById = new Map(normalized.map((article) => [article.id, article]));
+  const fallbackIds = new Set(fallback.map((article) => article.id));
+
+  return [
+    ...fallback.map((fallbackArticle) =>
+      managedArticleIds.has(fallbackArticle.id)
+        ? fallbackArticle
+        : normalizedById.get(fallbackArticle.id) ?? fallbackArticle,
+    ),
+    ...normalized.filter((article) => !fallbackIds.has(article.id)),
+  ];
 }
 
 function normalizeSections(value: unknown, fallback: EditableContentSection[]): EditableContentSection[] {
@@ -876,8 +888,17 @@ function normalizeSections(value: unknown, fallback: EditableContentSection[]): 
     "analytics-storage",
     "cookies-local-storage",
     "fares-payment",
+    "payment-policy",
+    "refund-policy",
+    "fare-status",
     "fare-calculation",
     "fare-breakdown",
+    "included-excluded",
+    "fixed-metered",
+    "payment-options",
+    "online-authorization",
+    "driver-payment",
+    "payment-amount",
   ]);
 
   const normalized = source.map((item, index) => {
@@ -947,10 +968,19 @@ export function normalizeCompanyContent(value: unknown): CompanyContent {
         ...normalizePage(pages.terms, defaultCompanyContent.pages.terms),
         updated: defaultCompanyContent.pages.terms.updated,
       },
-      fare: normalizePage(pages.fare, defaultCompanyContent.pages.fare),
-      payment: normalizePage(pages.payment, defaultCompanyContent.pages.payment),
+      fare: {
+        ...normalizePage(pages.fare, defaultCompanyContent.pages.fare),
+        updated: defaultCompanyContent.pages.fare.updated,
+      },
+      payment: {
+        ...normalizePage(pages.payment, defaultCompanyContent.pages.payment),
+        updated: defaultCompanyContent.pages.payment.updated,
+      },
       cookies: normalizePage(pages.cookies, defaultCompanyContent.pages.cookies),
-      refund: normalizePage(pages.refund, defaultCompanyContent.pages.refund),
+      refund: {
+        ...normalizePage(pages.refund, defaultCompanyContent.pages.refund),
+        updated: defaultCompanyContent.pages.refund.updated,
+      },
       cancellation: normalizePage(pages.cancellation, defaultCompanyContent.pages.cancellation),
       driverBehaviour: normalizePage(
         pages.driverBehaviour,

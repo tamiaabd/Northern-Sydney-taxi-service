@@ -10,7 +10,7 @@ import {
   XCircle,
   RotateCcw,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,13 +21,14 @@ import {
 import type {
   BookingCheckoutResult,
   BookingPaymentStatus,
+  BookingPricingPreview,
+  BookingRequestPayload,
   BookingStatus,
   Location,
 } from "@/features/booking/types/booking";
 import {
   BookingDetailsStep,
   ContactDetailsStep,
-  DriverInstructionsStep,
   PaymentReviewStep,
 } from "@/features/booking/components/steps";
 import { StepIndicator } from "@/features/booking/components/step-indicator";
@@ -44,53 +45,19 @@ import {
   trackTaxiFunnelStep,
 } from "@/features/analytics/client";
 
-const FINAL_STEP = 4;
+const FINAL_STEP = 3;
 
 function formatFareCents(cents: number) {
   return (cents / 100).toFixed(2);
 }
 
-function ConfirmedFareAdjustments({
-  booking,
-}: {
-  booking: BookingCheckoutResult;
-}) {
-  const breakdown = booking.fareBreakdown;
-
-  if (!breakdown) {
-    return null;
+function formatStoredEstimate(booking: BookingCheckoutResult) {
+  const lower = booking.estimateLowerCents ?? booking.fareBreakdown?.estimateLowerCents;
+  const upper = booking.estimateUpperCents ?? booking.fareBreakdown?.estimateUpperCents;
+  if (typeof lower !== "number" || typeof upper !== "number") {
+    return `Fare recorded at $${booking.fare.toFixed(2)} ${booking.currency}`;
   }
-
-  return (
-    <>
-      {breakdown.minimumAdjustmentCents > 0 && (
-        <div className="flex justify-between gap-3">
-          <span className="font-semibold">
-            {breakdown.airportDirection === "pickup"
-              ? "Airport pickup minimum"
-              : breakdown.airportDirection === "dropoff"
-                ? "Airport drop-off minimum"
-                : "Minimum fare adjustment"}
-          </span>
-          <span>+${formatFareCents(breakdown.minimumAdjustmentCents)}</span>
-        </div>
-      )}
-      {breakdown.eveningSurchargeCents > 0 && (
-        <div className="flex justify-between gap-3">
-          <span className="font-semibold">
-            Night increase ({breakdown.eveningSurchargePercent}%)
-          </span>
-          <span>+${formatFareCents(breakdown.eveningSurchargeCents)}</span>
-        </div>
-      )}
-      {breakdown.airportPickupTollCents > 0 && (
-        <div className="flex justify-between gap-3">
-          <span className="font-semibold">Airport pickup toll</span>
-          <span>+${formatFareCents(breakdown.airportPickupTollCents)}</span>
-        </div>
-      )}
-    </>
-  );
+  return `Est. $${(lower / 100).toFixed(0)}–$${(upper / 100).toFixed(0)}`;
 }
 
 const statusLabels: Record<BookingStatus, string> = {
@@ -180,6 +147,7 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
       previousStep: state.previousStep,
       resetBooking: state.resetBooking,
       routeDistanceKm: state.routeDistanceKm,
+      routeDistanceMeters: state.routeDistanceMeters,
       scheduledAt: state.scheduledAt,
       setSubmittedBooking: state.setSubmittedBooking,
       step: state.step,
@@ -195,8 +163,14 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
   const [statusError, setStatusError] = useState<string | null>(null);
   const [cancelError, setCancelError] = useState<string | null>(null);
   const [isCancelling, setIsCancelling] = useState(false);
+  const [isRetryingCheckout, setIsRetryingCheckout] = useState(false);
   const [checkoutCompleted, setCheckoutCompleted] = useState(false);
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
+  const [pricingPreview, setPricingPreview] = useState<BookingPricingPreview | null>(null);
+  const [isPreviewing, setIsPreviewing] = useState(false);
+  const [previewRevision, setPreviewRevision] = useState(0);
+  const checkoutAttemptIdRef = useRef<string | null>(null);
+  const checkoutRetryRequestIdRef = useRef<string | null>(null);
   const submittedBooking = bookingState.submittedBooking;
   const submittedCheckoutUrl = submittedBooking?.checkoutUrl;
   const setSubmittedBookingSnapshot = useBookingStore((state) => state.setSubmittedBookingSnapshot);
@@ -211,6 +185,7 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
     requestSent &&
     submittedStatus === "payment_pending" &&
     submittedPaymentStatus !== "expired" &&
+    submittedPaymentStatus !== "payment_failed" &&
     submittedPaymentStatus !== "authorization_cancelled";
   const isCurrentStepValid = getStepValidity(bookingState);
   const canCancelSubmittedBooking =
@@ -226,18 +201,71 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
   const stepIssues = getStepIssues(bookingState);
   const primaryActionLabel =
     bookingState.paymentMethod === "online" ? "Continue to payment" : "Send booking request";
+  const previewAllowsCheckout =
+    Boolean(pricingPreview) &&
+    !isPreviewing &&
+    (bookingState.paymentMethod !== "online" || pricingPreview?.onlinePaymentAvailable === true);
 
-  const StepComponent = useMemo(() => {
-    if (bookingState.step === 2) {
-      return ContactDetailsStep;
-    }
+  const buildBookingPayload = useCallback((): BookingRequestPayload | null => {
+    if (!bookingState.pickup || !bookingState.destination) return null;
+    const normalizedPhone = normalizeContactPhone(bookingState.contact);
+    const submittedContact =
+      normalizedPhone.status === "valid"
+        ? {
+            ...bookingState.contact,
+            countryIso: normalizedPhone.countryIso,
+            countryCode: normalizedPhone.countryCode,
+            phone: normalizedPhone.phone,
+            phoneE164: normalizedPhone.e164,
+          }
+        : {
+            name: bookingState.contact.name,
+            countryCode: bookingState.contact.countryCode,
+            phone: bookingState.contact.phone.trim(),
+            email: bookingState.contact.email,
+            ...(bookingState.contact.countryIso
+              ? { countryIso: bookingState.contact.countryIso }
+              : {}),
+          };
 
-    if (bookingState.step === 3) {
-      return DriverInstructionsStep;
-    }
-
-    return PaymentReviewStep;
-  }, [bookingState.step]);
+    return {
+      analyticsSessionId: getAnalyticsSessionIdForBooking(),
+      pickup: bookingState.pickup,
+      destination: bookingState.destination,
+      stops: bookingState.stops
+        .map((slot) => slot.location)
+        .filter((location): location is Location => location !== null),
+      bookingType: bookingState.bookingType,
+      scheduledAt: bookingState.bookingType === "later" ? bookingState.scheduledAt : null,
+      fixedPrice: bookingState.fixedPrice,
+      paymentMethod: bookingState.paymentMethod,
+      onlinePaymentType: bookingState.paymentMethod === "online" ? "stripe_card" : null,
+      vehicle: bookingState.vehicle,
+      passengerCount: bookingState.passengerCount,
+      luggage: bookingState.luggage,
+      bookFullVehicle: bookingState.bookFullVehicle,
+      babySeat: bookingState.babySeat,
+      airportDirection:
+        bookingState.airportMode && bookingState.airportTerminalId
+          ? bookingState.airportDirection
+          : null,
+      airportTerminalId:
+        bookingState.airportMode && bookingState.airportTerminalId
+          ? bookingState.airportTerminalId
+          : null,
+      clientEstimatedFareCents: Math.round(bookingState.fare * 100),
+      contact: submittedContact,
+      notes: [
+        bookingState.airportDirection === "pickup" && bookingState.flightNumber.trim()
+          ? `Flight: ${bookingState.flightNumber.trim()}`
+          : "",
+        bookingState.notes,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      legalAccepted: bookingState.legalAccepted,
+    };
+  }, [bookingState]);
 
   useEffect(() => {
     if (!hasMountedRef.current) {
@@ -256,9 +284,55 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
   }, [bookingState.step]);
 
   useEffect(() => {
+    let cancelled = false;
+    if (bookingState.step !== FINAL_STEP || !isBookingValid) {
+      checkoutAttemptIdRef.current = null;
+      queueMicrotask(() => {
+        if (!cancelled) {
+          setPricingPreview(null);
+          setIsPreviewing(false);
+        }
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const payload = buildBookingPayload();
+    if (!payload) return;
+    checkoutAttemptIdRef.current = null;
+    queueMicrotask(() => {
+      if (!cancelled) {
+        setPricingPreview(null);
+        setIsPreviewing(true);
+      }
+    });
+
+    import("@/features/booking/lib/booking-service")
+      .then(({ previewBookingPayment }) => previewBookingPayment(payload))
+      .then((preview) => {
+        if (!cancelled) {
+          setPricingPreview(preview);
+          setSubmitError(preview.onlinePaymentUnavailableReason ?? null);
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          setSubmitError(error instanceof Error ? error.message : "Unable to verify the fare estimate.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setIsPreviewing(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [bookingState.step, buildBookingPayload, isBookingValid, previewRevision]);
+
+  useEffect(() => {
     if (bookingState.step === 2) trackTaxiFunnelStep("contact_details");
-    if (bookingState.step === 3) trackTaxiFunnelStep("driver_instructions");
-    if (bookingState.step === 4) trackTaxiFunnelStep("review_payment");
+    if (bookingState.step === 3) trackTaxiFunnelStep("review_payment");
   }, [bookingState.step]);
 
   useEffect(() => {
@@ -324,65 +398,22 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
       return;
     }
 
-    const normalizedPhone = normalizeContactPhone(bookingState.contact);
-    const submittedContact =
-      normalizedPhone.status === "valid"
-        ? {
-            ...bookingState.contact,
-            countryIso: normalizedPhone.countryIso,
-            countryCode: normalizedPhone.countryCode,
-            phone: normalizedPhone.phone,
-            phoneE164: normalizedPhone.e164,
-          }
-        : {
-            name: bookingState.contact.name,
-            countryCode: bookingState.contact.countryCode,
-            phone: bookingState.contact.phone.trim(),
-            email: bookingState.contact.email,
-            ...(bookingState.contact.countryIso
-              ? { countryIso: bookingState.contact.countryIso }
-              : {}),
-          };
+    const payload = buildBookingPayload();
+    if (!payload || !pricingPreview || !previewAllowsCheckout) return;
+    checkoutAttemptIdRef.current ??=
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `checkout-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
     setIsSubmitting(true);
 
     try {
       const { createBookingCheckout } = await import("@/features/booking/lib/booking-service");
       const result = await createBookingCheckout({
-        analyticsSessionId: getAnalyticsSessionIdForBooking(),
-        pickup: bookingState.pickup,
-        destination: bookingState.destination,
-        stops: bookingState.stops
-          .map((slot) => slot.location)
-          .filter((location): location is Location => location !== null),
-        bookingType: bookingState.bookingType,
-        scheduledAt: bookingState.bookingType === "later" ? bookingState.scheduledAt : null,
-        fixedPrice: bookingState.fixedPrice,
-        paymentMethod: bookingState.paymentMethod,
-        vehicle: bookingState.vehicle,
-        passengerCount: bookingState.passengerCount,
-        luggage: bookingState.luggage,
-        bookFullVehicle: bookingState.bookFullVehicle,
-        babySeat: bookingState.babySeat,
-        airportDirection:
-          bookingState.airportMode && bookingState.airportTerminalId
-            ? bookingState.airportDirection
-            : null,
-        airportTerminalId:
-          bookingState.airportMode && bookingState.airportTerminalId
-            ? bookingState.airportTerminalId
-            : null,
-        clientEstimatedFareCents: Math.round(bookingState.fare * 100),
-        contact: submittedContact,
-        notes: [
-          bookingState.airportDirection === "pickup" && bookingState.flightNumber.trim()
-            ? `Flight: ${bookingState.flightNumber.trim()}`
-            : "",
-          bookingState.notes,
-        ]
-          .filter(Boolean)
-          .join("\n"),
-        legalAccepted: bookingState.legalAccepted,
+        ...payload,
+        acknowledgedPricingFingerprint: pricingPreview.pricingFingerprint,
+        acknowledgedPaymentTotalCents: pricingPreview.paymentTotalCents,
+        checkoutAttemptId: checkoutAttemptIdRef.current,
       });
 
       bookingState.setSubmittedBooking(result);
@@ -393,6 +424,8 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
       }
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "Unable to send booking request.");
+      checkoutAttemptIdRef.current = null;
+      setPreviewRevision((current) => current + 1);
     } finally {
       setIsSubmitting(false);
     }
@@ -425,6 +458,30 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
       setCancelError(error instanceof Error ? error.message : "Unable to cancel this booking.");
     } finally {
       setIsCancelling(false);
+    }
+  }
+
+  async function handleRetryCheckout() {
+    if (!submittedBooking?.bookingId || !submittedBooking.cancelToken || isRetryingCheckout) return;
+    checkoutRetryRequestIdRef.current ??=
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `retry-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    setIsRetryingCheckout(true);
+    setSubmitError(null);
+    try {
+      const { retryBookingCheckout } = await import("@/features/booking/lib/booking-service");
+      const result = await retryBookingCheckout(
+        submittedBooking.bookingId,
+        submittedBooking.cancelToken,
+        checkoutRetryRequestIdRef.current,
+      );
+      bookingState.setSubmittedBooking(result);
+      if (result.checkoutUrl) window.location.assign(result.checkoutUrl);
+    } catch (error) {
+      setStatusError(error instanceof Error ? error.message : "Unable to restart secure payment.");
+    } finally {
+      setIsRetryingCheckout(false);
     }
   }
 
@@ -484,12 +541,21 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
                   {submittedBooking && (
                     <div className="mt-3 grid gap-2 rounded-md bg-white/70 p-3 text-sm">
                       <div className="flex justify-between gap-3">
-                        <span className="font-semibold">Fare</span>
-                        <span>
-                          ${submittedBooking.fare.toFixed(2)} {submittedBooking.currency}
-                        </span>
+                        <span className="font-semibold">Estimated ride fare</span>
+                        <span>{formatStoredEstimate(submittedBooking)}</span>
                       </div>
-                      <ConfirmedFareAdjustments booking={submittedBooking} />
+                      {typeof submittedBooking.onlinePaymentSurchargeCents === "number" && (
+                        <div className="flex justify-between gap-3">
+                          <span className="font-semibold">Online card surcharge</span>
+                          <span>+${formatFareCents(submittedBooking.onlinePaymentSurchargeCents)}</span>
+                        </div>
+                      )}
+                      {typeof submittedBooking.paymentTotalCents === "number" && (
+                        <div className="flex justify-between gap-3 font-bold">
+                          <span>Amount authorized online</span>
+                          <span>${formatFareCents(submittedBooking.paymentTotalCents)}</span>
+                        </div>
+                      )}
                       <div className="flex justify-between gap-3">
                         <span className="font-semibold">Payment</span>
                         <span>{submittedPaymentLabel}</span>
@@ -564,12 +630,16 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
                         </span>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <span className="font-semibold">Confirmed fare</span>
-                        <span>
-                          ${submittedBooking.fare.toFixed(2)} {submittedBooking.currency}
-                        </span>
+                        <span className="font-semibold">Estimated ride fare</span>
+                        <span>{formatStoredEstimate(submittedBooking)}</span>
                       </div>
-                      <ConfirmedFareAdjustments booking={submittedBooking} />
+                      {submittedBooking.paymentMethod === "online" &&
+                        typeof submittedBooking.paymentTotalCents === "number" && (
+                          <div className="flex justify-between gap-3">
+                            <span className="font-semibold">Online payment total</span>
+                            <span>${formatFareCents(submittedBooking.paymentTotalCents)}</span>
+                          </div>
+                        )}
                       <div className="flex justify-between gap-3">
                         <span className="font-semibold">Distance</span>
                         <span>{submittedBooking.routeDistanceKm.toFixed(1)} km</span>
@@ -599,6 +669,18 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
                     {isCancelling ? "Cancelling..." : "Cancel booking"}
                   </Button>
                 )}
+                {(submittedPaymentStatus === "expired" ||
+                  submittedPaymentStatus === "payment_failed") &&
+                  submittedBooking?.cancelToken && (
+                    <Button
+                      type="button"
+                      className="w-full"
+                      onClick={handleRetryCheckout}
+                      disabled={isRetryingCheckout}
+                    >
+                      {isRetryingCheckout ? "Preparing payment..." : "Retry secure payment"}
+                    </Button>
+                  )}
                 {submittedStatus === "completed" && (
                   <div className="rounded-md border border-navy/15 bg-navy/5 p-4">
                     <div className="flex items-center gap-2 text-navy">
@@ -630,7 +712,14 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
               {bookingState.step === 1 ? (
                 <BookingDetailsStep onRequestGoogleMapsLoad={onRequestGoogleMapsLoad ?? noop} />
               ) : (
-                <StepComponent />
+                bookingState.step === FINAL_STEP ? (
+                  <PaymentReviewStep
+                    pricingPreview={pricingPreview}
+                    isPreviewing={isPreviewing}
+                  />
+                ) : (
+                  <ContactDetailsStep />
+                )
               )}
               {bookingState.step === 1 && (
                 <RouteStatusNotice
@@ -664,7 +753,7 @@ export function SidebarWorkflow({ onRequestGoogleMapsLoad }: SidebarWorkflowProp
           <div className="border-t border-slate-200 px-4 py-4 sm:px-6">
             <BookingActionsFooter
               isSubmitting={isSubmitting}
-              isBookingValid={isBookingValid}
+              isBookingValid={isBookingValid && previewAllowsCheckout}
               isCurrentStepValid={isCurrentStepValid}
               onPreviousStep={bookingState.previousStep}
               onPrimaryAction={handlePrimaryAction}
@@ -721,7 +810,7 @@ function RouteStatusNotice({
   if (!hasBothLocations) {
     return (
       <p className="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-        Enter pickup and destination to see your fare estimate.
+        Enter pickup and destination to calculate your route.
       </p>
     );
   }
@@ -730,12 +819,16 @@ function RouteStatusNotice({
     return (
       <p className="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-navy">
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-        Calculating fare…
+        Calculating route...
       </p>
     );
   }
 
-  return null;
+  return (
+    <p className="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600">
+      Fare estimate shown at final review.
+    </p>
+  );
 }
 
 interface BookingActionsFooterProps {

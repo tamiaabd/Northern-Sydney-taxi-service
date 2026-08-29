@@ -19,7 +19,13 @@ import {
 } from "../store/booking-store";
 import type { Location } from "../types/booking";
 import { normalizeCompanyContent } from "../../company-content/content";
-import { calculateFareAmounts } from "../../../../functions/src/fare-pricing";
+import {
+  calculateFareAmounts,
+  calculateCumulativeRefundAllocation,
+  calculateFareEstimateRange,
+  calculateOnlinePaymentAmounts,
+  getDistanceAdjustment,
+} from "../../../../functions/src/fare-pricing";
 
 const cityPickup: Location = {
   id: "city",
@@ -65,6 +71,31 @@ function minimumFare(
 }
 
 describe("fare minimums and night percentage", () => {
+  it("does not add a surcharge solely because a booking is scheduled for later", () => {
+    const daytimeConfig = {
+      ...DEFAULT_FARE_CONFIG,
+      eveningPricingEnabled: false,
+    };
+    const sharedInputs = {
+      pickup: cityPickup,
+      destination: cityDestination,
+      fixedPrice: true,
+      routeDistanceKm: 10,
+      vehicle: "Sedan",
+      passengerCount: 1 as const,
+      luggage: 0 as const,
+      babySeat: false,
+      fareConfig: daytimeConfig,
+      scheduledAt: "2026-07-19T12:00",
+      airportTerminalId: null,
+    };
+
+    const nowFare = calculateFareBreakdown({ ...sharedInputs, bookingType: "now" });
+    const laterFare = calculateFareBreakdown({ ...sharedInputs, bookingType: "later" });
+
+    expect(laterFare?.finalFareCents).toBe(nowFare?.finalFareCents);
+  });
+
   it("enforces the standard, airport pickup, and airport drop-off daytime minimums", () => {
     expect(minimumFare(cityPickup, cityDestination)?.finalFareCents).toBe(3800);
     // Airport pickup adds the default $6.25 toll on top of the $45 minimum.
@@ -99,20 +130,23 @@ describe("fare minimums and night percentage", () => {
 describe("distance-based fare adjustment and cent precision", () => {
   const adjustableFareConfig = {
     ...DEFAULT_FARE_CONFIG,
-    fareMultiplier: 1.5,
-    shortTripFareMultiplier: 0.5,
+    under12FareMultiplier: 0.65,
+    over20FareMultiplier: 0.8,
+    over35FareMultiplier: 1.2,
+    over60FareMultiplier: 1.5,
     standardMinimumFare: 0,
     airportPickupMinimumFare: 0,
     airportDropoffMinimumFare: 0,
     eveningPricingEnabled: false,
   };
 
-  function fareAtDistance(routeDistanceKm: number) {
+  function fareAtDistance(routeDistanceMeters: number) {
     return calculateFareBreakdown({
       pickup: cityPickup,
       destination: cityDestination,
       fixedPrice: true,
-      routeDistanceKm,
+      routeDistanceKm: routeDistanceMeters / 1_000,
+      routeDistanceMeters,
       vehicle: "Sedan",
       passengerCount: 1,
       luggage: 0,
@@ -124,25 +158,24 @@ describe("distance-based fare adjustment and cent precision", () => {
     });
   }
 
-  it("uses the short-trip adjustment through exactly 12.0 km", () => {
-    expect(fareAtDistance(11.9)).toMatchObject({
-      distanceBand: "up_to_12_km",
-      appliedFareMultiplier: 0.5,
+  it.each([
+    [11_999, "under_12_km", 0.65],
+    [12_000, "up_to_20_km", 1],
+    [20_000, "up_to_20_km", 1],
+    [20_001, "over_20_to_35_km", 0.8],
+    [35_000, "over_20_to_35_km", 0.8],
+    [35_001, "over_35_to_60_km", 1.2],
+    [60_000, "over_35_to_60_km", 1.2],
+    [60_001, "over_60_km", 1.5],
+  ] as const)("uses exactly one distance adjustment at %i metres", (metres, band, multiplier) => {
+    expect(fareAtDistance(metres)).toMatchObject({
+      distanceBand: band,
+      appliedFareMultiplier: multiplier,
     });
-    expect(fareAtDistance(12)).toMatchObject({
-      distanceBand: "up_to_12_km",
-      appliedFareMultiplier: 0.5,
+    expect(getDistanceAdjustment(metres, adjustableFareConfig)).toEqual({
+      distanceBand: band,
+      appliedFareMultiplier: multiplier,
     });
-  });
-
-  it("uses only the long-trip adjustment immediately above 12.0 km", () => {
-    const fare = fareAtDistance(12.0001);
-
-    expect(fare).toMatchObject({
-      distanceBand: "over_12_km",
-      appliedFareMultiplier: 1.5,
-    });
-    expect(fare?.finalFareCents).toBe(fare?.calculatedFareCents);
   });
 
   it("keeps calculated fares to cents instead of rounding to whole dollars", () => {
@@ -151,13 +184,14 @@ describe("distance-based fare adjustment and cent precision", () => {
       destination: cityDestination,
       fixedPrice: true,
       routeDistanceKm: 12.3,
+      routeDistanceMeters: 12_300,
       vehicle: "Sedan",
       passengerCount: 1,
       luggage: 0,
       babySeat: false,
       fareConfig: {
         ...adjustableFareConfig,
-        fareMultiplier: 1,
+        over20FareMultiplier: 1,
       },
       bookingType: "later",
       scheduledAt: "2026-07-19T12:00",
@@ -200,10 +234,29 @@ describe("distance-based fare adjustment and cent precision", () => {
   it("normalizes legacy settings without requiring a backfill", () => {
     const legacy = normalizeFareConfig({ fareMultiplier: 1.2 });
 
-    expect(legacy.shortTripFareMultiplier).toBe(1.2);
+    expect(legacy.under12FareMultiplier).toBe(1);
+    expect(legacy.over20FareMultiplier).toBe(1.2);
+    expect(legacy.over35FareMultiplier).toBe(1.2);
+    expect(legacy.over60FareMultiplier).toBe(1.2);
     expect(legacy.standardMinimumFare).toBe(38);
     expect(legacy.airportPickupMinimumFare).toBe(45);
     expect(legacy.airportDropoffMinimumFare).toBe(40);
+  });
+
+  it("normalizes valid and invalid under-12 multipliers safely", () => {
+    expect(normalizeFareConfig({ under12FareMultiplier: 0.75 }).under12FareMultiplier).toBe(0.75);
+    expect(normalizeFareConfig({ under12FareMultiplier: "invalid" }).under12FareMultiplier).toBe(1);
+    expect(normalizeFareConfig({ under12FareMultiplier: 2 }).under12FareMultiplier).toBe(1.5);
+  });
+
+  it("defaults the surcharge to 5% and clamps it to the legal configuration maximum", () => {
+    expect(normalizeFareConfig({}).onlinePaymentSurchargePercent).toBe(5);
+    expect(normalizeFareConfig({ onlinePaymentSurchargePercent: 8 }).onlinePaymentSurchargePercent)
+      .toBe(5);
+    expect(normalizeFareConfig({ onlinePaymentSurchargePercent: -1 }).onlinePaymentSurchargePercent)
+      .toBe(0);
+    expect(normalizeFareConfig({ onlinePaymentSurchargeEnabled: false }).onlinePaymentSurchargeEnabled)
+      .toBe(false);
   });
 
   it("normalizes editable minimums to cents within the Admin range", () => {
@@ -215,8 +268,8 @@ describe("distance-based fare adjustment and cent precision", () => {
   it("matches the authoritative server calculation for the same decimal route", () => {
     const fareConfig = {
       ...DEFAULT_FARE_CONFIG,
-      fareMultiplier: 1.15,
-      shortTripFareMultiplier: 0.85,
+      over20FareMultiplier: 1.15,
+      over35FareMultiplier: 0.85,
     };
     const clientFare = calculateFareBreakdown({
       pickup: airport,
@@ -234,7 +287,7 @@ describe("distance-based fare adjustment and cent precision", () => {
     });
     const serverFare = calculateFareAmounts(
       {
-        distanceKm: 12.3,
+        distanceMeters: 12_300,
         fixedPrice: true,
         vehicle: "Maxi",
         passengerCount: 5,
@@ -246,6 +299,72 @@ describe("distance-based fare adjustment and cent precision", () => {
     );
 
     expect(clientFare).toMatchObject(serverFare);
+  });
+});
+
+describe("dynamic fare estimates and online surcharge", () => {
+  it.each([
+    [2_000, 1_900, 2_100],
+    [3_800, 3_600, 4_000],
+    [4_999, 4_700, 5_300],
+    [5_000, 4_500, 5_500],
+    [9_840, 9_000, 10_500],
+    [22_000, 20_500, 23_500],
+  ])("creates a clean outward-rounded range for %i cents", (fare, lower, upper) => {
+    const estimate = calculateFareEstimateRange(fare);
+    expect(estimate).toMatchObject({ estimateLowerCents: lower, estimateUpperCents: upper });
+    expect(estimate.estimateLowerCents).toBeLessThanOrEqual(fare);
+    expect(estimate.estimateUpperCents).toBeGreaterThanOrEqual(fare);
+  });
+
+  it("rounds a 5% eligible online card surcharge once to the nearest cent", () => {
+    expect(calculateOnlinePaymentAmounts(10_372, true, true, 5)).toEqual({
+      rideFareCents: 10_372,
+      onlinePaymentSurchargePercent: 5,
+      onlinePaymentSurchargeCents: 519,
+      paymentTotalCents: 10_891,
+    });
+    expect(calculateOnlinePaymentAmounts(10_372, false, true, 5).paymentTotalCents).toBe(10_372);
+  });
+
+  it("allocates repeated partial refunds from cumulative surcharge targets", () => {
+    const first = calculateCumulativeRefundAllocation({
+      originalRideFareCents: 10_372,
+      originalSurchargeCents: 519,
+      surchargePercent: 5,
+      previousRideFareRefundCents: 0,
+      previousSurchargeRefundCents: 0,
+      requestedRideFareRefundCents: 3_333,
+      fullRefund: false,
+    });
+    expect(first).toMatchObject({
+      rideFareRefundCents: 3_333,
+      surchargeRefundCents: 167,
+      grossRefundCents: 3_500,
+    });
+    const second = calculateCumulativeRefundAllocation({
+      originalRideFareCents: 10_372,
+      originalSurchargeCents: 519,
+      surchargePercent: 5,
+      previousRideFareRefundCents: first.cumulativeRideFareRefundCents,
+      previousSurchargeRefundCents: first.cumulativeSurchargeRefundCents,
+      requestedRideFareRefundCents: 3_333,
+      fullRefund: false,
+    });
+    expect(second.surchargeRefundCents).toBe(166);
+    const final = calculateCumulativeRefundAllocation({
+      originalRideFareCents: 10_372,
+      originalSurchargeCents: 519,
+      surchargePercent: 5,
+      previousRideFareRefundCents: second.cumulativeRideFareRefundCents,
+      previousSurchargeRefundCents: second.cumulativeSurchargeRefundCents,
+      requestedRideFareRefundCents: 0,
+      fullRefund: true,
+    });
+    expect(final.remainingRideFareCents).toBe(0);
+    expect(final.remainingSurchargeCents).toBe(0);
+    expect(first.surchargeRefundCents + second.surchargeRefundCents + final.surchargeRefundCents)
+      .toBe(519);
   });
 });
 
@@ -300,7 +419,7 @@ describe("policy and payment transparency safeguards", () => {
     expect(fareTerms?.body).toContain("$45");
     expect(fareTerms?.body).toContain("$38");
     expect(content.pages.fare.sections.find((section) => section.id === "fare-calculation")?.body)
-      .toContain("12.0 km");
+      .toContain("20,000 metres");
     expect(content.pages.fare.sections.length).toBeGreaterThan(0);
     expect(content.pages.payment.sections.length).toBeGreaterThan(0);
     expect(content.pages.cookies.sections.length).toBeGreaterThan(0);

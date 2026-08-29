@@ -3,7 +3,7 @@
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const stepLabels = ["Booking details", "Contact details", "Driver instruction", "Payment"];
+const stepLabels = ["Booking details", "Contact details", "Payment and review"];
 
 interface StepIndicatorProps {
   step: number;

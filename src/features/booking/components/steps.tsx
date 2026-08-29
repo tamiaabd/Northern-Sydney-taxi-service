@@ -2,6 +2,7 @@
 
 import {
   Banknote,
+  Briefcase,
   CalendarDays,
   CarFront,
   Check,
@@ -12,6 +13,7 @@ import {
   LocateFixed,
   Lock,
   MessageSquareText,
+  Pencil,
   Plane,
   Plus,
   Users,
@@ -61,6 +63,7 @@ import {
   normalizePhoneNumber,
 } from "@/features/booking/lib/phone-number";
 import type {
+  BookingPricingPreview,
   Location,
   LuggageCount,
   PassengerCount,
@@ -78,8 +81,8 @@ const paymentOptions: Array<{
 }> = [
   {
     method: "online",
-    title: "Online",
-    detail: "Card is authorized now and charged when the ride is completed.",
+    title: "Online card",
+    detail: "The exact ride amount and website card surcharge are disclosed before authorization.",
     preferred: true,
     icon: CreditCard,
   },
@@ -119,79 +122,6 @@ function getVehicleLabel(vehicle: string) {
   return SERVICE_OPTIONS.find((option) => option.name === vehicle)?.label ?? vehicle;
 }
 
-function FareFormulaDisclosure() {
-  const pricing = useBookingStore(
-    useShallow((state) => ({
-      pickup: state.pickup,
-      destination: state.destination,
-      fixedPrice: state.fixedPrice,
-      routeDistanceKm: state.routeDistanceKm,
-      vehicle: state.vehicle,
-      passengerCount: state.passengerCount,
-      luggage: state.luggage,
-      babySeat: state.babySeat,
-      fareConfig: state.fareConfig,
-      bookingType: state.bookingType,
-      scheduledAt: state.scheduledAt,
-      airportTerminalId: state.airportTerminalId,
-    })),
-  );
-  const breakdown = calculateFareBreakdown(pricing);
-  const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
-
-  return (
-    <details className="group relative inline-flex">
-      <summary
-        aria-label="Show fare calculation"
-        className="flex h-7 w-7 cursor-pointer list-none items-center justify-center rounded-md border border-slate-200 bg-white text-navy transition hover:border-navy/40 hover:bg-slate-50 [&::-webkit-details-marker]:hidden"
-        title="Show fare calculation"
-      >
-        <Info className="h-3.5 w-3.5" aria-hidden="true" />
-      </summary>
-      <div className="absolute right-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-md border border-slate-200 bg-white p-3 text-xs font-semibold leading-5 text-slate-700 shadow-xl">
-        {breakdown ? (
-          <dl className="space-y-1">
-            <div className="flex justify-between gap-4">
-              <dt>Estimated route fare</dt>
-              <dd>{money(breakdown.calculatedFareCents)}</dd>
-            </div>
-            {breakdown.minimumAdjustmentCents > 0 && (
-              <div className="flex justify-between gap-4">
-                <dt>
-                  {breakdown.airportDirection === "pickup"
-                    ? "Airport pickup minimum fare"
-                    : breakdown.airportDirection === "dropoff"
-                      ? "Airport drop-off minimum fare"
-                      : "Minimum fare"}
-                </dt>
-                <dd>+{money(breakdown.minimumAdjustmentCents)}</dd>
-              </div>
-            )}
-            {breakdown.eveningSurchargeCents > 0 && (
-              <div className="flex justify-between gap-4">
-                <dt>Night fare increase ({breakdown.eveningSurchargePercent}%)</dt>
-                <dd>+{money(breakdown.eveningSurchargeCents)}</dd>
-              </div>
-            )}
-            {breakdown.airportPickupTollCents > 0 && (
-              <div className="flex justify-between gap-4">
-                <dt>Airport pickup toll</dt>
-                <dd>+{money(breakdown.airportPickupTollCents)}</dd>
-              </div>
-            )}
-            <div className="mt-2 flex justify-between gap-4 border-t border-slate-200 pt-2 font-bold text-navy">
-              <dt>Estimated total</dt>
-              <dd>{money(breakdown.finalFareCents)}</dd>
-            </div>
-          </dl>
-        ) : (
-          <p>Add a pickup and destination to see the fare calculation.</p>
-        )}
-      </div>
-    </details>
-  );
-}
-
 function FarePolicyDisclosure() {
   return (
     <details className="group relative inline-flex">
@@ -203,7 +133,7 @@ function FarePolicyDisclosure() {
         <Info className="h-3.5 w-3.5" aria-hidden="true" />
       </summary>
       <div className="absolute right-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-md border border-slate-200 bg-white p-3 text-xs font-semibold leading-5 text-slate-700 shadow-xl">
-        <p>The fare shown here is recalculated and confirmed by the server before payment.</p>
+        <p>The estimate is recalculated by the server before booking or payment.</p>
         <p className="mt-2">
           <span className="font-bold text-navy">Includes:</span> route fare, applicable minimum,
           airport pickup toll, and eligible extras (baby seat, extra passengers).
@@ -236,6 +166,7 @@ function NumberGrid<T extends number>({ values, selected, onSelect }: NumberGrid
         <button
           key={value}
           type="button"
+          aria-pressed={selected === value}
           onClick={() => {
             if (value !== selected) trackTaxiFormStarted();
             onSelect(value);
@@ -304,13 +235,12 @@ export function BookingDetailsStep({ onRequestGoogleMapsLoad }: BookingDetailsSt
   const bookingType = useBookingStore((state) => state.bookingType);
   const scheduledAt = useBookingStore((state) => state.scheduledAt);
   const fixedPrice = useBookingStore((state) => state.fixedPrice);
-  const fare = useBookingStore((state) => state.fare);
-  const routeDistanceKm = useBookingStore((state) => state.routeDistanceKm);
-  const routeDurationText = useBookingStore((state) => state.routeDurationText);
   const vehicle = useBookingStore((state) => state.vehicle);
   const passengerCount = useBookingStore((state) => state.passengerCount);
   const luggage = useBookingStore((state) => state.luggage);
   const babySeat = useBookingStore((state) => state.babySeat);
+  const notes = useBookingStore((state) => state.notes);
+  const legalAccepted = useBookingStore((state) => state.legalAccepted);
   const setPickup = useBookingStore((state) => state.setPickup);
   const setDestination = useBookingStore((state) => state.setDestination);
   const addDestination = useBookingStore((state) => state.addDestination);
@@ -331,15 +261,22 @@ export function BookingDetailsStep({ onRequestGoogleMapsLoad }: BookingDetailsSt
   const setPassengerCount = useBookingStore((state) => state.setPassengerCount);
   const setLuggage = useBookingStore((state) => state.setLuggage);
   const setBabySeat = useBookingStore((state) => state.setBabySeat);
+  const setNotes = useBookingStore((state) => state.setNotes);
+  const setLegalAccepted = useBookingStore((state) => state.setLegalAccepted);
   const airportTerminals = SYDNEY_AIRPORT_TERMINALS;
-  const passengerLabel = getPassengerLabel(passengerCount, luggage, babySeat);
   const disallowedVehicles = getDisallowedVehicles(passengerCount);
+  const [expandedSelector, setExpandedSelector] = useState<
+    "passengers" | "luggage" | "vehicle" | null
+  >(null);
+  const [isDriverNotesOpen, setIsDriverNotesOpen] = useState(false);
+  const charactersLeft = 320 - notes.length;
   const canAddDestination =
     Boolean(destination) && stops.length + 1 < MAX_DESTINATIONS_TOTAL;
   const finalDestinationLabel =
     stops.length > 0 ? `Destination ${stops.length + 1}` : "Destination";
   const locationRequestRef = useRef(0);
   const manualPickupChangedRef = useRef(false);
+  const scheduledAtInputRef = useRef<HTMLInputElement | null>(null);
   const [isLocating, setIsLocating] = useState(false);
   const [locationError, setLocationError] = useState("");
   const { minScheduledAt, maxScheduledAt } = useMemo(() => {
@@ -415,6 +352,30 @@ export function BookingDetailsStep({ onRequestGoogleMapsLoad }: BookingDetailsSt
         setIsLocating(false);
       }
     }
+  }
+
+  function handleScheduledAtEdit() {
+    const input = scheduledAtInputRef.current;
+
+    if (!input) {
+      return;
+    }
+
+    try {
+      const pickerInput = input as HTMLInputElement & {
+        showPicker?: () => void;
+      };
+
+      if (typeof pickerInput.showPicker === "function") {
+        pickerInput.showPicker();
+        return;
+      }
+    } catch {
+      // Some mobile browsers expose showPicker but only allow it in limited contexts.
+    }
+
+    input.focus();
+    input.click();
   }
 
   function handlePickupChange(location: Location | null) {
@@ -631,23 +592,35 @@ export function BookingDetailsStep({ onRequestGoogleMapsLoad }: BookingDetailsSt
         )}
       </div>
 
-      <div className="grid grid-cols-2 rounded-md bg-slate-100 p-1">
-        {(["now", "later"] as const).map((type) => (
-          <button
-            key={type}
-            type="button"
-            onClick={() => {
-              if (type !== bookingType) trackTaxiFormStarted();
-              setBookingType(type);
-            }}
-            className={cn(
-              "h-10 rounded text-sm font-semibold text-slate-600 transition",
-              bookingType === type && "bg-white text-navy shadow-sm",
-            )}
-          >
-            {type === "now" ? "Book for Now" : "Book for Later"}
-          </button>
-        ))}
+      <div className="space-y-2">
+        <p className="text-sm font-bold text-navy">When do you need the taxi?</p>
+        <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-100 p-1.5">
+          {(["now", "later"] as const).map((type) => {
+            const isSelected = bookingType === type;
+            const Icon = type === "now" ? Clock : CalendarDays;
+
+            return (
+              <button
+                key={type}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => {
+                  if (type !== bookingType) trackTaxiFormStarted();
+                  setBookingType(type);
+                }}
+                className={cn(
+                  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border px-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:min-h-14 sm:text-base",
+                  isSelected
+                    ? "border-navy bg-navy text-white shadow-md"
+                    : "border-slate-300 bg-white text-navy shadow-sm hover:border-navy/50 hover:bg-slate-50",
+                )}
+              >
+                <Icon className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
+                {type === "now" ? "Book for Now" : "Book for Later"}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {bookingType === "later" && (
@@ -659,74 +632,178 @@ export function BookingDetailsStep({ onRequestGoogleMapsLoad }: BookingDetailsSt
               aria-hidden="true"
             />
             <Input
+              ref={scheduledAtInputRef}
               id="scheduled-at"
               type="datetime-local"
               value={scheduledAt}
               min={minScheduledAt}
               max={maxScheduledAt}
               step={60}
-              className="pl-10"
+              className="pl-10 pr-11"
               onChange={(event) => {
                 if (event.target.value) trackTaxiFormStarted();
                 setScheduledAt(event.target.value);
               }}
             />
+            <button
+              type="button"
+              onClick={handleScheduledAtEdit}
+              aria-label="Edit pickup date and time"
+              title="Edit pickup date and time"
+              className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-navy transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            >
+              <Pencil className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         </div>
       )}
 
-      <div className="space-y-4 rounded-md border border-slate-200 bg-white p-4">
-        <div className="space-y-3">
-          <div>
-            <p className="text-sm font-bold text-navy">Passengers</p>
-            <p className="mt-1 text-sm text-slate-500">Choose the number of passengers.</p>
-          </div>
-          <NumberGrid
-            values={PASSENGER_OPTIONS}
-            selected={passengerCount}
-            onSelect={setPassengerCount}
-          />
+      <div className="space-y-2" role="group" aria-label="Trip options">
+        <div>
           <button
+            id="passengers-selector-button"
             type="button"
-            onClick={() => {
-              trackTaxiFormStarted();
-              setBabySeat(!babySeat);
-            }}
+            aria-expanded={expandedSelector === "passengers"}
+            aria-controls="passengers-selector-panel"
+            onClick={() =>
+              setExpandedSelector((current) =>
+                current === "passengers" ? null : "passengers",
+              )
+            }
             className={cn(
-              "flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-sm font-bold transition",
-              babySeat
-                ? "border-navy bg-navy text-white"
-                : "border-slate-200 bg-white text-navy hover:border-navy/40 hover:bg-slate-50",
+              "flex min-h-12 w-full items-center gap-3 border border-slate-200 bg-white px-4 text-left font-bold text-navy shadow-sm transition hover:border-navy/40 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+              expandedSelector === "passengers" ? "rounded-t-md" : "rounded-md",
             )}
           >
-            <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-              <span>Baby seat</span>
-              <span
-                className={cn(
-                  "text-right text-[11px] font-semibold",
-                  babySeat ? "text-white/65" : "text-slate-400",
-                )}
-              >
-                Additional charges may apply
-              </span>
-            </span>
-            {babySeat && <Check className="h-4 w-4" aria-hidden="true" />}
+            <Users className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 flex-1">Passengers &mdash; {passengerCount}</span>
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 shrink-0 transition-transform",
+                expandedSelector === "passengers" && "rotate-180",
+              )}
+              aria-hidden="true"
+            />
           </button>
+          <div
+            id="passengers-selector-panel"
+            role="region"
+            aria-labelledby="passengers-selector-button"
+            hidden={expandedSelector !== "passengers"}
+            className={cn(
+              "rounded-b-md border border-t-0 border-slate-200 bg-white p-4",
+              expandedSelector === "passengers" ? "space-y-3" : "hidden",
+            )}
+          >
+            <p className="text-sm text-slate-500">Choose the number of passengers.</p>
+            <NumberGrid
+              values={PASSENGER_OPTIONS}
+              selected={passengerCount}
+              onSelect={setPassengerCount}
+            />
+            <button
+              type="button"
+              aria-pressed={babySeat}
+              onClick={() => {
+                trackTaxiFormStarted();
+                setBabySeat(!babySeat);
+              }}
+              className={cn(
+                "flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+                babySeat
+                  ? "border-navy bg-navy text-white"
+                  : "border-slate-200 bg-white text-navy hover:border-navy/40 hover:bg-slate-50",
+              )}
+            >
+              <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                <span>Baby seat</span>
+                <span
+                  className={cn(
+                    "text-right text-[11px] font-semibold",
+                    babySeat ? "text-white/65" : "text-slate-400",
+                  )}
+                >
+                  Additional charges may apply
+                </span>
+              </span>
+              {babySeat && <Check className="h-4 w-4" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
 
-        <div className="space-y-3 border-t border-slate-200 pt-4">
-          <div>
-            <p className="text-sm font-bold text-navy">Luggage</p>
-            <p className="mt-1 text-sm text-slate-500">Choose the number of bags.</p>
+        <div>
+          <button
+            id="luggage-selector-button"
+            type="button"
+            aria-expanded={expandedSelector === "luggage"}
+            aria-controls="luggage-selector-panel"
+            onClick={() =>
+              setExpandedSelector((current) => (current === "luggage" ? null : "luggage"))
+            }
+            className={cn(
+              "flex min-h-12 w-full items-center gap-3 border border-slate-200 bg-white px-4 text-left font-bold text-navy shadow-sm transition hover:border-navy/40 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+              expandedSelector === "luggage" ? "rounded-t-md" : "rounded-md",
+            )}
+          >
+            <Briefcase className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 flex-1">Luggage &mdash; {luggage}</span>
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 shrink-0 transition-transform",
+                expandedSelector === "luggage" && "rotate-180",
+              )}
+              aria-hidden="true"
+            />
+          </button>
+          <div
+            id="luggage-selector-panel"
+            role="region"
+            aria-labelledby="luggage-selector-button"
+            hidden={expandedSelector !== "luggage"}
+            className={cn(
+              "rounded-b-md border border-t-0 border-slate-200 bg-white p-4",
+              expandedSelector === "luggage" ? "space-y-3" : "hidden",
+            )}
+          >
+            <p className="text-sm text-slate-500">Choose the number of bags.</p>
+            <NumberGrid values={luggageOptions} selected={luggage} onSelect={setLuggage} />
           </div>
-          <NumberGrid values={luggageOptions} selected={luggage} onSelect={setLuggage} />
         </div>
 
-        <div className="space-y-3 border-t border-slate-200 pt-4">
-          <div>
-            <p className="text-sm font-bold text-navy">Vehicle / service</p>
-          </div>
-          <div className="grid gap-2">
+        <div>
+          <button
+            id="vehicle-selector-button"
+            type="button"
+            aria-expanded={expandedSelector === "vehicle"}
+            aria-controls="vehicle-selector-panel"
+            onClick={() =>
+              setExpandedSelector((current) => (current === "vehicle" ? null : "vehicle"))
+            }
+            className={cn(
+              "flex min-h-12 w-full items-center gap-3 border border-slate-200 bg-white px-4 text-left font-bold text-navy shadow-sm transition hover:border-navy/40 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+              expandedSelector === "vehicle" ? "rounded-t-md" : "rounded-md",
+            )}
+          >
+            <CarFront className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 flex-1">Vehicle &mdash; {getVehicleLabel(vehicle)}</span>
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 shrink-0 transition-transform",
+                expandedSelector === "vehicle" && "rotate-180",
+              )}
+              aria-hidden="true"
+            />
+          </button>
+          <div
+            id="vehicle-selector-panel"
+            role="region"
+            aria-labelledby="vehicle-selector-button"
+            hidden={expandedSelector !== "vehicle"}
+            className={cn(
+              "rounded-b-md border border-t-0 border-slate-200 bg-white p-4",
+              expandedSelector === "vehicle" ? "grid gap-2" : "hidden",
+            )}
+          >
             {SERVICE_OPTIONS.map((option) => {
               const isDisabled = disallowedVehicles.includes(option.name);
               const isSelected = !isDisabled && vehicle === option.name;
@@ -741,8 +818,9 @@ export function BookingDetailsStep({ onRequestGoogleMapsLoad }: BookingDetailsSt
                   }}
                   disabled={isDisabled}
                   aria-disabled={isDisabled}
+                  aria-pressed={isSelected}
                   className={cn(
-                    "flex items-start gap-3 rounded-md border p-3 text-left transition",
+                    "flex items-start gap-3 rounded-md border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
                     isSelected
                       ? "border-navy bg-navy/5"
                       : "border-slate-200 bg-white hover:border-navy/40 hover:bg-slate-50",
@@ -789,18 +867,19 @@ export function BookingDetailsStep({ onRequestGoogleMapsLoad }: BookingDetailsSt
 
       <div className="rounded-md border border-slate-200 bg-white p-4">
         <div className="flex items-start justify-between gap-4">
-          <div className="flex gap-3">
+          <div className="flex min-w-0 flex-1 gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-navy/8 text-navy">
               <Lock className="h-5 w-5" aria-hidden="true" />
             </div>
-            <div>
-              <p className="font-bold text-navy">Fixed fare</p>
+            <div className="min-w-0">
+              <p className="font-bold text-navy">Pre-calculated fare estimate</p>
               <p className="mt-1 text-sm text-slate-500">
                 Fare applies to the selected route and options. Changes may need a new fare.
               </p>
             </div>
           </div>
           <Switch
+            className="shrink-0"
             checked={fixedPrice}
             onCheckedChange={(checked) => {
               trackTaxiFormStarted();
@@ -811,41 +890,97 @@ export function BookingDetailsStep({ onRequestGoogleMapsLoad }: BookingDetailsSt
         </div>
       </div>
 
-      <div className="rounded-md border-2 border-navy bg-white p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold uppercase text-slate-500">Vehicle request</p>
-            <h2 className="mt-1 text-lg font-bold text-navy">{getVehicleLabel(vehicle)}</h2>
+      <div>
+        <button
+          id="driver-notes-button"
+          type="button"
+          aria-expanded={isDriverNotesOpen}
+          aria-controls="driver-notes-panel"
+          onClick={() => setIsDriverNotesOpen((isOpen) => !isOpen)}
+          className={cn(
+            "flex min-h-12 w-full items-center gap-3 border border-slate-200 bg-white px-4 text-left font-bold text-navy shadow-sm transition hover:border-navy/40 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+            isDriverNotesOpen ? "rounded-t-md" : "rounded-md",
+          )}
+        >
+          <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1">
+            {notes.trim() ? "Driver notes added" : "Add driver notes"}
+            <span className="ml-1 font-normal text-slate-400">(optional)</span>
+          </span>
+          <ChevronDown
+            className={cn(
+              "h-4 w-4 shrink-0 transition-transform",
+              isDriverNotesOpen && "rotate-180",
+            )}
+            aria-hidden="true"
+          />
+        </button>
+        <div
+          id="driver-notes-panel"
+          role="region"
+          aria-labelledby="driver-notes-button"
+          hidden={!isDriverNotesOpen}
+          className="space-y-2 rounded-b-md border border-t-0 border-slate-200 bg-white p-4"
+        >
+          <Label htmlFor="driver-notes">Notes for driver</Label>
+          <div className="relative">
+            <Textarea
+              id="driver-notes"
+              value={notes}
+              maxLength={320}
+              onChange={(event) => {
+                if (event.target.value.trim()) trackTaxiFormStarted();
+                setNotes(event.target.value);
+              }}
+              placeholder="Notes for driver"
+            />
+            <MessageSquareText
+              className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 text-slate-300"
+              aria-hidden="true"
+            />
           </div>
-          <div className="flex flex-wrap items-start justify-end gap-2">
-            {fare > 0 && <FareFormulaDisclosure />}
-            <div className="rounded-md bg-gold/15 px-3 py-1 text-sm font-bold text-navy">
-              {!pickup || !destination
-                ? "Trip required"
-                : fare > 0
-                  ? `$${fare.toFixed(2)}`
-                  : "Calculating"}
-            </div>
+          <div className="flex items-center gap-2 text-sm text-slate-500">
+            <Clock className="h-4 w-4" aria-hidden="true" />
+            {charactersLeft} characters left
           </div>
         </div>
-        <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-          <div className="flex items-center gap-2 rounded-md bg-slate-50 px-3 py-2 text-slate-600">
-            <Users className="h-4 w-4 text-navy" aria-hidden="true" />
-            {passengerLabel}
-          </div>
-          <div className="flex items-center gap-2 rounded-md bg-slate-50 px-3 py-2 text-slate-600">
-            <CreditCard className="h-4 w-4 text-navy" aria-hidden="true" />
-            {fixedPrice ? "Fixed fare" : "Metered estimate"}
-          </div>
-        </div>
-        {(routeDistanceKm || routeDurationText) && (
-          <p className="mt-3 text-sm text-slate-500">
-            {routeDistanceKm ? `${routeDistanceKm.toFixed(1)} km` : null}
-            {routeDistanceKm && routeDurationText ? " - " : null}
-            {routeDurationText}
-          </p>
-        )}
       </div>
+
+      <label className="flex items-start gap-3 rounded-md border border-slate-200 bg-white p-4">
+        <Checkbox
+          checked={legalAccepted}
+          onCheckedChange={(checked) => {
+            trackTaxiFormStarted();
+            setLegalAccepted(checked === true);
+          }}
+          aria-label="Accept legal terms"
+        />
+        <span className="text-sm leading-6 text-slate-600">
+          I accept the{" "}
+          <Link
+            className="font-semibold text-navy underline underline-offset-4"
+            href="/privacy-policy#collection-statement"
+          >
+            Collection Statement
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-navy underline underline-offset-4" href="/privacy-policy">
+            Privacy
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-navy underline underline-offset-4" href="/fare-policy">
+            Fare Pricing
+          </Link>
+          , and{" "}
+          <Link
+            className="font-semibold text-navy underline underline-offset-4"
+            href="/terms-and-conditions"
+          >
+            T&amp;Cs
+          </Link>
+          .
+        </span>
+      </label>
     </div>
   );
 }
@@ -1026,80 +1161,13 @@ export function ContactDetailsStep() {
   );
 }
 
-export function DriverInstructionsStep() {
-  const notes = useBookingStore((state) => state.notes);
-  const legalAccepted = useBookingStore((state) => state.legalAccepted);
-  const setNotes = useBookingStore((state) => state.setNotes);
-  const setLegalAccepted = useBookingStore((state) => state.setLegalAccepted);
-  const charactersLeft = 320 - notes.length;
-
-  return (
-    <div className="space-y-5">
-      <div className="space-y-2">
-        <Label htmlFor="driver-notes">Notes for driver</Label>
-        <div className="relative">
-          <Textarea
-            id="driver-notes"
-            value={notes}
-            maxLength={320}
-            onChange={(event) => {
-              if (event.target.value.trim()) trackTaxiFormStarted();
-              setNotes(event.target.value);
-            }}
-            placeholder="Notes for driver"
-          />
-          <MessageSquareText
-            className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 text-slate-300"
-            aria-hidden="true"
-          />
-        </div>
-        <div className="flex items-center gap-2 text-sm text-slate-500">
-          <Clock className="h-4 w-4" aria-hidden="true" />
-          {charactersLeft} characters left
-        </div>
-      </div>
-
-      <label className="flex items-start gap-3 rounded-md border border-slate-200 bg-white p-4">
-        <Checkbox
-          checked={legalAccepted}
-          onCheckedChange={(checked) => {
-            trackTaxiFormStarted();
-            setLegalAccepted(checked === true);
-          }}
-          aria-label="Accept legal terms"
-        />
-        <span className="text-sm leading-6 text-slate-600">
-          I accept the{" "}
-          <Link
-            className="font-semibold text-navy underline underline-offset-4"
-            href="/privacy-policy#collection-statement"
-          >
-            Collection Statement
-          </Link>
-          ,{" "}
-          <Link className="font-semibold text-navy underline underline-offset-4" href="/privacy-policy">
-            Privacy
-          </Link>
-          ,{" "}
-          <Link className="font-semibold text-navy underline underline-offset-4" href="/fare-policy">
-            Fare Pricing
-          </Link>
-          , and{" "}
-          <Link
-            className="font-semibold text-navy underline underline-offset-4"
-            href="/terms-and-conditions"
-          >
-            T&amp;Cs
-          </Link>
-          .
-        </span>
-      </label>
-    </div>
-  );
-}
-
-export function PaymentReviewStep() {
-  const fare = useBookingStore((state) => state.fare);
+export function PaymentReviewStep({
+  pricingPreview = null,
+  isPreviewing = false,
+}: {
+  pricingPreview?: BookingPricingPreview | null;
+  isPreviewing?: boolean;
+}) {
   const routeDistanceKm = useBookingStore((state) => state.routeDistanceKm);
   const routeDurationText = useBookingStore((state) => state.routeDurationText);
   const fixedPrice = useBookingStore((state) => state.fixedPrice);
@@ -1130,6 +1198,13 @@ export function PaymentReviewStep() {
     ),
   );
   const moneyExact = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+  const moneyEstimate = (cents: number) => `$${(cents / 100).toFixed(0)}`;
+  const estimateLowerCents = pricingPreview?.estimateLowerCents ?? breakdown?.estimateLowerCents;
+  const estimateUpperCents = pricingPreview?.estimateUpperCents ?? breakdown?.estimateUpperCents;
+  const estimateLabel =
+    estimateLowerCents !== undefined && estimateUpperCents !== undefined
+      ? `Est. ${moneyEstimate(estimateLowerCents)}–${moneyEstimate(estimateUpperCents)}`
+      : "Calculating estimate…";
   const onlinePaymentAvailable = isOnlinePaymentAvailable(bookingType, scheduledAt);
   const passengerLabel = getPassengerLabel(passengerCount, luggage, babySeat);
   const selectedPaymentOption =
@@ -1208,7 +1283,7 @@ export function PaymentReviewStep() {
           <div className="flex flex-wrap items-start justify-end gap-2">
             <FarePolicyDisclosure />
             <div className="rounded-md bg-gold/15 px-3 py-1 text-sm font-bold text-navy">
-              ${fare.toFixed(2)} AUD
+              {estimateLabel}
             </div>
           </div>
         </div>
@@ -1223,43 +1298,34 @@ export function PaymentReviewStep() {
           </div>
           <div className="flex items-center gap-2 rounded-md bg-slate-50 px-3 py-2 text-slate-600">
             <Lock className="h-4 w-4 text-navy" aria-hidden="true" />
-            {fixedPrice ? "Fixed fare" : "Metered estimate"} calculated by server pricing.
+            {fixedPrice ? "Pre-calculated fare estimate" : "Metered fare estimate"} using the
+            current route and options.
           </div>
         </div>
         {breakdown && (
           <dl className="mt-4 space-y-1 rounded-md border border-slate-200 bg-slate-50 p-3 text-sm font-semibold text-slate-700">
             <div className="flex justify-between gap-4">
-              <dt>Estimated route fare</dt>
-              <dd>{moneyExact(breakdown.calculatedFareCents)}</dd>
+              <dt>Estimated ride fare</dt>
+              <dd>{estimateLabel}</dd>
             </div>
-            {breakdown.minimumAdjustmentCents > 0 && (
-              <div className="flex justify-between gap-4">
-                <dt>
-                  {breakdown.airportDirection === "pickup"
-                    ? "Airport pickup minimum fare"
-                    : breakdown.airportDirection === "dropoff"
-                      ? "Airport drop-off minimum fare"
-                      : "Minimum fare"}
-                </dt>
-                <dd>+{moneyExact(breakdown.minimumAdjustmentCents)}</dd>
-              </div>
+            {paymentMethod === "online" && pricingPreview && (
+              <>
+                <div className="flex justify-between gap-4">
+                  <dt>Online card surcharge ({pricingPreview.onlinePaymentSurchargePercent}%)</dt>
+                  <dd>{moneyExact(pricingPreview.onlinePaymentSurchargeCents)}</dd>
+                </div>
+                <div className="mt-2 flex justify-between gap-4 border-t border-slate-200 pt-2 font-bold text-navy">
+                  <dt>Amount authorized online</dt>
+                  <dd>{moneyExact(pricingPreview.paymentTotalCents)}</dd>
+                </div>
+              </>
             )}
-            {breakdown.eveningSurchargeCents > 0 && (
-              <div className="flex justify-between gap-4">
-                <dt>Night fare increase ({breakdown.eveningSurchargePercent}%)</dt>
-                <dd>+{moneyExact(breakdown.eveningSurchargeCents)}</dd>
-              </div>
+            {paymentMethod !== "online" && (
+              <p className="pt-2 text-xs font-normal text-slate-500">
+                No website online-payment surcharge is added to Pay to Driver or Cabcharge.
+              </p>
             )}
-            {breakdown.airportPickupTollCents > 0 && (
-              <div className="flex justify-between gap-4">
-                <dt>Airport pickup toll</dt>
-                <dd>+{moneyExact(breakdown.airportPickupTollCents)}</dd>
-              </div>
-            )}
-            <div className="mt-2 flex justify-between gap-4 border-t border-slate-200 pt-2 font-bold text-navy">
-              <dt>Estimated total</dt>
-              <dd>{moneyExact(breakdown.finalFareCents)}</dd>
-            </div>
+            {isPreviewing && <p className="text-xs font-normal text-slate-500">Checking with the server…</p>}
           </dl>
         )}
         {(routeDistanceKm || routeDurationText) && (

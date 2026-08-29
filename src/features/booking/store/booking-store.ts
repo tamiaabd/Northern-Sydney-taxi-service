@@ -17,14 +17,16 @@ import type {
 } from "@/features/booking/types/booking";
 import {
   DEFAULT_FARE_CONFIG,
-  DEFAULT_FARE_MULTIPLIER,
-  SHORT_TRIP_MAX_DISTANCE_KM,
   type FareConfig,
   isEveningFareActive,
   normalizeFareConfig,
-  normalizeFareMultiplier,
   parseSydneyDateTimeLocal,
+  toSydneyDateTimeLocalValue,
 } from "@/features/booking/lib/fare-config";
+import {
+  calculateFareAmounts,
+  calculateFareEstimateRange,
+} from "../../../../functions/src/fare-pricing";
 import { deriveAirportDirection } from "@/features/booking/lib/airport-fare";
 import {
   getPersistedCountry,
@@ -72,11 +74,11 @@ const ELEVEN_SEATER_VEHICLE_NAME = "11 seater";
 const LEGACY_WHEELCHAIR_VEHICLE_NAME = "Wheel chair";
 const LEGACY_ELEVEN_SEATER_NAME = "11 seeter";
 const LEGACY_STANDARD_VEHICLE_NAME = "Standard";
-const FINAL_STEP = 4;
+const FINAL_STEP = 3;
 export const ONLINE_AUTHORIZATION_MAX_MS = 6 * 24 * 60 * 60 * 1000;
+const DEFAULT_SCHEDULE_BUFFER_MS = 5 * 60 * 1000;
 // Pickup + up to this many destinations (final + intermediate stops) per trip.
 export const MAX_DESTINATIONS_TOTAL = 5;
-const BABY_SEAT_SURCHARGE_CENTS = 1_200;
 const DEFAULT_PASSENGER_COUNT: PassengerCount = 1;
 const DEFAULT_LUGGAGE_COUNT: LuggageCount = 0;
 // Per-vehicle multipliers applied to the route distance fare. Sedan is the reduced baseline;
@@ -94,12 +96,6 @@ const SERVICE_PRICE_MULTIPLIERS: Record<string, number> = {
   "11 seater": ELEVEN_SEATER_SERVICE_PRICE_MULTIPLIER,
   "Wheel chair": WHEELCHAIR_SERVICE_PRICE_MULTIPLIER, // legacy alias
 };
-const INCLUDED_PASSENGERS_BY_VEHICLE: Record<string, number> = {
-  [MAXI_VEHICLE_NAME]: 4,
-  [ELEVEN_SEATER_VEHICLE_NAME]: 8,
-};
-const EXTRA_PASSENGER_FARE_RATIO = 0.1;
-
 function normalizeVehicleName(vehicle: string) {
   if (vehicle === LEGACY_WHEELCHAIR_VEHICLE_NAME) {
     return WHEELCHAIR_VEHICLE_NAME;
@@ -114,22 +110,6 @@ function normalizeVehicleName(vehicle: string) {
   }
 
   return vehicle;
-}
-
-function getExtraPassengerSurcharge(
-  vehicle: string,
-  passengerCount: PassengerCount,
-  baseDistanceFareCents: number,
-) {
-  const includedPassengers = INCLUDED_PASSENGERS_BY_VEHICLE[vehicle];
-
-  if (!includedPassengers) {
-    return 0;
-  }
-
-  const extraPassengers = Math.max(0, passengerCount - includedPassengers);
-
-  return Math.round(extraPassengers * baseDistanceFareCents * EXTRA_PASSENGER_FARE_RATIO);
 }
 
 export function getDisallowedVehicles(passengerCount: PassengerCount): readonly string[] {
@@ -207,26 +187,12 @@ function normalizeLuggage(value: unknown): LuggageCount {
     : DEFAULT_LUGGAGE_COUNT;
 }
 
-function estimateFareForDistance(distanceKm: number, fixedPrice: boolean) {
-  const baseFare = 12.4;
-  const premiumKmRate = 3.35;
-  const bookingFee = fixedPrice ? 5.75 : 3.2;
-  const fixedPriceBuffer = fixedPrice ? 1.08 : 1;
-
-  return Math.round(
-    (baseFare + distanceKm * premiumKmRate + bookingFee) * fixedPriceBuffer * 100,
-  );
-}
-
-function getServicePriceMultiplier(vehicle: string) {
-  return SERVICE_PRICE_MULTIPLIERS[vehicle] ?? SERVICE_PRICE_MULTIPLIERS[VEHICLE_NAME];
-}
-
 interface FareCalculationInput {
   pickup: Location | null;
   destination: Location | null;
   fixedPrice: boolean;
   routeDistanceKm: number | null;
+  routeDistanceMeters?: number | null;
   vehicle: string;
   passengerCount: PassengerCount;
   luggage: LuggageCount;
@@ -242,6 +208,7 @@ export function calculateFareBreakdown({
   destination,
   fixedPrice,
   routeDistanceKm,
+  routeDistanceMeters,
   vehicle,
   passengerCount,
   luggage,
@@ -255,63 +222,35 @@ export function calculateFareBreakdown({
   // currently carries no surcharge.
   void luggage;
 
-  if (!pickup || !destination || routeDistanceKm === null) {
+  const resolvedDistanceMeters =
+    routeDistanceMeters ?? (routeDistanceKm === null ? null : Math.round(routeDistanceKm * 1_000));
+  if (!pickup || !destination || resolvedDistanceMeters === null) {
     return null;
   }
-
-  const distanceFareCents = estimateFareForDistance(routeDistanceKm, fixedPrice);
-  const baseFareCents = Math.round(
-    distanceFareCents * getServicePriceMultiplier(vehicle),
-  );
-  const extraPassengerSurchargeCents = getExtraPassengerSurcharge(
-    vehicle,
-    passengerCount,
-    distanceFareCents,
-  );
-  const babySeatSurchargeCents = babySeat ? BABY_SEAT_SURCHARGE_CENTS : 0;
-  const distanceBand =
-    routeDistanceKm <= SHORT_TRIP_MAX_DISTANCE_KM ? "up_to_12_km" : "over_12_km";
-  const appliedFareMultiplier =
-    distanceBand === "up_to_12_km"
-      ? fareConfig.shortTripFareMultiplier
-      : fareConfig.fareMultiplier;
-  const adjustedFareCents = Math.round(
-    (baseFareCents + extraPassengerSurchargeCents + babySeatSurchargeCents) *
-      appliedFareMultiplier,
-  );
   const airportDirection = deriveAirportDirection(pickup, destination);
-  const applicableMinimumFareCents = Math.round(
-    (airportDirection === "pickup"
-      ? fareConfig.airportPickupMinimumFare
-      : airportDirection === "dropoff"
-        ? fareConfig.airportDropoffMinimumFare
-        : fareConfig.standardMinimumFare) * 100,
-  );
-  const fareAfterMinimumCents = Math.max(applicableMinimumFareCents, adjustedFareCents);
   const eveningPricingApplied = isEveningFareActive(
     fareConfig,
     bookingType,
     scheduledAt,
   );
-  const eveningSurchargeCents = eveningPricingApplied
-    ? Math.round((fareAfterMinimumCents * fareConfig.eveningSurchargePercent) / 100)
-    : 0;
-  const airportPickupTollCents =
-    airportDirection === "pickup"
-      ? Math.round(fareConfig.airportPickupToll * 100)
-      : 0;
-  const finalFareCents =
-    fareAfterMinimumCents + eveningSurchargeCents + airportPickupTollCents;
+  const calculated = calculateFareAmounts(
+    {
+      distanceMeters: resolvedDistanceMeters,
+      fixedPrice,
+      vehicle,
+      passengerCount,
+      babySeat,
+      airportDirection,
+      eveningPricingApplied,
+    },
+    fareConfig,
+  );
+  const estimate = calculateFareEstimateRange(calculated.finalFareCents);
 
   return {
-    calculatedFareCents: adjustedFareCents,
-    applicableMinimumFareCents,
-    minimumAdjustmentCents: Math.max(0, applicableMinimumFareCents - adjustedFareCents),
-    eveningSurchargeCents,
-    airportPickupTollCents,
-    finalFareCents,
-    distanceBand,
-    appliedFareMultiplier,
+    ...calculated,
+    rideFareCents: calculated.finalFareCents,
+    ...estimate,
     airportDirection,
     airportTerminalId: airportDirection ? airportTerminalId : null,
     eveningPricingApplied,
@@ -326,6 +265,12 @@ function calculateFare(input: FareCalculationInput) {
   return (calculateFareBreakdown(input)?.finalFareCents ?? 0) / 100;
 }
 
+export function getDefaultScheduledAt(now = new Date()) {
+  return toSydneyDateTimeLocalValue(
+    new Date(now.getTime() + DEFAULT_SCHEDULE_BUFFER_MS),
+  );
+}
+
 interface BookingState {
   step: number;
   pickup: Location | null;
@@ -337,6 +282,7 @@ interface BookingState {
   paymentMethod: PaymentMethod;
   fare: number;
   routeDistanceKm: number | null;
+  routeDistanceMeters: number | null;
   routeDurationText: string | null;
   vehicle: string;
   vehicleToRestore: string | null;
@@ -344,7 +290,6 @@ interface BookingState {
   luggage: LuggageCount;
   bookFullVehicle: boolean;
   babySeat: boolean;
-  fareMultiplier: number;
   fareConfig: FareConfig;
   contact: ContactDetails;
   notes: string;
@@ -375,13 +320,16 @@ interface BookingState {
   setLuggage: (luggage: LuggageCount) => void;
   setBookFullVehicle: (bookFullVehicle: boolean) => void;
   setBabySeat: (babySeat: boolean) => void;
-  setFareMultiplier: (fareMultiplier: number) => void;
   setFareConfig: (fareConfig: FareConfig) => void;
   refreshFare: () => void;
   setContact: (contact: Partial<ContactDetails>) => void;
   setNotes: (notes: string) => void;
   setLegalAccepted: (legalAccepted: boolean) => void;
-  setRouteMetrics: (distanceKm: number | null, durationText: string | null) => void;
+  setRouteMetrics: (
+    distanceMeters: number | null,
+    distanceKm: number | null,
+    durationText: string | null,
+  ) => void;
   setSubmittedBooking: (submittedBooking: BookingCheckoutResult) => void;
   setSubmittedBookingSnapshot: (
     status: BookingStatus,
@@ -400,6 +348,7 @@ function calculateFareForState(
     destination: state.destination,
     fixedPrice: state.fixedPrice,
     routeDistanceKm: state.routeDistanceKm,
+    routeDistanceMeters: state.routeDistanceMeters,
     vehicle: state.vehicle,
     passengerCount: state.passengerCount,
     luggage: state.luggage,
@@ -459,6 +408,7 @@ type BookingSnapshot = Pick<
   | "paymentMethod"
   | "fare"
   | "routeDistanceKm"
+  | "routeDistanceMeters"
   | "routeDurationText"
   | "vehicle"
   | "vehicleToRestore"
@@ -483,6 +433,7 @@ const initialState: BookingSnapshot = {
   paymentMethod: "pay_to_driver",
   fare: 0,
   routeDistanceKm: null,
+  routeDistanceMeters: null,
   routeDurationText: null,
   vehicle: VEHICLE_NAME,
   vehicleToRestore: null,
@@ -500,7 +451,6 @@ export const useBookingStore = create<BookingState>()(
   persist(
     (set) => ({
       ...initialState,
-      fareMultiplier: DEFAULT_FARE_MULTIPLIER,
       fareConfig: DEFAULT_FARE_CONFIG,
       airportMode: false,
       airportDirection: "pickup" as AirportDirection,
@@ -513,15 +463,17 @@ export const useBookingStore = create<BookingState>()(
         set((state) => ({
           pickup,
           routeDistanceKm: null,
+          routeDistanceMeters: null,
           routeDurationText: null,
-          fare: calculateFareForState(state, { pickup, routeDistanceKm: null }),
+          fare: calculateFareForState(state, { pickup, routeDistanceKm: null, routeDistanceMeters: null }),
         })),
       setDestination: (destination) =>
         set((state) => ({
           destination,
           routeDistanceKm: null,
+          routeDistanceMeters: null,
           routeDurationText: null,
-          fare: calculateFareForState(state, { destination, routeDistanceKm: null }),
+          fare: calculateFareForState(state, { destination, routeDistanceKm: null, routeDistanceMeters: null }),
         })),
       // The current final destination becomes the last stop and a fresh empty final field is
       // opened, so the newly added field is where the trip now ends.
@@ -535,10 +487,12 @@ export const useBookingStore = create<BookingState>()(
             stops: [...state.stops, { key: newStopKey(), location: state.destination }],
             destination: null,
             routeDistanceKm: null,
+            routeDistanceMeters: null,
             routeDurationText: null,
             fare: calculateFareForState(state, {
               destination: null,
               routeDistanceKm: null,
+              routeDistanceMeters: null,
             }),
           };
         }),
@@ -548,8 +502,9 @@ export const useBookingStore = create<BookingState>()(
             slot.key === key ? { ...slot, location } : slot,
           ),
           routeDistanceKm: null,
+          routeDistanceMeters: null,
           routeDurationText: null,
-          fare: calculateFareForState(state, { routeDistanceKm: null }),
+          fare: calculateFareForState(state, { routeDistanceKm: null, routeDistanceMeters: null }),
         })),
       removeStop: (key) =>
         set((state) => {
@@ -562,15 +517,24 @@ export const useBookingStore = create<BookingState>()(
           return {
             stops,
             routeDistanceKm: null,
+            routeDistanceMeters: null,
             routeDurationText: null,
-            fare: calculateFareForState(state, { routeDistanceKm: null }),
+            fare: calculateFareForState(state, { routeDistanceKm: null, routeDistanceMeters: null }),
           };
         }),
       setBookingType: (bookingType) =>
-        set((state) => ({
-          bookingType,
-          fare: calculateFareForState(state, { bookingType }),
-        })),
+        set((state) => {
+          const scheduledAt =
+            bookingType === "later" && !state.scheduledAt
+              ? getDefaultScheduledAt()
+              : state.scheduledAt;
+
+          return {
+            bookingType,
+            scheduledAt,
+            fare: calculateFareForState(state, { bookingType, scheduledAt }),
+          };
+        }),
       setScheduledAt: (scheduledAt) =>
         set((state) => ({
           scheduledAt,
@@ -659,30 +623,11 @@ export const useBookingStore = create<BookingState>()(
           babySeat,
           fare: calculateFareForState(state, { babySeat }),
         })),
-      setFareMultiplier: (fareMultiplier) =>
-        set((state) => {
-          const normalized = normalizeFareMultiplier(fareMultiplier);
-
-          return {
-            fareMultiplier: normalized,
-            fareConfig: {
-              ...state.fareConfig,
-              fareMultiplier: normalized,
-            },
-            fare: calculateFareForState(state, {
-              fareConfig: {
-                ...state.fareConfig,
-                fareMultiplier: normalized,
-              },
-            }),
-          };
-        }),
       setFareConfig: (fareConfig) =>
         set((state) => {
           const normalized = normalizeFareConfig(fareConfig as unknown as Record<string, unknown>);
 
           return {
-            fareMultiplier: normalized.fareMultiplier,
             fareConfig: normalized,
             fare: calculateFareForState(state, { fareConfig: normalized }),
           };
@@ -700,11 +645,15 @@ export const useBookingStore = create<BookingState>()(
         })),
       setNotes: (notes) => set({ notes: notes.slice(0, 320) }),
       setLegalAccepted: (legalAccepted) => set({ legalAccepted }),
-      setRouteMetrics: (distanceKm, durationText) =>
+      setRouteMetrics: (distanceMeters, distanceKm, durationText) =>
         set((state) => ({
+          routeDistanceMeters: distanceMeters,
           routeDistanceKm: distanceKm,
           routeDurationText: durationText,
-          fare: calculateFareForState(state, { routeDistanceKm: distanceKm }),
+          fare: calculateFareForState(state, {
+            routeDistanceMeters: distanceMeters,
+            routeDistanceKm: distanceKm,
+          }),
         })),
       setSubmittedBooking: (submittedBooking) => set({ submittedBooking }),
       setSubmittedBookingSnapshot: (status, paymentStatus) =>
@@ -722,7 +671,6 @@ export const useBookingStore = create<BookingState>()(
         set((state) => ({
           ...initialState,
           contact: { ...DEFAULT_CONTACT },
-          fareMultiplier: state.fareMultiplier,
           fareConfig: state.fareConfig,
           airportMode: false,
           airportDirection: "pickup",
@@ -732,7 +680,7 @@ export const useBookingStore = create<BookingState>()(
     }),
     {
       name: "silver-taxi-sydney-booking-state",
-      version: 18,
+      version: 20,
       migrate: (persistedState) => {
         const state = persistedState as Partial<BookingSnapshot> | undefined;
         const contact = state?.contact as Partial<ContactDetails> | undefined;
@@ -742,6 +690,9 @@ export const useBookingStore = create<BookingState>()(
         const stops = Array.isArray(state?.stops) ? state.stops.filter(isValidStopSlot) : [];
         const fixedPrice = state?.fixedPrice ?? initialState.fixedPrice;
         const routeDistanceKm = state?.routeDistanceKm ?? null;
+        const routeDistanceMeters = state?.routeDistanceMeters ?? (
+          routeDistanceKm === null ? null : Math.round(routeDistanceKm * 1_000)
+        );
         const passengerCount = normalizePassengerCount(state?.passengerCount);
         const luggage = normalizeLuggage(state?.luggage);
         const babySeat = Boolean(state?.babySeat);
@@ -796,6 +747,7 @@ export const useBookingStore = create<BookingState>()(
             destination,
             fixedPrice,
             routeDistanceKm,
+            routeDistanceMeters,
             vehicle,
             passengerCount,
             luggage,
@@ -805,9 +757,9 @@ export const useBookingStore = create<BookingState>()(
             scheduledAt: state?.scheduledAt ?? "",
             airportTerminalId: null,
           }),
-          fareMultiplier: DEFAULT_FARE_MULTIPLIER,
           fareConfig: DEFAULT_FARE_CONFIG,
           routeDistanceKm,
+          routeDistanceMeters,
           routeDurationText: state?.routeDurationText ?? null,
           vehicle,
           vehicleToRestore: vehicleSelection.vehicleToRestore,
@@ -839,6 +791,7 @@ export const useBookingStore = create<BookingState>()(
           paymentMethod,
           fare,
           routeDistanceKm,
+          routeDistanceMeters,
           routeDurationText,
           vehicle,
           vehicleToRestore,
@@ -863,6 +816,7 @@ export const useBookingStore = create<BookingState>()(
           paymentMethod,
           fare,
           routeDistanceKm,
+          routeDistanceMeters,
           routeDurationText,
           vehicle,
           vehicleToRestore,
@@ -911,7 +865,7 @@ export function getStepIssues(state: BookingValidationState, step = state.step) 
     }
 
     if (!hasTime) {
-      issues.push("Choose a pickup date and time.");
+      issues.push("You can change your pickup time at any time.");
     }
 
     if (state.bookingType === "later" && state.scheduledAt) {
@@ -930,6 +884,10 @@ export function getStepIssues(state: BookingValidationState, step = state.step) 
       !state.flightNumber.trim()
     ) {
       issues.push("Enter your flight number.");
+    }
+
+    if (!hasLegal) {
+      issues.push("Accept the collection statement, privacy notice, fare policy, and terms.");
     }
 
     return issues;
@@ -967,7 +925,7 @@ export function getStepIssues(state: BookingValidationState, step = state.step) 
   }
 
   if (!hasTime) {
-    issues.push("Choose a pickup date and time.");
+    issues.push("You can change your pickup time at any time.");
   }
 
   if (!hasContact) {

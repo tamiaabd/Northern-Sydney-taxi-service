@@ -21,21 +21,22 @@ import {
   MAX_EVENING_SURCHARGE_PERCENT,
   MAX_FARE_MULTIPLIER,
   MAX_MINIMUM_FARE,
+  MAX_ONLINE_PAYMENT_SURCHARGE_PERCENT,
   MIN_AIRPORT_PICKUP_TOLL,
   MIN_EVENING_SURCHARGE_PERCENT,
   MIN_FARE_MULTIPLIER,
   MIN_MINIMUM_FARE,
-  SHORT_TRIP_MAX_DISTANCE_KM,
+  MIN_ONLINE_PAYMENT_SURCHARGE_PERCENT,
+  ONLINE_PAYMENT_SURCHARGE_PERCENT_STEP,
   normalizeAirportPickupToll,
   normalizeEveningSurchargePercent,
   normalizeFareConfig,
   normalizeFareMultiplier,
   normalizeMinimumFare,
+  normalizeOnlinePaymentSurchargePercent,
 } from "@/features/booking/lib/fare-config";
 
 const SAVED_MESSAGE_TIMEOUT = 2200;
-const EXAMPLE_FARE = 40;
-
 function formatPercent(multiplier: number) {
   const percent = Math.round((multiplier - 1) * 100);
   if (percent === 0) {
@@ -46,8 +47,10 @@ function formatPercent(multiplier: number) {
 
 function configsMatch(first: FareConfig, second: FareConfig) {
   return (
-    Math.abs(first.fareMultiplier - second.fareMultiplier) < 0.001 &&
-    Math.abs(first.shortTripFareMultiplier - second.shortTripFareMultiplier) < 0.001 &&
+    Math.abs(first.under12FareMultiplier - second.under12FareMultiplier) < 0.001 &&
+    Math.abs(first.over20FareMultiplier - second.over20FareMultiplier) < 0.001 &&
+    Math.abs(first.over35FareMultiplier - second.over35FareMultiplier) < 0.001 &&
+    Math.abs(first.over60FareMultiplier - second.over60FareMultiplier) < 0.001 &&
     Math.abs(first.standardMinimumFare - second.standardMinimumFare) < 0.001 &&
     Math.abs(first.airportPickupMinimumFare - second.airportPickupMinimumFare) < 0.001 &&
     Math.abs(first.airportDropoffMinimumFare - second.airportDropoffMinimumFare) < 0.001 &&
@@ -55,7 +58,9 @@ function configsMatch(first: FareConfig, second: FareConfig) {
     first.eveningSurchargePercent === second.eveningSurchargePercent &&
     first.eveningStartTime === second.eveningStartTime &&
     first.eveningEndTime === second.eveningEndTime &&
-    Math.abs(first.airportPickupToll - second.airportPickupToll) < 0.001
+    Math.abs(first.airportPickupToll - second.airportPickupToll) < 0.001 &&
+    first.onlinePaymentSurchargeEnabled === second.onlinePaymentSurchargeEnabled &&
+    Math.abs(first.onlinePaymentSurchargePercent - second.onlinePaymentSurchargePercent) < 0.001
   );
 }
 
@@ -152,15 +157,12 @@ export function AdminFareControl() {
 
   const validationError = getValidationError(draft);
   const hasUnsavedChange = !configsMatch(draft, savedConfig);
-  const shortTripExample =
-    Math.round(EXAMPLE_FARE * draft.shortTripFareMultiplier * 100) / 100;
-  const longTripExample = Math.round(EXAMPLE_FARE * draft.fareMultiplier * 100) / 100;
-  const shortTripNightExample = draft.eveningPricingEnabled
-    ? Math.round(shortTripExample * (1 + draft.eveningSurchargePercent / 100) * 100) / 100
-    : shortTripExample;
-  const longTripNightExample = draft.eveningPricingEnabled
-    ? Math.round(longTripExample * (1 + draft.eveningSurchargePercent / 100) * 100) / 100
-    : longTripExample;
+  const multiplierControls = [
+    { key: "under12FareMultiplier" as const, label: "Under 12 km", detail: "0-11,999 metres" },
+    { key: "over20FareMultiplier" as const, label: "Over 20 km to 35 km", detail: "20,001-35,000 metres" },
+    { key: "over35FareMultiplier" as const, label: "Over 35 km to 60 km", detail: "35,001-60,000 metres" },
+    { key: "over60FareMultiplier" as const, label: "Over 60 km", detail: "60,001 metres and above" },
+  ];
 
   return (
     <section className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
@@ -194,72 +196,39 @@ export function AdminFareControl() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-md border border-slate-200 p-4">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <h3 className="font-bold text-navy">
-                Up to {SHORT_TRIP_MAX_DISTANCE_KM.toFixed(1)} km
-              </h3>
-              <p className="mt-1 text-xs text-slate-500">Includes exactly 12.0 km.</p>
+      <div className="mt-5 grid gap-4 lg:grid-cols-4">
+        {multiplierControls.map((control) => (
+          <div key={control.key} className="rounded-md border border-slate-200 p-4">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <h3 className="font-bold text-navy">{control.label}</h3>
+                <p className="mt-1 text-xs text-slate-500">{control.detail}</p>
+              </div>
+              <div className="text-right">
+                <span className="block text-2xl font-bold text-navy">
+                  ×{draft[control.key].toFixed(2)}
+                </span>
+                <span className="text-xs font-bold text-slate-500">
+                  {formatPercent(draft[control.key])}
+                </span>
+              </div>
             </div>
-            <div className="text-right">
-              <span className="block text-2xl font-bold text-navy">
-                ×{draft.shortTripFareMultiplier.toFixed(2)}
-              </span>
-              <span className="text-xs font-bold text-slate-500">
-                {formatPercent(draft.shortTripFareMultiplier)}
-              </span>
-            </div>
+            <input
+              type="range"
+              min={MIN_FARE_MULTIPLIER}
+              max={MAX_FARE_MULTIPLIER}
+              step={FARE_MULTIPLIER_STEP}
+              value={draft[control.key]}
+              onChange={(event) =>
+                updateDraft({ [control.key]: normalizeFareMultiplier(event.target.valueAsNumber) })
+              }
+              aria-label={`Fare multiplier for ${control.label.toLowerCase()}`}
+              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            />
           </div>
-          <input
-            type="range"
-            min={MIN_FARE_MULTIPLIER}
-            max={MAX_FARE_MULTIPLIER}
-            step={FARE_MULTIPLIER_STEP}
-            value={draft.shortTripFareMultiplier}
-            onChange={(event) =>
-              updateDraft({
-                shortTripFareMultiplier: normalizeFareMultiplier(event.target.valueAsNumber),
-              })
-            }
-            aria-label={`Fare multiplier for routes up to ${SHORT_TRIP_MAX_DISTANCE_KM} km`}
-            className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-          />
-        </div>
+        ))}
 
-        <div className="rounded-md border border-slate-200 p-4">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <h3 className="font-bold text-navy">
-                Over {SHORT_TRIP_MAX_DISTANCE_KM.toFixed(1)} km
-              </h3>
-              <p className="mt-1 text-xs text-slate-500">Uses the full route, including stops.</p>
-            </div>
-            <div className="text-right">
-              <span className="block text-2xl font-bold text-navy">
-                ×{draft.fareMultiplier.toFixed(2)}
-              </span>
-              <span className="text-xs font-bold text-slate-500">
-                {formatPercent(draft.fareMultiplier)}
-              </span>
-            </div>
-          </div>
-          <input
-            type="range"
-            min={MIN_FARE_MULTIPLIER}
-            max={MAX_FARE_MULTIPLIER}
-            step={FARE_MULTIPLIER_STEP}
-            value={draft.fareMultiplier}
-            onChange={(event) =>
-              updateDraft({ fareMultiplier: normalizeFareMultiplier(event.target.valueAsNumber) })
-            }
-            aria-label={`Fare multiplier for routes over ${SHORT_TRIP_MAX_DISTANCE_KM} km`}
-            className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-          />
-        </div>
-
-        <div className="flex justify-between px-1 text-xs font-semibold text-slate-500 lg:col-span-2">
+        <div className="flex justify-between px-1 text-xs font-semibold text-slate-500 lg:col-span-4">
           <span>Cheaper (×{MIN_FARE_MULTIPLIER.toFixed(2)})</span>
           <span>Default ×1.00</span>
           <span>Pricier (×{MAX_FARE_MULTIPLIER.toFixed(2)})</span>
@@ -332,6 +301,45 @@ export function AdminFareControl() {
             />
           </div>
         </div>
+      </div>
+
+      <div className="mt-6 border-t border-slate-200 pt-6">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h3 className="font-bold text-navy">Online card surcharge</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Applies only to eligible website-processed Stripe card and card-backed wallet payments.
+            </p>
+          </div>
+          <Switch
+            checked={draft.onlinePaymentSurchargeEnabled}
+            onCheckedChange={(checked) => updateDraft({ onlinePaymentSurchargeEnabled: checked })}
+            aria-label="Enable online card surcharge"
+          />
+        </div>
+        <div className="mt-4 max-w-xs space-y-2">
+          <Label htmlFor="online-payment-surcharge-percent">Surcharge percent</Label>
+          <Input
+            id="online-payment-surcharge-percent"
+            type="number"
+            min={MIN_ONLINE_PAYMENT_SURCHARGE_PERCENT}
+            max={MAX_ONLINE_PAYMENT_SURCHARGE_PERCENT}
+            step={ONLINE_PAYMENT_SURCHARGE_PERCENT_STEP}
+            value={draft.onlinePaymentSurchargePercent}
+            disabled={!draft.onlinePaymentSurchargeEnabled}
+            onChange={(event) =>
+              updateDraft({
+                onlinePaymentSurchargePercent: normalizeOnlinePaymentSurchargePercent(
+                  event.target.valueAsNumber,
+                ),
+              })
+            }
+          />
+        </div>
+        <p className="mt-3 text-xs leading-5 text-slate-500">
+          The server enforces a hard 5% maximum. No website online-payment surcharge is added to
+          Pay to Driver or Cabcharge.
+        </p>
       </div>
 
       <div className="mt-6 border-t border-slate-200 pt-6">
@@ -439,31 +447,20 @@ export function AdminFareControl() {
         </p>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+      <div className="mt-5 text-sm text-slate-600">
         <span>
-          ${EXAMPLE_FARE.toFixed(2)} base: up to {SHORT_TRIP_MAX_DISTANCE_KM.toFixed(1)} km →{" "}
-          <span className="font-bold text-navy">${shortTripExample.toFixed(2)}</span>
-          {draft.eveningPricingEnabled && (
-            <> (${shortTripNightExample.toFixed(2)} at night)</>
-          )}
-          {" · "}over {SHORT_TRIP_MAX_DISTANCE_KM.toFixed(1)} km →{" "}
-          <span className="font-bold text-navy">${longTripExample.toFixed(2)}</span>
-          {draft.eveningPricingEnabled && (
-            <> (${longTripNightExample.toFixed(2)} at night)</>
-          )}
-        </span>
-        <span className="text-slate-400">•</span>
-        <span>
-          Currently live: ≤{SHORT_TRIP_MAX_DISTANCE_KM.toFixed(1)} km{" "}
-          <span className="font-bold text-navy">
-            ×{savedConfig.shortTripFareMultiplier.toFixed(2)}
-          </span>
-          {", >"}{SHORT_TRIP_MAX_DISTANCE_KM.toFixed(1)} km{" "}
-          <span className="font-bold text-navy">×{savedConfig.fareMultiplier.toFixed(2)}</span>
-          {`, minimums $${savedConfig.standardMinimumFare.toFixed(2)}/$${savedConfig.airportPickupMinimumFare.toFixed(2)}/$${savedConfig.airportDropoffMinimumFare.toFixed(2)}`}
-          {savedConfig.eveningPricingEnabled
-            ? `, +${savedConfig.eveningSurchargePercent}% at night`
-            : ", night pricing off"}
+          Currently live: under 12 km{" "}
+          <span className="font-bold text-navy">×{savedConfig.under12FareMultiplier.toFixed(2)}</span>,
+          {" "}12-20 km ×1.00, 20-35 km{" "}
+          <span className="font-bold text-navy">×{savedConfig.over20FareMultiplier.toFixed(2)}</span>,
+          {" "}35-60 km{" "}
+          <span className="font-bold text-navy">×{savedConfig.over35FareMultiplier.toFixed(2)}</span>,
+          {" "}over 60 km{" "}
+          <span className="font-bold text-navy">×{savedConfig.over60FareMultiplier.toFixed(2)}</span>.
+          {` Minimums $${savedConfig.standardMinimumFare.toFixed(2)}/$${savedConfig.airportPickupMinimumFare.toFixed(2)}/$${savedConfig.airportDropoffMinimumFare.toFixed(2)}.`}
+          {savedConfig.onlinePaymentSurchargeEnabled
+            ? ` Online card surcharge ${savedConfig.onlinePaymentSurchargePercent}%.`
+            : " Online card surcharge off."}
         </span>
       </div>
 

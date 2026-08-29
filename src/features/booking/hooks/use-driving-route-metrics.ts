@@ -11,6 +11,7 @@ const EMPTY_WAYPOINTS: Location[] = [];
 
 interface RouteResult {
   key: string;
+  distanceMeters: number;
   distanceKm: number;
   durationText: string | null;
 }
@@ -21,6 +22,7 @@ interface RouteError {
 }
 
 export interface DrivingRouteMetricsState {
+  distanceMeters: number | null;
   distanceKm: number | null;
   durationText: string | null;
   isCalculating: boolean;
@@ -138,6 +140,7 @@ export function useDrivingRouteMetrics(
 
             setResult({
               key: routeKey,
+              distanceMeters: totalMeters,
               distanceKm: totalMeters / 1000,
               durationText: formatRouteDuration(totalSeconds),
             });
@@ -160,6 +163,7 @@ export function useDrivingRouteMetrics(
 
   if (!routeKey) {
     return {
+      distanceMeters: null,
       distanceKm: null,
       durationText: null,
       isCalculating: false,
@@ -171,6 +175,7 @@ export function useDrivingRouteMetrics(
   const routeError = error?.key === routeKey ? error.message : null;
 
   return {
+    distanceMeters: currentResult?.distanceMeters ?? null,
     distanceKm: currentResult?.distanceKm ?? null,
     durationText: currentResult?.durationText ?? null,
     isCalculating: !currentResult && !routeError,

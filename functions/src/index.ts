@@ -4,7 +4,7 @@ import { logger } from "firebase-functions";
 import { defineSecret, defineString } from "firebase-functions/params";
 import { onInit } from "firebase-functions/v2/core";
 import { HttpsError, onCall, onRequest } from "firebase-functions/v2/https";
-import { randomBytes, timingSafeEqual } from "crypto";
+import { createHash, randomBytes, timingSafeEqual } from "crypto";
 import { Resend } from "resend";
 import Stripe from "stripe";
 import {
@@ -19,6 +19,9 @@ import {
 } from "./analytics.js";
 import {
   calculateFareAmounts,
+  calculateCumulativeRefundAllocation,
+  calculateFareEstimateRange,
+  calculateOnlinePaymentAmounts,
   type FarePricingConfig,
   type FarePricingResult,
 } from "./fare-pricing.js";
@@ -37,6 +40,14 @@ export {
 const googleMapsServerApiKey = defineSecret("GOOGLE_MAPS_SERVER_API_KEY");
 const stripeSecretKey = defineSecret("STRIPE_SECRET_KEY");
 const stripeWebhookSecret = defineSecret("STRIPE_WEBHOOK_SECRET");
+const stripeSurchargePaymentMethodConfigurationId = defineString(
+  "STRIPE_SURCHARGE_PAYMENT_METHOD_CONFIGURATION_ID",
+  { default: "" },
+);
+const onlineSurchargeOctober2026Verified = defineString(
+  "ONLINE_SURCHARGE_OCTOBER_2026_VERIFIED",
+  { default: "false" },
+);
 const resendApiKey = defineSecret("RESEND_API_KEY");
 const appBaseUrl = defineString("APP_BASE_URL", { default: "https://northernsilvertaxisydney.com.au" });
 const resendAdminEmail = defineString("RESEND_ADMIN_EMAIL", {
@@ -74,6 +85,10 @@ const DEFAULT_EVENING_END_TIME = "06:00";
 const DEFAULT_AIRPORT_PICKUP_TOLL = 6.25;
 const MIN_AIRPORT_PICKUP_TOLL = 0;
 const MAX_AIRPORT_PICKUP_TOLL = 100;
+const DEFAULT_ONLINE_PAYMENT_SURCHARGE_ENABLED = true;
+const DEFAULT_ONLINE_PAYMENT_SURCHARGE_PERCENT = 5;
+const MIN_ONLINE_PAYMENT_SURCHARGE_PERCENT = 0;
+const MAX_ONLINE_PAYMENT_SURCHARGE_PERCENT = 5;
 const ACTIVE_AIRPORT_TERMINAL_IDS = new Set([
   "t1-international",
   "t2-domestic",
@@ -111,6 +126,7 @@ type LocationSource = "places" | "map" | "preset" | "manual" | "current";
 type PassengerCount = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
 type LuggageCount = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 type PaymentMethod = "online" | "pay_to_driver" | "cabcharge";
+type OnlinePaymentType = "stripe_card";
 type CallBookingPaymentType = "cash" | "card" | "cabcharge";
 type StripeMetadata = Record<string, string>;
 
@@ -147,6 +163,7 @@ interface StripeRefund {
   amount?: number;
   currency?: string;
   payment_intent?: string | StripePaymentIntent | null;
+  metadata?: StripeMetadata | null;
 }
 
 interface StripeWebhookEvent {
@@ -185,6 +202,7 @@ interface BookingRequestPayload {
   scheduledAt: string | null;
   fixedPrice: boolean;
   paymentMethod: PaymentMethod;
+  onlinePaymentType: OnlinePaymentType | null;
   vehicle: string;
   passengerCount: PassengerCount;
   luggage: LuggageCount;
@@ -193,6 +211,9 @@ interface BookingRequestPayload {
   airportDirection: AirportDirection | null;
   airportTerminalId: string | null;
   clientEstimatedFareCents: number | null;
+  acknowledgedPricingFingerprint: string | null;
+  acknowledgedPaymentTotalCents: number | null;
+  checkoutAttemptId: string | null;
   contact: ContactDetails;
   notes: string;
   legalAccepted: boolean;
@@ -206,9 +227,15 @@ interface FareConfig extends FarePricingConfig {
   eveningPricingEnabled: boolean;
   eveningStartTime: string;
   eveningEndTime: string;
+  onlinePaymentSurchargeEnabled: boolean;
+  onlinePaymentSurchargePercent: number;
 }
 
 interface FareBreakdown extends FarePricingResult {
+  rideFareCents: number;
+  estimateLowerCents: number;
+  estimateUpperCents: number;
+  estimateVersion: "fare_estimate_v1";
   airportDirection: AirportDirection | null;
   airportTerminalId: string | null;
   eveningPricingApplied: boolean;
@@ -236,6 +263,7 @@ interface DirectionsResponse {
 }
 
 interface RouteMetrics {
+  distanceMeters: number;
   distanceKm: number;
   durationText: string | null;
 }
@@ -262,6 +290,13 @@ interface CancelBookingPayload {
   cancelToken: string;
 }
 
+interface RefundBookingPaymentPayload {
+  bookingId: string;
+  rideFareRefundCents: number;
+  fullRefund: boolean;
+  requestId: string;
+}
+
 interface BookingRecord extends BookingRequestPayload {
   bookingSource?: "call_booking";
   isReturn?: boolean;
@@ -272,8 +307,9 @@ interface BookingRecord extends BookingRequestPayload {
   fare: number;
   currency: typeof CURRENCY;
   routeDistanceKm: number;
+  routeDistanceMeters?: number;
   routeDurationText: string | null;
-  pricingVersion: "v1" | "v2" | "v3";
+  pricingVersion: "v1" | "v2" | "v3" | "v4";
   fareBreakdown?: FareBreakdown;
   displayId: string;
   taxiNumber?: string;
@@ -285,6 +321,14 @@ interface BookingRecord extends BookingRequestPayload {
   stripePaymentIntentId?: string | null;
   customerCancelToken?: string | null;
   amountCents: number;
+  rideFareCents?: number;
+  estimateLowerCents?: number;
+  estimateUpperCents?: number;
+  estimateVersion?: "fare_estimate_v1";
+  onlinePaymentSurchargePercent?: number;
+  onlinePaymentSurchargeCents?: number;
+  paymentTotalCents?: number;
+  pricingFingerprint?: string;
 }
 
 interface CallBookingRequestPayload {
@@ -395,6 +439,64 @@ async function generateDisplayBookingId(): Promise<string> {
   return `${datePrefix}${String(seq).padStart(2, "0")}`;
 }
 
+async function reserveCheckoutAttempt(checkoutAttemptId: string, pricingFingerprint: string) {
+  const attemptKey = createHash("sha256").update(checkoutAttemptId).digest("hex");
+  const attemptRef = getDb().collection("checkoutAttempts").doc(attemptKey);
+  const candidateBookingRef = getDb().collection("bookings").doc();
+  const candidateCancelToken = createCustomerCancelToken();
+  const datePrefix = getDisplayDatePrefix();
+  const counterRef = getDb().collection("counters").doc("dailyBookingSequence");
+
+  return getDb().runTransaction(async (transaction) => {
+    const attemptSnapshot = await transaction.get(attemptRef);
+    if (attemptSnapshot.exists) {
+      if (attemptSnapshot.get("pricingFingerprint") !== pricingFingerprint) {
+        throw new HttpsError(
+          "failed-precondition",
+          "This checkout attempt belongs to different pricing. Please confirm again.",
+        );
+      }
+      return {
+        attemptRef,
+        bookingId: attemptSnapshot.get("bookingId") as string,
+        displayId: attemptSnapshot.get("displayId") as string,
+        customerCancelToken: attemptSnapshot.get("customerCancelToken") as string,
+        completedResponse: attemptSnapshot.get("completedResponse") as
+          | Record<string, unknown>
+          | undefined,
+      };
+    }
+
+    const counterSnapshot = await transaction.get(counterRef);
+    const sameDay = counterSnapshot.exists && counterSnapshot.get("dateKey") === datePrefix;
+    const next = sameDay ? ((counterSnapshot.get("seq") as number) ?? 0) + 1 : 1;
+    const displayId = `${datePrefix}${String(next).padStart(2, "0")}`;
+    transaction.set(counterRef, {
+      dateKey: datePrefix,
+      seq: next,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    transaction.create(attemptRef, {
+      checkoutAttemptId,
+      bookingId: candidateBookingRef.id,
+      displayId,
+      customerCancelToken: candidateCancelToken,
+      pricingFingerprint,
+      state: "reserved",
+      createdAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+
+    return {
+      attemptRef,
+      bookingId: candidateBookingRef.id,
+      displayId,
+      customerCancelToken: candidateCancelToken,
+      completedResponse: undefined,
+    };
+  });
+}
+
 function getStripeClient() {
   if (!stripeClient) {
     const secretKey = stripeSecretKey.value();
@@ -488,13 +590,40 @@ function getOptionalText(value: string) {
   return value.trim() || "None";
 }
 
+function formatCustomerFareEstimate(booking: BookingRecord) {
+  if (
+    typeof booking.estimateLowerCents === "number" &&
+    typeof booking.estimateUpperCents === "number"
+  ) {
+    return `Est. $${(booking.estimateLowerCents / 100).toFixed(0)}–$${(
+      booking.estimateUpperCents / 100
+    ).toFixed(0)}`;
+  }
+
+  return `Historical fare record: ${formatMoney(booking.fare, booking.currency)}`;
+}
+
 function getAdminBookingEmailFields(booking: BookingRecord) {
   return [
     ["Booking ID", booking.displayId],
     ["Status", booking.status],
     ["Payment status", booking.paymentStatus],
     ["Payment method", getPaymentMethodLabel(booking.paymentMethod)],
-    ["Fare", formatMoney(booking.fare, booking.currency)],
+    ["Ride fare", formatMoney(booking.fare, booking.currency)],
+    ...(booking.paymentMethod === "online" &&
+    typeof booking.onlinePaymentSurchargeCents === "number" &&
+    typeof booking.paymentTotalCents === "number"
+      ? ([
+          [
+            `Online card surcharge (${booking.onlinePaymentSurchargePercent ?? 0}%)`,
+            formatMoney(booking.onlinePaymentSurchargeCents / 100, booking.currency),
+          ],
+          [
+            "Amount authorized online",
+            formatMoney(booking.paymentTotalCents / 100, booking.currency),
+          ],
+        ] as [string, string][])
+      : []),
     ["Route", formatRouteMetrics(booking)],
     ["Pickup", booking.pickup.address],
     ...(booking.stops ?? []).map((stop, index): [string, string] => [
@@ -591,7 +720,7 @@ async function trySendAdminBookingEmail(bookingId: string, booking: BookingRecor
 
 function buildCustomerBookingEmail(booking: BookingRecord) {
   const stops = booking.stops ?? [];
-  const subject = `Booking confirmed – ${booking.pickup.label} to ${booking.destination.label}${
+  const subject = `Booking request received – ${booking.pickup.label} to ${booking.destination.label}${
     stops.length > 0 ? ` (+${stops.length} stop${stops.length === 1 ? "" : "s"})` : ""
   }`;
   const fields: [string, string][] = [
@@ -602,7 +731,21 @@ function buildCustomerBookingEmail(booking: BookingRecord) {
     ["Destination", booking.destination.address],
     ["Pickup time", formatBookingTime(booking)],
     ["Vehicle", booking.vehicle],
-    ["Fare", formatMoney(booking.fare, booking.currency)],
+    ["Estimated ride fare", formatCustomerFareEstimate(booking)],
+    ...(booking.paymentMethod === "online" &&
+    typeof booking.onlinePaymentSurchargeCents === "number" &&
+    typeof booking.paymentTotalCents === "number"
+      ? ([
+          [
+            `Online card surcharge (${booking.onlinePaymentSurchargePercent ?? 0}%)`,
+            formatMoney(booking.onlinePaymentSurchargeCents / 100, booking.currency),
+          ],
+          [
+            "Amount authorized online",
+            formatMoney(booking.paymentTotalCents / 100, booking.currency),
+          ],
+        ] as [string, string][])
+      : []),
     [
       "Payment",
       booking.paymentMethod === "online"
@@ -632,8 +775,8 @@ function buildCustomerBookingEmail(booking: BookingRecord) {
     .join("");
   const html = `
     <div style="font-family:Arial,sans-serif;line-height:1.5;color:#0f172a">
-      <h1 style="font-size:20px;margin:0 0 8px">Booking confirmed</h1>
-      <p style="margin:0 0 16px">Hi ${escapeHtml(booking.contact.name)}, thank you for booking with Silver taxi Sydney.</p>
+      <h1 style="font-size:20px;margin:0 0 8px">Booking request received</h1>
+      <p style="margin:0 0 16px">Hi ${escapeHtml(booking.contact.name)}, thank you for sending your request to Silver taxi Sydney.</p>
       <table style="border-collapse:collapse;width:100%;max-width:720px;border:1px solid #e5e7eb">
         <tbody>${rows}</tbody>
       </table>
@@ -810,12 +953,24 @@ function normalizeAirportPickupToll(value: unknown): number {
   );
 }
 
+function normalizeOnlinePaymentSurchargePercent(value: unknown): number {
+  const numeric = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(numeric)) return DEFAULT_ONLINE_PAYMENT_SURCHARGE_PERCENT;
+
+  return Math.round(
+    Math.min(
+      MAX_ONLINE_PAYMENT_SURCHARGE_PERCENT,
+      Math.max(MIN_ONLINE_PAYMENT_SURCHARGE_PERCENT, numeric),
+    ) * 10,
+  ) / 10;
+}
+
 function isValidFareTime(value: unknown): value is string {
   return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
 
 function normalizeFareConfig(value: Record<string, unknown> | undefined): FareConfig {
-  const fareMultiplier = normalizeFareMultiplier(value?.fareMultiplier);
+  const legacyFareMultiplier = normalizeFareMultiplier(value?.fareMultiplier);
   const eveningPricingEnabled =
     typeof value?.eveningPricingEnabled === "boolean"
       ? value.eveningPricingEnabled
@@ -833,9 +988,15 @@ function normalizeFareConfig(value: Record<string, unknown> | undefined): FareCo
   }
 
   return {
-    fareMultiplier,
-    shortTripFareMultiplier: normalizeFareMultiplier(
-      value?.shortTripFareMultiplier ?? fareMultiplier,
+    under12FareMultiplier: normalizeFareMultiplier(value?.under12FareMultiplier),
+    over20FareMultiplier: normalizeFareMultiplier(
+      value?.over20FareMultiplier ?? legacyFareMultiplier,
+    ),
+    over35FareMultiplier: normalizeFareMultiplier(
+      value?.over35FareMultiplier ?? legacyFareMultiplier,
+    ),
+    over60FareMultiplier: normalizeFareMultiplier(
+      value?.over60FareMultiplier ?? legacyFareMultiplier,
     ),
     standardMinimumFare: normalizeMinimumFare(
       value?.standardMinimumFare,
@@ -856,20 +1017,42 @@ function normalizeFareConfig(value: Record<string, unknown> | undefined): FareCo
     eveningStartTime,
     eveningEndTime,
     airportPickupToll: normalizeAirportPickupToll(value?.airportPickupToll),
+    onlinePaymentSurchargeEnabled:
+      typeof value?.onlinePaymentSurchargeEnabled === "boolean"
+        ? value.onlinePaymentSurchargeEnabled
+        : DEFAULT_ONLINE_PAYMENT_SURCHARGE_ENABLED,
+    onlinePaymentSurchargePercent: normalizeOnlinePaymentSurchargePercent(
+      value?.onlinePaymentSurchargePercent,
+    ),
   };
 }
 
 function readFareConfigUpdate(data: unknown): FareConfig {
   const input = asObject(data, "fare settings");
-  const fareMultiplier = readNumber(
-    input.fareMultiplier,
-    "fareMultiplier",
+  const under12FareMultiplier =
+    input.under12FareMultiplier === undefined
+      ? DEFAULT_FARE_MULTIPLIER
+      : readNumber(
+          input.under12FareMultiplier,
+          "under12FareMultiplier",
+          MIN_FARE_MULTIPLIER,
+          MAX_FARE_MULTIPLIER,
+        );
+  const over20FareMultiplier = readNumber(
+    input.over20FareMultiplier,
+    "over20FareMultiplier",
     MIN_FARE_MULTIPLIER,
     MAX_FARE_MULTIPLIER,
   );
-  const shortTripFareMultiplier = readNumber(
-    input.shortTripFareMultiplier,
-    "shortTripFareMultiplier",
+  const over35FareMultiplier = readNumber(
+    input.over35FareMultiplier,
+    "over35FareMultiplier",
+    MIN_FARE_MULTIPLIER,
+    MAX_FARE_MULTIPLIER,
+  );
+  const over60FareMultiplier = readNumber(
+    input.over60FareMultiplier,
+    "over60FareMultiplier",
     MIN_FARE_MULTIPLIER,
     MAX_FARE_MULTIPLIER,
   );
@@ -908,9 +1091,21 @@ function readFareConfigUpdate(data: unknown): FareConfig {
     MIN_AIRPORT_PICKUP_TOLL,
     MAX_AIRPORT_PICKUP_TOLL,
   );
+  const onlinePaymentSurchargePercent = readNumber(
+    input.onlinePaymentSurchargePercent,
+    "onlinePaymentSurchargePercent",
+    MIN_ONLINE_PAYMENT_SURCHARGE_PERCENT,
+    MAX_ONLINE_PAYMENT_SURCHARGE_PERCENT,
+  );
 
   if (typeof input.eveningPricingEnabled !== "boolean") {
     throw new HttpsError("invalid-argument", "eveningPricingEnabled must be true or false.");
+  }
+  if (typeof input.onlinePaymentSurchargeEnabled !== "boolean") {
+    throw new HttpsError(
+      "invalid-argument",
+      "onlinePaymentSurchargeEnabled must be true or false.",
+    );
   }
 
   if (!isValidFareTime(input.eveningStartTime) || !isValidFareTime(input.eveningEndTime)) {
@@ -925,8 +1120,10 @@ function readFareConfigUpdate(data: unknown): FareConfig {
   }
 
   return {
-    fareMultiplier,
-    shortTripFareMultiplier,
+    under12FareMultiplier: normalizeFareMultiplier(under12FareMultiplier),
+    over20FareMultiplier: normalizeFareMultiplier(over20FareMultiplier),
+    over35FareMultiplier: normalizeFareMultiplier(over35FareMultiplier),
+    over60FareMultiplier: normalizeFareMultiplier(over60FareMultiplier),
     standardMinimumFare: normalizeMinimumFare(
       standardMinimumFare,
       DEFAULT_STANDARD_MINIMUM_FARE,
@@ -944,6 +1141,10 @@ function readFareConfigUpdate(data: unknown): FareConfig {
     eveningStartTime: input.eveningStartTime,
     eveningEndTime: input.eveningEndTime,
     airportPickupToll,
+    onlinePaymentSurchargeEnabled: input.onlinePaymentSurchargeEnabled,
+    onlinePaymentSurchargePercent: normalizeOnlinePaymentSurchargePercent(
+      onlinePaymentSurchargePercent,
+    ),
   };
 }
 
@@ -1132,7 +1333,7 @@ function validateAndDeriveAirport(payload: BookingRequestPayload) {
 }
 
 function calculateFare(
-  distanceKm: number,
+  distanceMeters: number,
   payload: BookingRequestPayload,
   fareConfig: FareConfig,
   airportDirection: AirportDirection | null,
@@ -1140,7 +1341,7 @@ function calculateFare(
   const eveningPricingApplied = isEveningFareActive(fareConfig, payload);
   const amounts = calculateFareAmounts(
     {
-      distanceKm,
+      distanceMeters,
       fixedPrice: payload.fixedPrice,
       vehicle: payload.vehicle,
       passengerCount: payload.passengerCount,
@@ -1150,9 +1351,12 @@ function calculateFare(
     },
     fareConfig,
   );
+  const estimate = calculateFareEstimateRange(amounts.finalFareCents);
 
   return {
     ...amounts,
+    rideFareCents: amounts.finalFareCents,
+    ...estimate,
     airportDirection,
     airportTerminalId: airportDirection ? payload.airportTerminalId : null,
     eveningPricingApplied,
@@ -1378,6 +1582,14 @@ function readBookingPayload(data: unknown): ParsedBookingRequestPayload {
   const input = asObject(data, "booking");
   const bookingType = readBookingType(input.bookingType);
   const paymentMethod = readPaymentMethod(input.paymentMethod);
+  const onlinePaymentType =
+    paymentMethod === "online"
+      ? input.onlinePaymentType === "stripe_card"
+        ? "stripe_card"
+        : (() => {
+            throw new HttpsError("invalid-argument", "onlinePaymentType is not eligible.");
+          })()
+      : null;
   const airportDirection =
     input.airportDirection === undefined || input.airportDirection === null
       ? null
@@ -1394,6 +1606,23 @@ function readBookingPayload(data: unknown): ParsedBookingRequestPayload {
     input.clientEstimatedFareCents === undefined || input.clientEstimatedFareCents === null
       ? null
       : readNumber(input.clientEstimatedFareCents, "clientEstimatedFareCents", 0, 10_000_000);
+  const acknowledgedPricingFingerprint =
+    input.acknowledgedPricingFingerprint === undefined
+      ? null
+      : readString(input.acknowledgedPricingFingerprint, "acknowledgedPricingFingerprint", 128);
+  const acknowledgedPaymentTotalCents =
+    input.acknowledgedPaymentTotalCents === undefined
+      ? null
+      : readNumber(
+          input.acknowledgedPaymentTotalCents,
+          "acknowledgedPaymentTotalCents",
+          0,
+          10_000_000,
+        );
+  const checkoutAttemptId =
+    input.checkoutAttemptId === undefined
+      ? null
+      : readString(input.checkoutAttemptId, "checkoutAttemptId", 80);
   const scheduledAt =
     bookingType === "later" ? readString(input.scheduledAt, "scheduledAt", 80) : null;
 
@@ -1432,6 +1661,7 @@ function readBookingPayload(data: unknown): ParsedBookingRequestPayload {
     scheduledAt,
     fixedPrice: input.fixedPrice,
     paymentMethod,
+    onlinePaymentType,
     vehicle: readString(input.vehicle ?? VEHICLE_NAME, "vehicle", 80),
     passengerCount: readPassengerCount(input.passengerCount ?? 1),
     luggage: readLuggage(input.luggage),
@@ -1440,6 +1670,9 @@ function readBookingPayload(data: unknown): ParsedBookingRequestPayload {
     airportDirection,
     airportTerminalId,
     clientEstimatedFareCents,
+    acknowledgedPricingFingerprint,
+    acknowledgedPaymentTotalCents,
+    checkoutAttemptId,
     contact: readContact(input.contact),
     notes: readString(input.notes ?? "", "notes", 320, { required: false }),
     legalAccepted: true,
@@ -1682,6 +1915,7 @@ async function fetchRouteMetrics(
   }
 
   return {
+    distanceMeters,
     distanceKm: distanceMeters / 1000,
     durationText: formatRouteDuration(durationSeconds),
   };
@@ -1934,7 +2168,15 @@ function buildBookingConfirmedMessage(booking: BookingRecord, taxiNumber?: strin
       "",
       `📍 Pickup: ${truncateSmsField(booking.pickup.label, 60)}`,
       `📍 Destination: ${truncateSmsField(booking.destination.label, 60)}`,
-      `💲 Fare: $${booking.fare.toFixed(2)}`,
+      `💲 Estimated ride fare: ${formatCustomerFareEstimate(booking)}`,
+      ...(booking.paymentMethod === "online" && typeof booking.paymentTotalCents === "number"
+        ? [
+            `Online card surcharge (${booking.onlinePaymentSurchargePercent ?? 0}%): $${(
+              (booking.onlinePaymentSurchargeCents ?? 0) / 100
+            ).toFixed(2)}`,
+            `Amount authorized online: $${(booking.paymentTotalCents / 100).toFixed(2)}`,
+          ]
+        : []),
       "",
       taxiLine,
       "",
@@ -2220,6 +2462,7 @@ export const createCallBookingWithSms = onCall({ region: REGION }, async (reques
     scheduledAt: payload.scheduledAt,
     fixedPrice: true,
     paymentMethod: "pay_to_driver",
+    onlinePaymentType: null,
     vehicle: payload.vehicle,
     passengerCount: payload.passengerCount,
     luggage: payload.luggage,
@@ -2228,6 +2471,9 @@ export const createCallBookingWithSms = onCall({ region: REGION }, async (reques
     airportDirection: null,
     airportTerminalId: null,
     clientEstimatedFareCents: payload.fareCents,
+    acknowledgedPricingFingerprint: null,
+    acknowledgedPaymentTotalCents: null,
+    checkoutAttemptId: null,
     contact,
     notes: payload.instructions,
     legalAccepted: false,
@@ -3008,6 +3254,8 @@ async function handlePaymentIntentSucceeded(
   });
 
   const analyticsSessionId = await getBookingAnalyticsSessionId(bookingRef.id);
+  const capturedBookingSnapshot = await bookingRef.get();
+  const capturedBooking = capturedBookingSnapshot.data() as BookingRecord | undefined;
   await recordOperationalEvent({
     id: `taxi:${bookingRef.id}:online_payment_captured`,
     eventType: "online_payment_captured",
@@ -3015,6 +3263,9 @@ async function handlePaymentIntentSucceeded(
     eventAt: capturedAt,
     analyticsSessionId,
     amountCents: paymentIntent.amount_received,
+    rideFareCents: capturedBooking?.rideFareCents,
+    surchargeCents: capturedBooking?.onlinePaymentSurchargeCents,
+    paymentTotalCents: capturedBooking?.paymentTotalCents,
     currency: paymentIntent.currency?.toUpperCase() ?? CURRENCY,
   });
 }
@@ -3096,6 +3347,55 @@ async function handleRefund(
 
   const refundedAt = new Date((refund.created ?? providerEvent.created) * 1000);
   const analyticsSessionId = await getBookingAnalyticsSessionId(bookingRef.id);
+  const bookingSnapshot = await bookingRef.get();
+  const bookingForRefund = bookingSnapshot.data() as BookingRecord | undefined;
+  const adminRequestId = refund.metadata?.adminRequestId;
+  const allocatedRideFareRefundCents = Number(refund.metadata?.rideFareRefundCents);
+  const allocatedSurchargeRefundCents = Number(refund.metadata?.surchargeRefundCents);
+  const hasProvenAllocation =
+    typeof adminRequestId === "string" &&
+    adminRequestId.length > 0 &&
+    Number.isInteger(allocatedRideFareRefundCents) &&
+    allocatedRideFareRefundCents >= 0 &&
+    Number.isInteger(allocatedSurchargeRefundCents) &&
+    allocatedSurchargeRefundCents >= 0 &&
+    allocatedRideFareRefundCents + allocatedSurchargeRefundCents === refund.amount;
+  if (hasProvenAllocation) {
+    await bookingRef.collection("paymentAdjustments").doc(adminRequestId).set(
+      {
+        stripeRefundId: refund.id,
+        status: "succeeded",
+        completedAt: Timestamp.fromDate(refundedAt),
+        updatedAt: FieldValue.serverTimestamp(),
+      },
+      { merge: true },
+    );
+  } else {
+    const manualAdjustmentRef = bookingRef
+      .collection("paymentAdjustments")
+      .doc(`stripe-${refund.id}`);
+    await getDb().runTransaction(async (transaction) => {
+      const adjustmentSnapshot = await transaction.get(manualAdjustmentRef);
+      if (adjustmentSnapshot.exists) return;
+      transaction.create(manualAdjustmentRef, {
+        stripeRefundId: refund.id,
+        grossRefundCents: refund.amount ?? 0,
+        allocationStatus: "unallocated",
+        status: "succeeded",
+        createdAt: Timestamp.fromDate(refundedAt),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+      transaction.set(
+        bookingRef,
+        {
+          unallocatedRefundCents: FieldValue.increment(refund.amount ?? 0),
+          refundReconciliationRequired: true,
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+        { merge: true },
+      );
+    });
+  }
   await recordOperationalEvent({
     id: `taxi:${bookingRef.id}:online_payment_refunded:${refund.id}`,
     eventType: "online_payment_refunded",
@@ -3103,10 +3403,12 @@ async function handleRefund(
     eventAt: refundedAt,
     analyticsSessionId,
     amountCents: refund.amount,
+    rideFareCents: hasProvenAllocation ? allocatedRideFareRefundCents : undefined,
+    surchargeCents: hasProvenAllocation ? allocatedSurchargeRefundCents : undefined,
+    paymentTotalCents: refund.amount,
     currency: refund.currency?.toUpperCase() ?? CURRENCY,
   });
 
-  const bookingSnapshot = await bookingRef.get();
   const amountCents = refund.amount;
   if (!bookingSnapshot.exists || typeof amountCents !== "number" || amountCents <= 0) {
     logger.warn("Refund SMS skipped because booking data or refund amount is unavailable", {
@@ -3116,7 +3418,7 @@ async function handleRefund(
     return;
   }
 
-  const booking = bookingSnapshot.data() as BookingRecord;
+  const booking = bookingForRefund as BookingRecord;
   const phone = getBookingSmsPhone(booking);
   if (!phone) {
     logger.warn("Refund SMS skipped: invalid phone number.", {
@@ -3366,6 +3668,127 @@ async function persistCompletedStatusWithSms(
   );
 }
 
+function isOnlineSurchargeRolloutOpen(now = new Date()) {
+  const gate = Date.UTC(2026, 9, 1);
+  return now.getTime() < gate || onlineSurchargeOctober2026Verified.value() === "true";
+}
+
+function getOnlinePaymentAvailability(payload: BookingRequestPayload, fareConfig: FareConfig) {
+  if (payload.paymentMethod !== "online") {
+    return { available: true, surchargeEligible: false, reason: undefined };
+  }
+  if (payload.onlinePaymentType !== "stripe_card") {
+    return {
+      available: false,
+      surchargeEligible: false,
+      reason: "This online payment type has not been approved for website checkout.",
+    };
+  }
+  if (!fareConfig.onlinePaymentSurchargeEnabled) {
+    return { available: true, surchargeEligible: false, reason: undefined };
+  }
+  if (!isOnlineSurchargeRolloutOpen()) {
+    return {
+      available: false,
+      surchargeEligible: false,
+      reason: "Online card checkout is temporarily unavailable pending surcharge compliance review.",
+    };
+  }
+  if (!stripeSurchargePaymentMethodConfigurationId.value().trim()) {
+    return {
+      available: false,
+      surchargeEligible: false,
+      reason: "Online card checkout is temporarily unavailable.",
+    };
+  }
+
+  return { available: true, surchargeEligible: true, reason: undefined };
+}
+
+async function calculateBookingPricing(payload: BookingRequestPayload) {
+  const routeMetrics = await fetchRouteMetrics(payload.pickup, payload.stops, payload.destination);
+  const fareConfig = await getFareConfig();
+  const airportDirection = validateAndDeriveAirport(payload);
+  const fareBreakdown = calculateFare(
+    routeMetrics.distanceMeters,
+    payload,
+    fareConfig,
+    airportDirection,
+  );
+  const availability = getOnlinePaymentAvailability(payload, fareConfig);
+  const payment = calculateOnlinePaymentAmounts(
+    fareBreakdown.finalFareCents,
+    availability.surchargeEligible,
+    fareConfig.onlinePaymentSurchargeEnabled,
+    fareConfig.onlinePaymentSurchargePercent,
+  );
+  const { pricedForTimestamp: _pricedForTimestamp, ...stableFareBreakdown } = fareBreakdown;
+  void _pricedForTimestamp;
+  const pricingFingerprint = createHash("sha256")
+    .update(
+      JSON.stringify({
+        pricingVersion: "v4",
+        routeDistanceMeters: routeMetrics.distanceMeters,
+        pickup: payload.pickup,
+        destination: payload.destination,
+        stops: payload.stops,
+        bookingType: payload.bookingType,
+        scheduledAt: payload.scheduledAt,
+        fixedPrice: payload.fixedPrice,
+        paymentMethod: payload.paymentMethod,
+        onlinePaymentType: payload.onlinePaymentType,
+        vehicle: payload.vehicle,
+        passengerCount: payload.passengerCount,
+        luggage: payload.luggage,
+        bookFullVehicle: payload.bookFullVehicle,
+        babySeat: payload.babySeat,
+        airportDirection,
+        airportTerminalId: payload.airportTerminalId,
+        fareConfig,
+        fareBreakdown: stableFareBreakdown,
+        payment,
+      }),
+    )
+    .digest("hex");
+
+  return {
+    routeMetrics,
+    fareConfig,
+    airportDirection,
+    fareBreakdown,
+    ...payment,
+    pricingFingerprint,
+    onlinePaymentAvailable: availability.available,
+    onlinePaymentUnavailableReason: availability.reason,
+  };
+}
+
+export const previewBookingPayment = onCall(
+  { region: REGION, secrets: [googleMapsServerApiKey] },
+  async (request) => {
+    const payload = readBookingPayload(request.data);
+    const pricing = await calculateBookingPricing(payload);
+
+    return {
+      estimateLowerCents: pricing.fareBreakdown.estimateLowerCents,
+      estimateUpperCents: pricing.fareBreakdown.estimateUpperCents,
+      estimateVersion: pricing.fareBreakdown.estimateVersion,
+      rideFareCents: pricing.rideFareCents,
+      onlinePaymentSurchargePercent: pricing.onlinePaymentSurchargePercent,
+      onlinePaymentSurchargeCents: pricing.onlinePaymentSurchargeCents,
+      paymentTotalCents: pricing.paymentTotalCents,
+      routeDistanceMeters: pricing.routeMetrics.distanceMeters,
+      routeDistanceKm: pricing.routeMetrics.distanceKm,
+      routeDurationText: pricing.routeMetrics.durationText,
+      pricingVersion: "v4" as const,
+      pricingFingerprint: pricing.pricingFingerprint,
+      onlinePaymentAvailable: pricing.onlinePaymentAvailable,
+      onlinePaymentUnavailableReason: pricing.onlinePaymentUnavailableReason,
+      fareBreakdown: pricing.fareBreakdown,
+    };
+  },
+);
+
 export const updateFareSettings = onCall(
   {
     region: REGION,
@@ -3442,33 +3865,52 @@ export const createBookingCheckout = onCall(
   async (request) => {
     const payload = readBookingPayload(request.data);
     const { analyticsSessionId, ...bookingPayload } = payload;
-    const routeMetrics = await fetchRouteMetrics(
-      payload.pickup,
-      payload.stops,
-      payload.destination,
-    );
-    const fareConfig = await getFareConfig();
-    const airportDirection = validateAndDeriveAirport(payload);
-    const fareBreakdown = calculateFare(
-      routeMetrics.distanceKm,
-      payload,
-      fareConfig,
+    const pricing = await calculateBookingPricing(payload);
+    const {
+      routeMetrics,
       airportDirection,
-    );
-    const fare = fareBreakdown.finalFareCents / 100;
-    const amountCents = fareBreakdown.finalFareCents;
+      fareBreakdown,
+      rideFareCents,
+      onlinePaymentSurchargePercent,
+      onlinePaymentSurchargeCents,
+      paymentTotalCents,
+      pricingFingerprint,
+    } = pricing;
     if (
-      payload.clientEstimatedFareCents !== null &&
-      payload.clientEstimatedFareCents !== amountCents
+      payload.acknowledgedPricingFingerprint !== pricingFingerprint ||
+      payload.acknowledgedPaymentTotalCents !== paymentTotalCents
     ) {
-      logger.warn("Client/server fare mismatch", {
-        clientEstimatedFareCents: payload.clientEstimatedFareCents,
-        serverFareCents: amountCents,
-        airportDirection,
-      });
+      throw new HttpsError(
+        "failed-precondition",
+        "Pricing changed. Review and confirm the refreshed amount before booking.",
+        {
+          pricingChanged: true,
+          pricingFingerprint,
+          paymentTotalCents,
+          rideFareCents,
+          onlinePaymentSurchargePercent,
+          onlinePaymentSurchargeCents,
+          estimateLowerCents: fareBreakdown.estimateLowerCents,
+          estimateUpperCents: fareBreakdown.estimateUpperCents,
+        },
+      );
     }
-    const bookingRef = getDb().collection("bookings").doc();
-    const customerCancelToken = createCustomerCancelToken();
+    if (!payload.checkoutAttemptId) {
+      throw new HttpsError("invalid-argument", "checkoutAttemptId is required.");
+    }
+    if (payload.paymentMethod === "online" && !pricing.onlinePaymentAvailable) {
+      throw new HttpsError(
+        "failed-precondition",
+        pricing.onlinePaymentUnavailableReason ?? "Online card checkout is unavailable.",
+      );
+    }
+    const reservation = await reserveCheckoutAttempt(payload.checkoutAttemptId, pricingFingerprint);
+    if (reservation.completedResponse) return reservation.completedResponse;
+    const bookingRef = getDb().collection("bookings").doc(reservation.bookingId);
+    const displayId = reservation.displayId;
+    const fare = rideFareCents / 100;
+    const amountCents = paymentTotalCents;
+    const customerCancelToken = reservation.customerCancelToken;
     const paymentStatus: BookingPaymentStatus =
       payload.paymentMethod === "online" ? "checkout_created" : "pay_to_driver";
     const status: BookingStatus = payload.paymentMethod === "online" ? "payment_pending" : "pending";
@@ -3503,33 +3945,83 @@ export const createBookingCheckout = onCall(
 
     if (payload.paymentMethod === "online") {
       const stripe = getStripeClient();
-      const session = await stripe.checkout.sessions.create({
-        mode: "payment",
-        success_url: getReturnUrl(bookingRef.id),
-        cancel_url: getCancelUrl(bookingRef.id),
-        line_items: [
+      const session = await stripe.checkout.sessions
+        .create(
           {
-            quantity: 1,
-            price_data: {
-              currency: CURRENCY.toLowerCase(),
-              unit_amount: amountCents,
-              product_data: {
-                name: `${payload.vehicle} ride`,
-                description: `${routeSummary} - ${servicePreferences}`,
+            mode: "payment",
+            success_url: getReturnUrl(bookingRef.id),
+            cancel_url: getCancelUrl(bookingRef.id),
+            line_items: [
+              {
+                quantity: 1,
+                price_data: {
+                  currency: CURRENCY.toLowerCase(),
+                  unit_amount: rideFareCents,
+                  product_data: {
+                    name: `${payload.vehicle} ride`,
+                    description: `${routeSummary} - ${servicePreferences}`,
+                  },
+                },
+              },
+              ...(onlinePaymentSurchargeCents > 0
+                ? [
+                    {
+                      quantity: 1,
+                      price_data: {
+                        currency: CURRENCY.toLowerCase(),
+                        unit_amount: onlinePaymentSurchargeCents,
+                        product_data: {
+                          name: `Online card surcharge (${onlinePaymentSurchargePercent}%)`,
+                        },
+                      },
+                    },
+                  ]
+                : []),
+            ],
+            metadata: {
+              bookingId: bookingRef.id,
+              checkoutAttemptId: payload.checkoutAttemptId,
+              rideFareCents: String(rideFareCents),
+              onlinePaymentSurchargeCents: String(onlinePaymentSurchargeCents),
+            },
+            payment_intent_data: {
+              capture_method: "manual",
+              metadata: {
+                bookingId: bookingRef.id,
+                checkoutAttemptId: payload.checkoutAttemptId,
+                rideFareCents: String(rideFareCents),
+                onlinePaymentSurchargeCents: String(onlinePaymentSurchargeCents),
               },
             },
+            ...(stripeSurchargePaymentMethodConfigurationId.value().trim()
+              ? {
+                  payment_method_configuration:
+                    stripeSurchargePaymentMethodConfigurationId.value().trim(),
+                }
+              : {}),
           },
-        ],
-        metadata: {
-          bookingId: bookingRef.id,
-        },
-        payment_intent_data: {
-          capture_method: "manual",
-          metadata: {
-            bookingId: bookingRef.id,
+          {
+            idempotencyKey: `booking-checkout-${payload.checkoutAttemptId}`,
           },
-        },
-      });
+        )
+        .catch((error: unknown) => {
+          const stripeFailure =
+            error && typeof error === "object"
+              ? {
+                  type: "type" in error && typeof error.type === "string" ? error.type : undefined,
+                  code: "code" in error && typeof error.code === "string" ? error.code : undefined,
+                  statusCode:
+                    "statusCode" in error && typeof error.statusCode === "number"
+                      ? error.statusCode
+                      : undefined,
+                }
+              : {};
+          logger.error("Stripe checkout session creation failed", stripeFailure);
+          throw new HttpsError(
+            "unavailable",
+            "Online payment is temporarily unavailable. Choose Pay to driver or try again later.",
+          );
+        });
 
       if (!session.url) {
         throw new HttpsError("internal", "Stripe did not return a checkout URL.");
@@ -3542,8 +4034,6 @@ export const createBookingCheckout = onCall(
         typeof session.created === "number" ? new Date(session.created * 1000) : new Date();
     }
 
-    // Generated after Stripe so a checkout failure (which throws above) never burns a number.
-    const displayId = await generateDisplayBookingId();
     const bookingCreatedAt = new Date();
     const bookingRecord: BookingRecord = {
       ...bookingPayload,
@@ -3552,8 +4042,9 @@ export const createBookingCheckout = onCall(
       fare,
       currency: CURRENCY,
       routeDistanceKm: routeMetrics.distanceKm,
+      routeDistanceMeters: routeMetrics.distanceMeters,
       routeDurationText: routeMetrics.durationText,
-      pricingVersion: "v3",
+      pricingVersion: "v4",
       airportDirection,
       fareBreakdown,
       displayId,
@@ -3561,6 +4052,15 @@ export const createBookingCheckout = onCall(
       stripePaymentIntentId,
       customerCancelToken,
       amountCents,
+      rideFareCents,
+      estimateLowerCents: fareBreakdown.estimateLowerCents,
+      estimateUpperCents: fareBreakdown.estimateUpperCents,
+      estimateVersion: fareBreakdown.estimateVersion,
+      onlinePaymentSurchargePercent,
+      onlinePaymentSurchargeCents,
+      paymentTotalCents,
+      pricingFingerprint,
+      checkoutAttemptId: payload.checkoutAttemptId,
     };
     const bookingSmsPhone = getBookingSmsPhone(bookingRecord);
     const bookingSmsJob = bookingSmsPhone
@@ -3609,9 +4109,38 @@ export const createBookingCheckout = onCall(
       paymentEventAt: paymentStartedAt ?? bookingCreatedAt,
       analyticsSessionId,
       amountCents,
+      rideFareCents,
+      surchargeCents: onlinePaymentSurchargeCents,
+      paymentTotalCents,
       currency: CURRENCY,
     });
 
+    const completedResponse = {
+      bookingId: bookingRef.id,
+      displayId,
+      ...(checkoutUrl ? { checkoutUrl } : {}),
+      status,
+      paymentStatus,
+      paymentMethod: payload.paymentMethod,
+      fare,
+      currency: CURRENCY,
+      routeDistanceMeters: routeMetrics.distanceMeters,
+      routeDistanceKm: routeMetrics.distanceKm,
+      routeDurationText: routeMetrics.durationText,
+      fareBreakdown,
+      rideFareCents,
+      estimateLowerCents: fareBreakdown.estimateLowerCents,
+      estimateUpperCents: fareBreakdown.estimateUpperCents,
+      onlinePaymentSurchargePercent,
+      onlinePaymentSurchargeCents,
+      paymentTotalCents,
+      cancelToken: customerCancelToken,
+    };
+    batch.set(reservation.attemptRef, {
+      state: "completed",
+      completedResponse,
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
     await batch.commit();
     if (analyticsSessionId) {
       await reconcileAttribution(requestOperationalEventId).catch((error) => {
@@ -3631,20 +4160,297 @@ export const createBookingCheckout = onCall(
       amountCents,
     });
 
+    return completedResponse;
+  },
+);
+
+export const retryBookingCheckout = onCall(
+  { region: REGION, secrets: [stripeSecretKey] },
+  async (request) => {
+    const bookingId = readString(request.data?.bookingId, "bookingId", 200);
+    const cancelToken = readString(request.data?.cancelToken, "cancelToken", 200);
+    const requestId = readString(request.data?.requestId, "requestId", 100);
+    const bookingRef = getDb().collection("bookings").doc(bookingId);
+    const initialSnapshot = await bookingRef.get();
+    if (!initialSnapshot.exists) throw new HttpsError("not-found", "Booking not found.");
+    const initialBooking = initialSnapshot.data() as BookingRecord;
+    if (!secureTokenMatches(initialBooking.customerCancelToken, cancelToken)) {
+      throw new HttpsError("permission-denied", "This checkout cannot be retried from this device.");
+    }
+    if (initialBooking.paymentMethod !== "online" || initialBooking.status !== "payment_pending") {
+      throw new HttpsError("failed-precondition", "This booking is not awaiting online payment.");
+    }
+    if (
+      (initialBooking.onlinePaymentSurchargeCents ?? 0) > 0 &&
+      (!stripeSurchargePaymentMethodConfigurationId.value().trim() ||
+        !isOnlineSurchargeRolloutOpen())
+    ) {
+      throw new HttpsError("failed-precondition", "Online card checkout is temporarily unavailable.");
+    }
+
+    const stripe = getStripeClient();
+    if (initialBooking.stripeCheckoutSessionId) {
+      const existing = await stripe.checkout.sessions.retrieve(
+        initialBooking.stripeCheckoutSessionId,
+      );
+      if (existing.status === "open" && existing.url) {
+        return {
+          bookingId,
+          displayId: initialBooking.displayId,
+          checkoutUrl: existing.url,
+          status: initialBooking.status,
+          paymentStatus: initialBooking.paymentStatus,
+          paymentMethod: initialBooking.paymentMethod,
+          fare: initialBooking.fare,
+          currency: initialBooking.currency,
+          routeDistanceMeters: initialBooking.routeDistanceMeters,
+          routeDistanceKm: initialBooking.routeDistanceKm,
+          routeDurationText: initialBooking.routeDurationText,
+          fareBreakdown: initialBooking.fareBreakdown,
+          rideFareCents: initialBooking.rideFareCents,
+          estimateLowerCents: initialBooking.estimateLowerCents,
+          estimateUpperCents: initialBooking.estimateUpperCents,
+          onlinePaymentSurchargePercent: initialBooking.onlinePaymentSurchargePercent,
+          onlinePaymentSurchargeCents: initialBooking.onlinePaymentSurchargeCents,
+          paymentTotalCents: initialBooking.paymentTotalCents,
+          cancelToken,
+        };
+      }
+    }
+
+    const retryRef = bookingRef.collection("checkoutRetries").doc(
+      createHash("sha256").update(requestId).digest("hex"),
+    );
+    const reservation = await getDb().runTransaction(async (transaction) => {
+      const bookingSnapshot = await transaction.get(bookingRef);
+      const retrySnapshot = await transaction.get(retryRef);
+      if (!bookingSnapshot.exists) throw new HttpsError("not-found", "Booking not found.");
+      if (retrySnapshot.exists) {
+        return {
+          attemptNumber: retrySnapshot.get("attemptNumber") as number,
+          checkoutUrl: retrySnapshot.get("checkoutUrl") as string | undefined,
+        };
+      }
+      const attemptNumber = Number(bookingSnapshot.get("checkoutReplacementCount") ?? 0) + 1;
+      transaction.create(retryRef, {
+        requestId,
+        attemptNumber,
+        state: "reserved",
+        createdAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+      transaction.update(bookingRef, {
+        checkoutReplacementCount: attemptNumber,
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+      return { attemptNumber, checkoutUrl: undefined };
+    });
+    if (reservation.checkoutUrl) {
+      return { ...initialBooking, bookingId, checkoutUrl: reservation.checkoutUrl, cancelToken };
+    }
+
+    const rideFareCents = initialBooking.rideFareCents ?? initialBooking.fareBreakdown?.finalFareCents;
+    const surchargeCents = initialBooking.onlinePaymentSurchargeCents ?? 0;
+    if (typeof rideFareCents !== "number" || typeof initialBooking.paymentTotalCents !== "number") {
+      throw new HttpsError("failed-precondition", "The locked payment snapshot is incomplete.");
+    }
+    const session = await stripe.checkout.sessions.create(
+      {
+        mode: "payment",
+        success_url: getReturnUrl(bookingId),
+        cancel_url: getCancelUrl(bookingId),
+        line_items: [
+          {
+            quantity: 1,
+            price_data: {
+              currency: CURRENCY.toLowerCase(),
+              unit_amount: rideFareCents,
+              product_data: { name: `${initialBooking.vehicle} ride` },
+            },
+          },
+          ...(surchargeCents > 0
+            ? [{
+                quantity: 1,
+                price_data: {
+                  currency: CURRENCY.toLowerCase(),
+                  unit_amount: surchargeCents,
+                  product_data: {
+                    name: `Online card surcharge (${initialBooking.onlinePaymentSurchargePercent ?? 0}%)`,
+                  },
+                },
+              }]
+            : []),
+        ],
+        metadata: { bookingId, checkoutAttemptId: initialBooking.checkoutAttemptId ?? requestId },
+        payment_intent_data: {
+          capture_method: "manual",
+          metadata: { bookingId, checkoutAttemptId: initialBooking.checkoutAttemptId ?? requestId },
+        },
+        ...(stripeSurchargePaymentMethodConfigurationId.value().trim()
+          ? { payment_method_configuration: stripeSurchargePaymentMethodConfigurationId.value().trim() }
+          : {}),
+      },
+      {
+        idempotencyKey: `booking-checkout-${
+          initialBooking.checkoutAttemptId ?? bookingId
+        }-replacement-${reservation.attemptNumber}`,
+      },
+    );
+    if (!session.url) throw new HttpsError("internal", "Stripe did not return a checkout URL.");
+    const batch = getDb().batch();
+    batch.update(bookingRef, {
+      paymentStatus: "checkout_created",
+      stripeCheckoutSessionId: session.id,
+      stripePaymentIntentId: getPaymentIntentId(session.payment_intent),
+      checkoutExpiredAt: null,
+      paymentFailedAt: null,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    batch.set(
+      getDb().collection("bookingStatuses").doc(bookingId),
+      { status: "payment_pending", paymentStatus: "checkout_created", paymentMethod: "online", updatedAt: FieldValue.serverTimestamp() },
+      { merge: true },
+    );
+    batch.set(retryRef, { state: "completed", stripeCheckoutSessionId: session.id, checkoutUrl: session.url, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    await batch.commit();
+
     return {
-      bookingId: bookingRef.id,
-      displayId,
-      checkoutUrl,
-      status,
-      paymentStatus,
-      paymentMethod: payload.paymentMethod,
-      fare,
-      currency: CURRENCY,
-      routeDistanceKm: routeMetrics.distanceKm,
-      routeDurationText: routeMetrics.durationText,
-      fareBreakdown,
-      cancelToken: customerCancelToken,
+      bookingId,
+      displayId: initialBooking.displayId,
+      checkoutUrl: session.url,
+      status: "payment_pending" as const,
+      paymentStatus: "checkout_created" as const,
+      paymentMethod: "online" as const,
+      fare: initialBooking.fare,
+      currency: initialBooking.currency,
+      routeDistanceMeters: initialBooking.routeDistanceMeters,
+      routeDistanceKm: initialBooking.routeDistanceKm,
+      routeDurationText: initialBooking.routeDurationText,
+      fareBreakdown: initialBooking.fareBreakdown,
+      rideFareCents,
+      estimateLowerCents: initialBooking.estimateLowerCents,
+      estimateUpperCents: initialBooking.estimateUpperCents,
+      onlinePaymentSurchargePercent: initialBooking.onlinePaymentSurchargePercent,
+      onlinePaymentSurchargeCents: surchargeCents,
+      paymentTotalCents: initialBooking.paymentTotalCents,
+      cancelToken,
     };
+  },
+);
+
+export const refundBookingPayment = onCall(
+  { region: REGION, secrets: [stripeSecretKey] },
+  async (request) => {
+    await assertAdmin(request.auth?.uid);
+    const input = asObject(request.data, "refund adjustment");
+    const payload: RefundBookingPaymentPayload = {
+      bookingId: readString(input.bookingId, "bookingId", 200),
+      rideFareRefundCents: readNumber(input.rideFareRefundCents, "rideFareRefundCents", 0, 10_000_000),
+      fullRefund: input.fullRefund === true,
+      requestId: readString(input.requestId, "requestId", 100),
+    };
+    if (!Number.isInteger(payload.rideFareRefundCents)) {
+      throw new HttpsError("invalid-argument", "rideFareRefundCents must be whole cents.");
+    }
+
+    const bookingRef = getDb().collection("bookings").doc(payload.bookingId);
+    const adjustmentRef = bookingRef.collection("paymentAdjustments").doc(payload.requestId);
+    const allocation = await getDb().runTransaction(async (transaction) => {
+      const bookingSnapshot = await transaction.get(bookingRef);
+      const adjustmentSnapshot = await transaction.get(adjustmentRef);
+      if (!bookingSnapshot.exists) throw new HttpsError("not-found", "Booking not found.");
+      if (adjustmentSnapshot.exists) {
+        return adjustmentSnapshot.data() as {
+          rideFareRefundCents: number;
+          surchargeRefundCents: number;
+          grossRefundCents: number;
+          stripePaymentIntentId: string;
+        };
+      }
+
+      const booking = bookingSnapshot.data() as BookingRecord;
+      if (booking.paymentStatus !== "captured" || !booking.stripePaymentIntentId) {
+        throw new HttpsError("failed-precondition", "Only captured online payments can be refunded.");
+      }
+      const originalRideFareCents = booking.rideFareCents ?? booking.fareBreakdown?.finalFareCents;
+      const originalSurchargeCents = booking.onlinePaymentSurchargeCents ?? 0;
+      if (typeof originalRideFareCents !== "number") {
+        throw new HttpsError("failed-precondition", "This booking has no itemized pricing snapshot.");
+      }
+      const previousRideRefundCents = Number(bookingSnapshot.get("rideFareRefundedCents") ?? 0);
+      const previousSurchargeRefundCents = Number(
+        bookingSnapshot.get("onlinePaymentSurchargeRefundedCents") ?? 0,
+      );
+      let refundAllocation;
+      try {
+        refundAllocation = calculateCumulativeRefundAllocation({
+          originalRideFareCents,
+          originalSurchargeCents,
+          surchargePercent: booking.onlinePaymentSurchargePercent ?? 0,
+          previousRideFareRefundCents: previousRideRefundCents,
+          previousSurchargeRefundCents,
+          requestedRideFareRefundCents: payload.rideFareRefundCents,
+          fullRefund: payload.fullRefund,
+        });
+      } catch (error) {
+        if (error instanceof RangeError) {
+          throw new HttpsError("invalid-argument", error.message);
+        }
+        throw error;
+      }
+      const result = {
+        rideFareRefundCents: refundAllocation.rideFareRefundCents,
+        surchargeRefundCents: refundAllocation.surchargeRefundCents,
+        grossRefundCents: refundAllocation.grossRefundCents,
+        stripePaymentIntentId: booking.stripePaymentIntentId,
+      };
+
+      transaction.create(adjustmentRef, {
+        ...result,
+        requestId: payload.requestId,
+        status: "pending",
+        createdByUid: request.auth!.uid,
+        createdAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+      transaction.update(bookingRef, {
+        rideFareRefundedCents: refundAllocation.cumulativeRideFareRefundCents,
+        onlinePaymentSurchargeRefundedCents:
+          refundAllocation.cumulativeSurchargeRefundCents,
+        grossRefundedCents: FieldValue.increment(refundAllocation.grossRefundCents),
+        remainingRideFareCents: refundAllocation.remainingRideFareCents,
+        remainingOnlinePaymentSurchargeCents: refundAllocation.remainingSurchargeCents,
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+      return result;
+    });
+
+    try {
+      const refund = await getStripeClient().refunds.create(
+        {
+          payment_intent: allocation.stripePaymentIntentId,
+          amount: allocation.grossRefundCents,
+          metadata: {
+            bookingId: payload.bookingId,
+            adminRequestId: payload.requestId,
+            rideFareRefundCents: String(allocation.rideFareRefundCents),
+            surchargeRefundCents: String(allocation.surchargeRefundCents),
+          },
+        },
+        { idempotencyKey: `booking-refund-${payload.bookingId}-${payload.requestId}` },
+      );
+      await adjustmentRef.set(
+        { stripeRefundId: refund.id, status: refund.status ?? "pending", updatedAt: FieldValue.serverTimestamp() },
+        { merge: true },
+      );
+      return { ...allocation, stripeRefundId: refund.id, status: refund.status ?? "pending" };
+    } catch (error) {
+      await adjustmentRef.set(
+        { status: "retry_required", error: serializeStripeError(error), updatedAt: FieldValue.serverTimestamp() },
+        { merge: true },
+      );
+      throw new HttpsError("internal", "Stripe refund could not be created. Retry this same request.");
+    }
   },
 );
 

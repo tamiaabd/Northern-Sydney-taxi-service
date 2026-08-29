@@ -87,8 +87,22 @@ const ACTIVE_DISPATCH_STATUSES = new Set<BookingStatus>([
   "tomorrow",
   "future",
 ]);
+const distanceBandLabels: Record<string, string> = {
+  up_to_12_km: "≤12.0 km (legacy)",
+  over_12_km: ">12.0 km (legacy)",
+  under_12_km: "<12.0 km",
+  up_to_20_km: "≤20.0 km",
+  over_20_to_35_km: ">20-35 km",
+  over_35_to_60_km: ">35-60 km",
+  over_60_km: ">60 km",
+};
 
 interface StableDispatchRequest {
+  key: string;
+  requestId: string;
+}
+
+interface StableRefundRequest {
   key: string;
   requestId: string;
 }
@@ -609,6 +623,10 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
   const [riderPhoneDefault, setRiderPhoneDefault] = useState("");
   const [taxiNumberDefault, setTaxiNumberDefault] = useState("");
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
+  const [refundRideFare, setRefundRideFare] = useState("");
+  const [isRefunding, setIsRefunding] = useState(false);
+  const [refundNotice, setRefundNotice] = useState<string | null>(null);
+  const [refundError, setRefundError] = useState<string | null>(null);
   const hasLoadedOlderBookingsRef = useRef(false);
   const copiedMessageTimerRef = useRef<number | null>(null);
   const copyHoldStartedAtRef = useRef<number | null>(null);
@@ -616,6 +634,7 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
   const riderRequestRef = useRef<StableDispatchRequest | null>(null);
   const taxiRequestRef = useRef<StableDispatchRequest | null>(null);
   const selectedBookingIdRef = useRef<string | null>(null);
+  const refundRequestRef = useRef<StableRefundRequest | null>(null);
 
   const auth = useMemo(() => (isFirebaseConfigured ? getClientAuth() : null), []);
   const db = useMemo(() => (isFirebaseConfigured ? getClientDb() : null), []);
@@ -1017,6 +1036,47 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
       setError(statusError instanceof Error ? statusError.message : "Unable to update booking status.");
     } finally {
       setUpdatingStatus(null);
+    }
+  }
+
+  async function handleRefundPayment(fullRefund: boolean) {
+    if (!selectedBooking || isRefunding) return;
+    const remainingRideFareCents =
+      selectedBooking.remainingRideFareCents ??
+      Math.max(0, (selectedBooking.rideFareCents ?? 0) - (selectedBooking.rideFareRefundedCents ?? 0));
+    const rideFareRefundCents = fullRefund
+      ? remainingRideFareCents
+      : Math.round(Number(refundRideFare) * 100);
+    if (!Number.isInteger(rideFareRefundCents) || rideFareRefundCents <= 0) {
+      setRefundError("Enter a positive ride-fare refund amount.");
+      return;
+    }
+    const key = `${selectedBooking.id}:${rideFareRefundCents}:${fullRefund}`;
+    if (refundRequestRef.current?.key !== key) {
+      refundRequestRef.current = { key, requestId: createDispatchRequestId() };
+    }
+    setIsRefunding(true);
+    setRefundError(null);
+    setRefundNotice(null);
+    try {
+      const { refundBookingPayment } = await import("@/features/booking/lib/booking-service");
+      const result = await refundBookingPayment({
+        bookingId: selectedBooking.id,
+        rideFareRefundCents,
+        fullRefund,
+        requestId: refundRequestRef.current.requestId,
+      });
+      setRefundNotice(
+        `Refund created: $${formatFareCents(result.rideFareRefundCents)} ride fare + $${formatFareCents(result.surchargeRefundCents)} surcharge.`,
+      );
+      setRefundRideFare("");
+      refundRequestRef.current = null;
+    } catch (refundFailure) {
+      setRefundError(
+        refundFailure instanceof Error ? refundFailure.message : "Unable to create the refund.",
+      );
+    } finally {
+      setIsRefunding(false);
     }
   }
 
@@ -1517,9 +1577,8 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
                             <div className="flex justify-between gap-3">
                               <dt>
                                 Distance adjustment (
-                                {selectedBooking.fareBreakdown.distanceBand === "up_to_12_km"
-                                  ? "≤12.0 km"
-                                  : ">12.0 km"}
+                                {distanceBandLabels[selectedBooking.fareBreakdown.distanceBand] ??
+                                  selectedBooking.fareBreakdown.distanceBand}
                                 )
                               </dt>
                               <dd>
@@ -1559,6 +1618,57 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
                       </dl>
                     </div>
                   )}
+
+                  {selectedBooking.paymentStatus === "captured" &&
+                    typeof selectedBooking.rideFareCents === "number" && (
+                      <div className="rounded-md border border-slate-200 bg-white p-4">
+                        <p className="text-sm font-bold text-navy">Payment refund adjustment</p>
+                        <p className="mt-1 text-xs leading-5 text-slate-500">
+                          Enter the ride-fare portion. The corresponding cumulative surcharge
+                          reduction is calculated automatically to avoid rounding drift.
+                        </p>
+                        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                          <Input
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            value={refundRideFare}
+                            onChange={(event) => {
+                              setRefundRideFare(event.target.value);
+                              setRefundError(null);
+                            }}
+                            placeholder="Ride fare amount"
+                            aria-label="Partial ride fare refund amount"
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => handleRefundPayment(false)}
+                            disabled={isRefunding || !refundRideFare}
+                          >
+                            Partial refund
+                          </Button>
+                          <Button
+                            type="button"
+                            onClick={() => handleRefundPayment(true)}
+                            disabled={isRefunding}
+                          >
+                            Full remaining refund
+                          </Button>
+                        </div>
+                        <p className="mt-3 text-xs text-slate-500">
+                          Refunded: ${formatFareCents(selectedBooking.rideFareRefundedCents ?? 0)} ride
+                          fare + ${formatFareCents(selectedBooking.onlinePaymentSurchargeRefundedCents ?? 0)} surcharge.
+                        </p>
+                        {selectedBooking.refundReconciliationRequired && (
+                          <p className="mt-2 text-xs font-bold text-amber-800">
+                            Manual Stripe refund detected; allocation requires reconciliation.
+                          </p>
+                        )}
+                        {refundNotice && <p className="mt-2 text-sm font-semibold text-emerald-700">{refundNotice}</p>}
+                        {refundError && <p className="mt-2 text-sm font-semibold text-red-700">{refundError}</p>}
+                      </div>
+                    )}
 
                   <div className="grid gap-3 md:grid-cols-3">
                     <InfoBlock icon={Phone} label="Vehicle" value={selectedBooking.vehicle} />

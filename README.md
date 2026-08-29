@@ -78,7 +78,7 @@ NEXT_PUBLIC_FIREBASE_FUNCTIONS_REGION=us-central1
 
 ## Stripe Setup
 
-Stripe is used through hosted Checkout. Customers authorize the full fare on Stripe's secure checkout page, and the admin dashboard captures the payment only when the ride is marked `completed`.
+Stripe is used through hosted Checkout. Customers authorize the exact disclosed payment total (ride fare plus any eligible website card surcharge), and the admin dashboard captures that locked amount only when the ride is marked `completed`.
 
 The frontend does not need a Stripe publishable key. Keep `sk_...` keys only in Cloud Functions secrets.
 
@@ -93,6 +93,8 @@ Set the app base URL for Checkout return URLs. For local emulator work this can 
 
 ```env
 APP_BASE_URL=https://yourdomain.com
+STRIPE_SURCHARGE_PAYMENT_METHOD_CONFIGURATION_ID=pmc_your_reviewed_card_configuration
+ONLINE_SURCHARGE_OCTOBER_2026_VERIFIED=false
 ```
 
 Create a Stripe webhook endpoint pointing to the deployed `stripeWebhook` function and subscribe to:
@@ -101,6 +103,10 @@ Create a Stripe webhook endpoint pointing to the deployed `stripeWebhook` functi
 - `checkout.session.expired`
 - `payment_intent.succeeded`
 - `payment_intent.canceled`
+- `payment_intent.payment_failed`
+- `refund.created`
+- `refund.updated`
+- `refund.failed`
 
 ## Resend Email Setup
 

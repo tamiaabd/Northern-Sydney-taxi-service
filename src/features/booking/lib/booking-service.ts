@@ -10,12 +10,14 @@ import type {
   BookingCheckoutResult,
   BookingCancelResult,
   BookingPaymentStatus,
+  BookingPricingPreview,
   BookingRequestPayload,
   BookingStatus,
   BookingStatusSnapshot,
   BookingStatusUpdateResult,
   DispatchBookingStatus,
   PaymentMethod,
+  RefundBookingPaymentResult,
   UpdateBookingTaxiPayload,
   UpdateBookingTaxiResult,
 } from "@/features/booking/types/booking";
@@ -47,6 +49,26 @@ const paymentMethodValues: PaymentMethod[] = ["online", "pay_to_driver", "cabcha
 
 function isBookingStatus(value: unknown): value is BookingStatus {
   return bookingStatusValues.includes(value as BookingStatus);
+}
+
+export async function previewBookingPayment(
+  payload: BookingRequestPayload,
+): Promise<BookingPricingPreview> {
+  const preview = httpsCallable<BookingRequestPayload, BookingPricingPreview>(
+    getClientFunctions(),
+    "previewBookingPayment",
+  );
+  const result = await preview(payload);
+  if (
+    !result.data ||
+    typeof result.data.pricingFingerprint !== "string" ||
+    typeof result.data.paymentTotalCents !== "number" ||
+    typeof result.data.estimateLowerCents !== "number" ||
+    typeof result.data.estimateUpperCents !== "number"
+  ) {
+    throw new Error("The server returned an incomplete fare preview.");
+  }
+  return result.data;
 }
 
 function isBookingPaymentStatus(value: unknown): value is BookingPaymentStatus {
@@ -103,6 +125,21 @@ function asBookingCheckoutResult(value: unknown): BookingCheckoutResult {
       data.fareBreakdown && typeof data.fareBreakdown === "object"
         ? data.fareBreakdown
         : undefined,
+    rideFareCents: typeof data.rideFareCents === "number" ? data.rideFareCents : undefined,
+    estimateLowerCents:
+      typeof data.estimateLowerCents === "number" ? data.estimateLowerCents : undefined,
+    estimateUpperCents:
+      typeof data.estimateUpperCents === "number" ? data.estimateUpperCents : undefined,
+    onlinePaymentSurchargePercent:
+      typeof data.onlinePaymentSurchargePercent === "number"
+        ? data.onlinePaymentSurchargePercent
+        : undefined,
+    onlinePaymentSurchargeCents:
+      typeof data.onlinePaymentSurchargeCents === "number"
+        ? data.onlinePaymentSurchargeCents
+        : undefined,
+    paymentTotalCents:
+      typeof data.paymentTotalCents === "number" ? data.paymentTotalCents : undefined,
   };
 }
 
@@ -115,6 +152,19 @@ export async function createBookingCheckout(
   );
   const result = await createCheckout(payload);
 
+  return asBookingCheckoutResult(result.data);
+}
+
+export async function retryBookingCheckout(
+  bookingId: string,
+  cancelToken: string,
+  requestId: string,
+): Promise<BookingCheckoutResult> {
+  const retryCheckout = httpsCallable<
+    { bookingId: string; cancelToken: string; requestId: string },
+    BookingCheckoutResult
+  >(getClientFunctions(), "retryBookingCheckout");
+  const result = await retryCheckout({ bookingId, cancelToken, requestId });
   return asBookingCheckoutResult(result.data);
 }
 
@@ -190,6 +240,19 @@ export async function cancelBooking(
   const result = await cancelBookingRequest({ bookingId, cancelToken });
 
   return result.data;
+}
+
+export async function refundBookingPayment(payload: {
+  bookingId: string;
+  rideFareRefundCents: number;
+  fullRefund: boolean;
+  requestId: string;
+}): Promise<RefundBookingPaymentResult> {
+  const refund = httpsCallable<typeof payload, RefundBookingPaymentResult>(
+    getClientFunctions(),
+    "refundBookingPayment",
+  );
+  return (await refund(payload)).data;
 }
 
 export function subscribeToBookingStatus(

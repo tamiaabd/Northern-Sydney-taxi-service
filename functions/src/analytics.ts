@@ -140,6 +140,9 @@ interface OperationalEventInput {
   eventAt: Date;
   analyticsSessionId?: string;
   amountCents?: number;
+  rideFareCents?: number;
+  surchargeCents?: number;
+  paymentTotalCents?: number;
   currency?: string;
   providerEventId?: string;
 }
@@ -798,6 +801,9 @@ export function addInitialOperationalEventsToBatch(
     paymentEventAt?: Date;
     analyticsSessionId?: string;
     amountCents: number;
+    rideFareCents?: number;
+    surchargeCents?: number;
+    paymentTotalCents?: number;
     currency: string;
   },
 ) {
@@ -805,6 +811,11 @@ export function addInitialOperationalEventsToBatch(
   const base = {
     bookingId: input.bookingId,
     amountCents: input.amountCents,
+    ...(input.rideFareCents !== undefined ? { rideFareCents: input.rideFareCents } : {}),
+    ...(input.surchargeCents !== undefined ? { surchargeCents: input.surchargeCents } : {}),
+    ...(input.paymentTotalCents !== undefined
+      ? { paymentTotalCents: input.paymentTotalCents }
+      : {}),
     currency: input.currency,
     ...(input.analyticsSessionId ? { analyticsSessionId: input.analyticsSessionId } : {}),
   };
@@ -917,6 +928,11 @@ export async function recordOperationalEvent(input: OperationalEventInput) {
       eventType: input.eventType,
       ...(input.analyticsSessionId ? { analyticsSessionId: input.analyticsSessionId } : {}),
       ...(input.amountCents !== undefined ? { amountCents: input.amountCents } : {}),
+      ...(input.rideFareCents !== undefined ? { rideFareCents: input.rideFareCents } : {}),
+      ...(input.surchargeCents !== undefined ? { surchargeCents: input.surchargeCents } : {}),
+      ...(input.paymentTotalCents !== undefined
+        ? { paymentTotalCents: input.paymentTotalCents }
+        : {}),
       ...(input.currency ? { currency: input.currency } : {}),
       ...(input.providerEventId ? { providerEventId: input.providerEventId } : {}),
       eventAt: Timestamp.fromDate(input.eventAt),

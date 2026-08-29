@@ -5,7 +5,11 @@ export const DEFAULT_FARE_MULTIPLIER = 1;
 export const MIN_FARE_MULTIPLIER = 0.5;
 export const MAX_FARE_MULTIPLIER = 1.5;
 export const FARE_MULTIPLIER_STEP = 0.05;
-export const SHORT_TRIP_MAX_DISTANCE_KM = 12;
+export const DEFAULT_ONLINE_PAYMENT_SURCHARGE_ENABLED = true;
+export const DEFAULT_ONLINE_PAYMENT_SURCHARGE_PERCENT = 5;
+export const MIN_ONLINE_PAYMENT_SURCHARGE_PERCENT = 0;
+export const MAX_ONLINE_PAYMENT_SURCHARGE_PERCENT = 5;
+export const ONLINE_PAYMENT_SURCHARGE_PERCENT_STEP = 0.1;
 
 export const DEFAULT_STANDARD_MINIMUM_FARE = 38;
 export const DEFAULT_AIRPORT_PICKUP_MINIMUM_FARE = 45;
@@ -27,8 +31,10 @@ export const MIN_AIRPORT_PICKUP_TOLL = 0;
 export const MAX_AIRPORT_PICKUP_TOLL = 100;
 
 export interface FareConfig {
-  fareMultiplier: number;
-  shortTripFareMultiplier: number;
+  under12FareMultiplier: number;
+  over20FareMultiplier: number;
+  over35FareMultiplier: number;
+  over60FareMultiplier: number;
   standardMinimumFare: number;
   airportPickupMinimumFare: number;
   airportDropoffMinimumFare: number;
@@ -37,11 +43,15 @@ export interface FareConfig {
   eveningStartTime: string;
   eveningEndTime: string;
   airportPickupToll: number;
+  onlinePaymentSurchargeEnabled: boolean;
+  onlinePaymentSurchargePercent: number;
 }
 
 export const DEFAULT_FARE_CONFIG: FareConfig = {
-  fareMultiplier: DEFAULT_FARE_MULTIPLIER,
-  shortTripFareMultiplier: DEFAULT_FARE_MULTIPLIER,
+  under12FareMultiplier: DEFAULT_FARE_MULTIPLIER,
+  over20FareMultiplier: DEFAULT_FARE_MULTIPLIER,
+  over35FareMultiplier: DEFAULT_FARE_MULTIPLIER,
+  over60FareMultiplier: DEFAULT_FARE_MULTIPLIER,
   standardMinimumFare: DEFAULT_STANDARD_MINIMUM_FARE,
   airportPickupMinimumFare: DEFAULT_AIRPORT_PICKUP_MINIMUM_FARE,
   airportDropoffMinimumFare: DEFAULT_AIRPORT_DROPOFF_MINIMUM_FARE,
@@ -50,6 +60,8 @@ export const DEFAULT_FARE_CONFIG: FareConfig = {
   eveningStartTime: DEFAULT_EVENING_START_TIME,
   eveningEndTime: DEFAULT_EVENING_END_TIME,
   airportPickupToll: DEFAULT_AIRPORT_PICKUP_TOLL,
+  onlinePaymentSurchargeEnabled: DEFAULT_ONLINE_PAYMENT_SURCHARGE_ENABLED,
+  onlinePaymentSurchargePercent: DEFAULT_ONLINE_PAYMENT_SURCHARGE_PERCENT,
 };
 
 // Clamp any stored/dragged value into the supported range, defaulting to no change.
@@ -103,6 +115,18 @@ export function normalizeAirportPickupToll(value: unknown): number {
   ) / 100;
 }
 
+export function normalizeOnlinePaymentSurchargePercent(value: unknown): number {
+  const numeric = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(numeric)) return DEFAULT_ONLINE_PAYMENT_SURCHARGE_PERCENT;
+
+  return Math.round(
+    Math.min(
+      MAX_ONLINE_PAYMENT_SURCHARGE_PERCENT,
+      Math.max(MIN_ONLINE_PAYMENT_SURCHARGE_PERCENT, numeric),
+    ) * 10,
+  ) / 10;
+}
+
 export function isValidFareTime(value: unknown): value is string {
   return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
@@ -112,7 +136,7 @@ export function normalizeFareTime(value: unknown, fallback: string): string {
 }
 
 export function normalizeFareConfig(value: Record<string, unknown> | undefined): FareConfig {
-  const fareMultiplier = normalizeFareMultiplier(value?.fareMultiplier);
+  const legacyFareMultiplier = normalizeFareMultiplier(value?.fareMultiplier);
   const eveningPricingEnabled =
     typeof value?.eveningPricingEnabled === "boolean"
       ? value.eveningPricingEnabled
@@ -130,11 +154,17 @@ export function normalizeFareConfig(value: Record<string, unknown> | undefined):
   }
 
   return {
-    fareMultiplier,
-    // Legacy settings used one global multiplier. Inherit it for short trips
-    // until an administrator explicitly saves a separate short-trip value.
-    shortTripFareMultiplier: normalizeFareMultiplier(
-      value?.shortTripFareMultiplier ?? fareMultiplier,
+    // The new short-trip band defaults independently to no adjustment.
+    under12FareMultiplier: normalizeFareMultiplier(value?.under12FareMultiplier),
+    // Each missing new band independently inherits the legacy global multiplier.
+    over20FareMultiplier: normalizeFareMultiplier(
+      value?.over20FareMultiplier ?? legacyFareMultiplier,
+    ),
+    over35FareMultiplier: normalizeFareMultiplier(
+      value?.over35FareMultiplier ?? legacyFareMultiplier,
+    ),
+    over60FareMultiplier: normalizeFareMultiplier(
+      value?.over60FareMultiplier ?? legacyFareMultiplier,
     ),
     standardMinimumFare: normalizeMinimumFare(
       value?.standardMinimumFare,
@@ -155,6 +185,13 @@ export function normalizeFareConfig(value: Record<string, unknown> | undefined):
     eveningStartTime,
     eveningEndTime,
     airportPickupToll: normalizeAirportPickupToll(value?.airportPickupToll),
+    onlinePaymentSurchargeEnabled:
+      typeof value?.onlinePaymentSurchargeEnabled === "boolean"
+        ? value.onlinePaymentSurchargeEnabled
+        : DEFAULT_ONLINE_PAYMENT_SURCHARGE_ENABLED,
+    onlinePaymentSurchargePercent: normalizeOnlinePaymentSurchargePercent(
+      value?.onlinePaymentSurchargePercent,
+    ),
   };
 }
 

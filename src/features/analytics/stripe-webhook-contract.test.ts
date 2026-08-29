@@ -63,4 +63,28 @@ describe("Stripe analytics webhook contract", () => {
     }
     expect(source).toContain("webhooks.constructEvent");
   });
+
+  it("uses an approved dynamic-method configuration and idempotent checkout attempts", async () => {
+    const source = await readFile(new URL("../../../functions/src/index.ts", import.meta.url), "utf8");
+
+    expect(source).not.toContain("payment_method_types");
+    expect(source).toContain("payment_method_configuration");
+    expect(source).toContain('collection("checkoutAttempts")');
+    expect(source).toContain("acknowledgedPricingFingerprint !== pricingFingerprint");
+    expect(source).toContain("acknowledgedPaymentTotalCents !== paymentTotalCents");
+    expect(source).toContain("idempotencyKey: `booking-checkout-${payload.checkoutAttemptId}`");
+    expect(source).toContain("-replacement-${reservation.attemptNumber}");
+  });
+
+  it("keeps refund allocation separate and makes admin refund requests idempotent", async () => {
+    const source = await readFile(new URL("../../../functions/src/index.ts", import.meta.url), "utf8");
+
+    expect(source).toContain("calculateCumulativeRefundAllocation");
+    expect(source).toContain("rideFareRefundCents");
+    expect(source).toContain("surchargeRefundCents");
+    expect(source).toContain("refundReconciliationRequired: true");
+    expect(source).toContain(
+      "idempotencyKey: `booking-refund-${payload.bookingId}-${payload.requestId}`",
+    );
+  });
 });
