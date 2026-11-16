@@ -16,8 +16,11 @@ import type {
   BookingStatusSnapshot,
   BookingStatusUpdateResult,
   DispatchBookingStatus,
+  EmailNotification,
   PaymentMethod,
   RefundBookingPaymentResult,
+  UpdateBookingDetailsPayload,
+  UpdateBookingDetailsResult,
   UpdateBookingTaxiPayload,
   UpdateBookingTaxiResult,
 } from "@/features/booking/types/booking";
@@ -45,7 +48,7 @@ const bookingPaymentStatusValues: BookingPaymentStatus[] = [
   "pay_to_driver",
 ];
 
-const paymentMethodValues: PaymentMethod[] = ["online", "pay_to_driver", "cabcharge"];
+const paymentMethodValues: PaymentMethod[] = ["online", "pay_to_driver", "pay_card_to_driver", "cabcharge"];
 
 function isBookingStatus(value: unknown): value is BookingStatus {
   return bookingStatusValues.includes(value as BookingStatus);
@@ -110,6 +113,7 @@ function asBookingCheckoutResult(value: unknown): BookingCheckoutResult {
 
   return {
     bookingId: data.bookingId,
+    ...(data.submissionFlow === "quick" ? { submissionFlow: "quick" as const, contactDetailsSaved: data.contactDetailsSaved === true } : {}),
     displayId: typeof data.displayId === "string" ? data.displayId : undefined,
     checkoutUrl: isStripeCheckoutUrl(data.checkoutUrl) ? data.checkoutUrl : undefined,
     cancelToken: typeof data.cancelToken === "string" ? data.cancelToken : undefined,
@@ -168,30 +172,25 @@ export async function retryBookingCheckout(
   return asBookingCheckoutResult(result.data);
 }
 
-export async function verifyPurchaseConversionCheckout(
-  bookingId: string,
-  checkoutSessionId: string,
-): Promise<boolean> {
-  const verifyCheckout = httpsCallable<
-    { bookingId: string; checkoutSessionId: string },
-    { verified: boolean }
-  >(getClientFunctions(), "verifyPurchaseConversion");
-  const result = await verifyCheckout({ bookingId, checkoutSessionId });
-
-  return result.data?.verified === true;
-}
-
 export async function updateBookingStatus(
   bookingId: string,
   status: DispatchBookingStatus,
+  notification: { sendSms: boolean; sendEmail: boolean; requestId: string },
 ): Promise<BookingStatusUpdateResult> {
   const updateStatus = httpsCallable<
-    { bookingId: string; status: DispatchBookingStatus },
+    {
+      bookingId: string;
+      status: DispatchBookingStatus;
+      sendSms: boolean;
+      sendEmail: boolean;
+      requestId: string;
+    },
     BookingStatusUpdateResult
   >(getClientFunctions(), "updateBookingStatus");
   const result = await updateStatus({
     bookingId,
     status,
+    ...notification,
   });
 
   return result.data;
@@ -224,9 +223,31 @@ export async function updateBookingTaxi(
     bookingId: payload.bookingId,
     taxiNumber: payload.taxiNumber,
     requestId: payload.requestId,
+    sendSms: payload.sendSms,
+    sendEmail: payload.sendEmail,
   });
 
   return result.data;
+}
+
+export async function updateBookingDetails(
+  payload: UpdateBookingDetailsPayload,
+): Promise<UpdateBookingDetailsResult> {
+  const updateDetails = httpsCallable<UpdateBookingDetailsPayload, UpdateBookingDetailsResult>(
+    getClientFunctions(),
+    "updateBookingDetails",
+  );
+  return (await updateDetails(payload)).data;
+}
+
+export async function resendBookingEmail(
+  bookingId: string,
+): Promise<{ bookingId: string; emailNotification: EmailNotification }> {
+  const resend = httpsCallable<
+    { bookingId: string },
+    { bookingId: string; emailNotification: EmailNotification }
+  >(getClientFunctions(), "resendBookingEmail");
+  return (await resend({ bookingId })).data;
 }
 
 export async function cancelBooking(
@@ -247,6 +268,8 @@ export async function refundBookingPayment(payload: {
   rideFareRefundCents: number;
   fullRefund: boolean;
   requestId: string;
+  sendSms: boolean;
+  sendEmail: boolean;
 }): Promise<RefundBookingPaymentResult> {
   const refund = httpsCallable<typeof payload, RefundBookingPaymentResult>(
     getClientFunctions(),
@@ -278,6 +301,11 @@ export function subscribeToBookingStatus(
           paymentStatus: isBookingPaymentStatus(data.paymentStatus)
             ? data.paymentStatus
             : undefined,
+          displayId: typeof data.displayId === "string" ? data.displayId : undefined,
+          websiteId: data.websiteId,
+          etaMinutes: data.etaMinutes,
+          etaUpdatedAt: data.etaUpdatedAt,
+          estimatedArrivalAt: data.estimatedArrivalAt,
           updatedAt: data.updatedAt,
         });
       }

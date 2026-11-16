@@ -10,7 +10,9 @@
     "backfill:analytics": "node scripts/backfill-analytics.mjs",
     "serve": "npm run build && firebase emulators:start --only functions,firestore",
     "deploy": "node ../scripts/deploy-functions.mjs",
-    "logs": "firebase functions:log"
+    "logs": "firebase functions:log",
+    "seed:fares": "node scripts/seed-website-fare-settings.mjs",
+    "backfill:website-id": "node scripts/backfill-booking-website-id.mjs"
   },
   "dependencies": {
     "firebase-admin": "^13.6.0",

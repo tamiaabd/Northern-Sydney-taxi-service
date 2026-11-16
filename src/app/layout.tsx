@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { JsonLd, businessJsonLd } from "@/components/marketing/json-ld";
 import { ConsentBanner } from "@/app/consent-banner";
 import { GoogleAdsLoader } from "@/app/google-ads-loader";
 import { AnalyticsProvider } from "@/app/analytics-provider";
+import { BookingSubmissionProvider } from "@/features/booking/components/booking-submission-provider";
 import { businessInfo } from "@/features/company-content/business-info";
 import "./globals.css";
 
 const GOOGLE_ANALYTICS_ID = "G-2QX2CWQ2P7";
 const GOOGLE_ADS_ID = "AW-18168503671";
-const GOOGLE_ADS_PURCHASE_ID = "AW-18318314053";
 const GOOGLE_ADS_CODE_LAB_ID = "AW-18375232449";
+const NORTHERN_SILVER_ADS_ID = "AW-18460747749";
 
 const googleTagBootstrap = `
 window.dataLayer = window.dataLayer || [];
@@ -25,14 +27,18 @@ if (!window.location.pathname.startsWith('/admin')) {
   window.gtag('js', new Date());
   window.gtag('config', '${GOOGLE_ANALYTICS_ID}');
   window.gtag('config', '${GOOGLE_ADS_ID}');
-  window.gtag('config', '${GOOGLE_ADS_PURCHASE_ID}');
   window.gtag('config', '${GOOGLE_ADS_CODE_LAB_ID}');
+  window.gtag('config', '${NORTHERN_SILVER_ADS_ID}');
   window.nstGoogleTagConfigured = [
     '${GOOGLE_ANALYTICS_ID}',
     '${GOOGLE_ADS_ID}',
-    '${GOOGLE_ADS_PURCHASE_ID}',
-    '${GOOGLE_ADS_CODE_LAB_ID}'
+    '${GOOGLE_ADS_CODE_LAB_ID}',
+    '${NORTHERN_SILVER_ADS_ID}'
   ];
+  var nstGoogleTagScript = document.createElement('script');
+  nstGoogleTagScript.async = true;
+  nstGoogleTagScript.src = 'https://www.googletagmanager.com/gtag/js?id=${NORTHERN_SILVER_ADS_ID}';
+  document.head.appendChild(nstGoogleTagScript);
 }
 `;
 
@@ -45,7 +51,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${businessInfo.domain}`),
-  title: "Northern Silver Taxi Sydney | Taxi Booking Requests",
+  title: "Sydney Taxi Booking | Northern Silver Taxi",
   description:
     "Request a Sydney taxi booking — airport, local, maxi, and wheelchair-accessible taxi services with a clear fare estimate. Call or book online.",
   appleWebApp: {
@@ -59,35 +65,6 @@ export const metadata: Metadata = {
   },
 };
 
-const postalAddress = {
-  "@type": "PostalAddress",
-  ...(businessInfo.addressParts.street
-    ? { streetAddress: businessInfo.addressParts.street }
-    : {}),
-  ...(businessInfo.addressParts.locality
-    ? { addressLocality: businessInfo.addressParts.locality }
-    : {}),
-  addressRegion: businessInfo.addressParts.region,
-  postalCode: businessInfo.addressParts.postalCode,
-  addressCountry: businessInfo.addressParts.country,
-};
-
-const taxiServiceJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "TaxiService",
-  name: businessInfo.name,
-  url: `https://${businessInfo.domain}`,
-  telephone: businessInfo.phoneDisplay,
-  areaServed: { "@type": "City", name: "Sydney" },
-  provider: {
-    "@type": "LocalBusiness",
-    name: businessInfo.name,
-    telephone: businessInfo.phoneDisplay,
-    email: businessInfo.email,
-    address: postalAddress,
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -96,19 +73,13 @@ export default function RootLayout({
   return (
     <html lang="en-AU">
       <head>
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_CODE_LAB_ID}`}
-        />
         <script dangerouslySetInnerHTML={{ __html: googleTagBootstrap }} />
       </head>
-      <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(taxiServiceJsonLd) }}
-        />
+      <body suppressHydrationWarning>
+        <JsonLd data={businessJsonLd()} />
         <GoogleAdsLoader />
         <AnalyticsProvider />
+        <BookingSubmissionProvider />
         <ConsentBanner />
         {children}
       </body>

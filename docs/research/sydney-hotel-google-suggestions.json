@@ -1,0 +1,1509 @@
+{
+  "retrievedAtUtc": "2026-11-05T17:36:22.258493+00:00",
+  "provider": "Google public autocomplete",
+  "requestedLanguage": "en",
+  "requestedCountry": "au",
+  "methodology": "Actual suggestions returned for each recorded query. Suggestions vary by date, locale and personalisation. Empty responses are retained. No search-volume, competition, popularity ordering or ranking claims are made. The endpoint may not enforce the requested country.",
+  "results": [
+    {
+      "hotelSlug": "four-seasons-hotel-sydney",
+      "query": "four seasons sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=four+seasons+sydney",
+      "suggestions": [
+        "four seasons sydney",
+        "four seasons sydney australia",
+        "four seasons sydney cake",
+        "four seasons sydney restaurant",
+        "four seasons sydney pool",
+        "four seasons sydney hotel",
+        "four seasons sydney check out time",
+        "four seasons sydney breakfast",
+        "four seasons sydney parking",
+        "four seasons sydney spa"
+      ]
+    },
+    {
+      "hotelSlug": "four-seasons-hotel-sydney",
+      "query": "four seasons sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=four+seasons+sydney+airport",
+      "suggestions": [
+        "four seasons sydney airport shuttle",
+        "four seasons sydney airport transfer",
+        "four seasons sydney airport",
+        "four seasons sydney airport pick up",
+        "four seasons hotel to sydney airport",
+        "distance from four seasons to sydney airport",
+        "four seasons sydney email",
+        "four seasons sydney breakfast price",
+        "what to do at sydney airport for 4 hours",
+        "four seasons sydney address"
+      ]
+    },
+    {
+      "hotelSlug": "shangri-la-sydney",
+      "query": "shangri la sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=shangri+la+sydney",
+      "suggestions": [
+        "shangri la sydney",
+        "shangri la sydney restaurant",
+        "shangri la sydney high tea",
+        "shangri la sydney hotel",
+        "shangri la sydney spa",
+        "shangri la sydney parking",
+        "shangri la sydney bar",
+        "shangri la sydney breakfast",
+        "shangri la sydney pool",
+        "shangri la sydney dinner"
+      ]
+    },
+    {
+      "hotelSlug": "shangri-la-sydney",
+      "query": "shangri la sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=shangri+la+sydney+airport",
+      "suggestions": [
+        "shangri la sydney airport shuttle",
+        "shangri la sydney airport transfer",
+        "shangri la sydney airport",
+        "shangri la sydney airport pickup",
+        "shangri la hotel to sydney airport",
+        "shangri la sydney to domestic airport",
+        "shangri la sydney to international airport",
+        "does shangri la sydney have airport shuttle",
+        "distance from shangri la sydney to sydney airport",
+        "shangri la sydney parking cost"
+      ]
+    },
+    {
+      "hotelSlug": "park-hyatt-sydney",
+      "query": "park hyatt sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=park+hyatt+sydney",
+      "suggestions": [
+        "park hyatt sydney",
+        "park hyatt sydney restaurant",
+        "park hyatt sydney reviews",
+        "park hyatt sydney prices",
+        "park hyatt sydney spa",
+        "park hyatt sydney photos",
+        "park hyatt sydney breakfast",
+        "park hyatt sydney high tea",
+        "park hyatt sydney harbour",
+        "park hyatt sydney wedding"
+      ]
+    },
+    {
+      "hotelSlug": "park-hyatt-sydney",
+      "query": "park hyatt sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=park+hyatt+sydney+airport",
+      "suggestions": [
+        "park hyatt sydney airport transfer",
+        "park hyatt sydney airport shuttle",
+        "park hyatt to sydney airport",
+        "park hyatt sydney parking rates",
+        "parking near park hyatt sydney",
+        "park hyatt sydney email"
+      ]
+    },
+    {
+      "hotelSlug": "intercontinental-sydney",
+      "query": "intercontinental sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=intercontinental+sydney",
+      "suggestions": [
+        "intercontinental sydney",
+        "intercontinental sydney by ihg",
+        "intercontinental sydney coogee beach",
+        "intercontinental sydney double bay",
+        "intercontinental sydney address",
+        "intercontinental sydney coogee beach by ihg",
+        "intercontinental sydney restaurant",
+        "intercontinental sydney double bay by ihg",
+        "intercontinental sydney coogee beach by ihg reviews",
+        "intercontinental sydney rooftop bar"
+      ]
+    },
+    {
+      "hotelSlug": "intercontinental-sydney",
+      "query": "intercontinental sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=intercontinental+sydney+airport",
+      "suggestions": [
+        "intercontinental sydney airport",
+        "intercontinental sydney airport shuttle",
+        "intercontinental.sydney airport transfer",
+        "ihg sydney airport",
+        "ihg sydney airport hotel",
+        "intercontinental sydney to sydney airport distance",
+        "intercontinental double bay to sydney airport",
+        "intercontinental coogee beach to sydney airport",
+        "intercontinental hotel sydney to sydney airport",
+        "difference between international and intercontinental airport"
+      ]
+    },
+    {
+      "hotelSlug": "sydney-harbour-marriott",
+      "query": "sydney harbour marriott",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=sydney+harbour+marriott",
+      "suggestions": [
+        "sydney harbour marriott hotel at circular quay",
+        "sydney harbour marriott",
+        "sydney harbour marriott hotel",
+        "sydney harbour marriott hotel at circular quay photos",
+        "sydney harbour marriott hotel at circular quay prices",
+        "sydney harbour marriott at circular quay",
+        "sydney harbour marriott hotel at circular quay location",
+        "sydney harbour marriott hotel at circular quay reviews",
+        "sydney harbour marriott hotel at circular quay address",
+        "sydney harbour marriott hotel at circular quay parking"
+      ]
+    },
+    {
+      "hotelSlug": "sydney-harbour-marriott",
+      "query": "sydney harbour marriott airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=sydney+harbour+marriott+airport",
+      "suggestions": [
+        "sydney harbour marriott to airport",
+        "sydney harbour marriott hotel to sydney airport",
+        "sydney airport to sydney harbour marriott hotel at circular quay",
+        "is there a hotel inside sydney airport",
+        "closest hotel to sydney international terminal"
+      ]
+    },
+    {
+      "hotelSlug": "pullman-quay-grand-sydney-harbour",
+      "query": "pullman quay grand sydney harbour",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=pullman+quay+grand+sydney+harbour",
+      "suggestions": [
+        "pullman quay grand sydney harbour",
+        "pullman quay grand sydney harbour reviews",
+        "pullman quay grand sydney harbour prices",
+        "pullman quay grand sydney harbour breakfast",
+        "pullman quay grand sydney harbour hotel",
+        "pullman quay grand sydney harbour restaurant",
+        "pullman quay grand sydney harbour bar",
+        "pullman quay grand sydney harbour room service menu",
+        "pullman quay grand sydney harbour parking",
+        "pullman quay grand sydney harbour macquarie street sydney nsw"
+      ]
+    },
+    {
+      "hotelSlug": "pullman-quay-grand-sydney-harbour",
+      "query": "pullman quay grand sydney harbour airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=pullman+quay+grand+sydney+harbour+airport",
+      "suggestions": []
+    },
+    {
+      "hotelSlug": "the-langham-sydney",
+      "query": "langham sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=langham+sydney",
+      "suggestions": [
+        "langham sydney",
+        "langham sydney spa",
+        "langham sydney hotel",
+        "langham sydney high tea",
+        "langham sydney pool",
+        "langham sydney breakfast",
+        "langham sydney room service menu",
+        "langham sydney buffet",
+        "langham sydney restaurant",
+        "langham sydney day spa"
+      ]
+    },
+    {
+      "hotelSlug": "the-langham-sydney",
+      "query": "langham sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=langham+sydney+airport",
+      "suggestions": [
+        "the langham sydney airport transfer",
+        "langham sydney to airport",
+        "langham sydney breakfast price",
+        "langham sydney buffet price",
+        "parking near the langham sydney",
+        "closest train station to langham hotel sydney"
+      ]
+    },
+    {
+      "hotelSlug": "capella-sydney",
+      "query": "capella sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=capella+sydney",
+      "suggestions": [
+        "capella sydney",
+        "capella sydney hotel",
+        "capella sydney reviews",
+        "capella sydney photos",
+        "capella sydney prices",
+        "capella sydney restaurant",
+        "capella sydney spa",
+        "capella sydney high tea",
+        "capella sydney wedding",
+        "capella sydney location"
+      ]
+    },
+    {
+      "hotelSlug": "capella-sydney",
+      "query": "capella sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=capella+sydney+airport",
+      "suggestions": [
+        "capella sydney airport transfer",
+        "capella sydney to airport",
+        "capella hotel to sydney airport",
+        "sydney airport customer service number"
+      ]
+    },
+    {
+      "hotelSlug": "the-fullerton-hotel-sydney",
+      "query": "fullerton hotel sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=fullerton+hotel+sydney",
+      "suggestions": [
+        "fullerton hotel sydney",
+        "fullerton hotel sydney chocolate cake",
+        "fullerton hotel sydney restaurant",
+        "fullerton hotel sydney parking",
+        "fullerton hotel sydney cake",
+        "fullerton hotel sydney singapore buffet",
+        "fullerton hotel sydney address",
+        "fullerton hotel sydney high tea",
+        "fullerton hotel sydney buffet",
+        "fullerton hotel sydney reviews"
+      ]
+    },
+    {
+      "hotelSlug": "the-fullerton-hotel-sydney",
+      "query": "fullerton hotel sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=fullerton+hotel+sydney+airport",
+      "suggestions": [
+        "fullerton hotel sydney airport shuttle",
+        "fullerton hotel sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "hilton-sydney",
+      "query": "hilton sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=hilton+sydney",
+      "suggestions": [
+        "hilton sydney",
+        "hilton sydney cbd",
+        "hilton sydney parking",
+        "hilton sydney restaurant",
+        "hilton sydney reviews",
+        "hilton sydney address",
+        "hilton sydney george street",
+        "hilton sydney hotel",
+        "hilton sydney breakfast buffet",
+        "hilton sydney breakfast"
+      ]
+    },
+    {
+      "hotelSlug": "hilton-sydney",
+      "query": "hilton sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=hilton+sydney+airport",
+      "suggestions": [
+        "hilton sydney airport",
+        "hilton sydney airport shuttle",
+        "hilton sydney airport transfer",
+        "hilton sydney airport hotel",
+        "hilton hotels near sydney airport",
+        "hilton sydney to domestic airport",
+        "hilton sydney to sydney international.airport",
+        "does hilton sydney have airport shuttle"
+      ]
+    },
+    {
+      "hotelSlug": "swissotel-sydney",
+      "query": "swissotel sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=swissotel+sydney",
+      "suggestions": [
+        "swissotel sydney",
+        "swissotel sydney parking",
+        "swissotel sydney restaurant",
+        "swissotel sydney cbd",
+        "swissotel sydney breakfast",
+        "swissotel sydney spa",
+        "swissotel sydney review",
+        "swissotel sydney executive lounge",
+        "swissotel sydney check out time",
+        "swissotel sydney address"
+      ]
+    },
+    {
+      "hotelSlug": "swissotel-sydney",
+      "query": "swissotel sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=swissotel+sydney+airport",
+      "suggestions": [
+        "swissotel sydney airport transfer",
+        "swissotel sydney airport shuttle",
+        "swissotel sydney airport",
+        "swissotel sydney email",
+        "swissotel sydney contact number"
+      ]
+    },
+    {
+      "hotelSlug": "sheraton-grand-sydney-hyde-park",
+      "query": "sheraton grand sydney hyde park",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=sheraton+grand+sydney+hyde+park",
+      "suggestions": [
+        "sheraton grand sydney hyde park",
+        "sheraton grand sydney hyde park photos",
+        "sheraton grand sydney hyde park email address",
+        "sheraton grand sydney hyde park buffet",
+        "sheraton grand sydney hyde park address",
+        "sheraton grand sydney hyde park seafood buffet",
+        "sheraton grand sydney hyde park phone number",
+        "sheraton grand sydney hyde park restaurants",
+        "sheraton grand sydney hyde park breakfast",
+        "sheraton grand sydney hyde park gym"
+      ]
+    },
+    {
+      "hotelSlug": "sheraton-grand-sydney-hyde-park",
+      "query": "sheraton grand sydney hyde park airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=sheraton+grand+sydney+hyde+park+airport",
+      "suggestions": [
+        "sheraton grand sydney hyde park to airport"
+      ]
+    },
+    {
+      "hotelSlug": "the-grace-hotel-sydney",
+      "query": "grace hotel sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=grace+hotel+sydney",
+      "suggestions": [
+        "grace hotel sydney",
+        "grace hotel sydney cbd",
+        "grace hotel sydney parking",
+        "grace hotel sydney reviews",
+        "grace hotel sydney address",
+        "grace hotel sydney breakfast",
+        "grace hotel sydney gym",
+        "grace hotel sydney japanese restaurant",
+        "grace hotel sydney check out time",
+        "grace hotel sydney room service menu"
+      ]
+    },
+    {
+      "hotelSlug": "the-grace-hotel-sydney",
+      "query": "grace hotel sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=grace+hotel+sydney+airport",
+      "suggestions": [
+        "grace hotel to sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "amora-hotel-jamison-sydney",
+      "query": "amora hotel jamison sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=amora+hotel+jamison+sydney",
+      "suggestions": [
+        "amora hotel jamison sydney",
+        "amora hotel jamison sydney reviews",
+        "amora hotel jamison sydney prices",
+        "amora hotel jamison sydney location",
+        "amora hotel jamison sydney breakfast",
+        "amora hotel jamison sydney parking",
+        "amora hotel jamison sydney australia",
+        "amora hotel jamison sydney gym",
+        "amora hotel jamison sydney email",
+        "amora hotel jamison sydney check out time"
+      ]
+    },
+    {
+      "hotelSlug": "amora-hotel-jamison-sydney",
+      "query": "amora hotel jamison sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=amora+hotel+jamison+sydney+airport",
+      "suggestions": [
+        "amora hotel jamison sydney to sydney airport",
+        "amora hotel jamison sydney address",
+        "amora hotel jamison sydney email"
+      ]
+    },
+    {
+      "hotelSlug": "qt-sydney",
+      "query": "qt sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=qt+sydney",
+      "suggestions": [
+        "qt sydney",
+        "qt sydney hotel",
+        "qt sydney parking",
+        "qt sydney restaurant",
+        "qt sydney reviews",
+        "qt sydney photos",
+        "qt sydney breakfast",
+        "qt sydney gym",
+        "qt sydney high tea",
+        "qt sydney spa"
+      ]
+    },
+    {
+      "hotelSlug": "qt-sydney",
+      "query": "qt sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=qt+sydney+airport",
+      "suggestions": [
+        "qt sydney airport",
+        "qt sydney airport shuttle",
+        "qt hotel to sydney airport",
+        "qt bondi to sydney airport",
+        "qt sydney address",
+        "qt sydney email",
+        "qt hotel phone number"
+      ]
+    },
+    {
+      "hotelSlug": "sofitel-sydney-wentworth",
+      "query": "sofitel sydney wentworth",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=sofitel+sydney+wentworth",
+      "suggestions": [
+        "sofitel sydney wentworth",
+        "sofitel sydney wentworth reviews",
+        "sofitel sydney wentworth parking",
+        "sofitel sydney wentworth address",
+        "sofitel sydney wentworth car park",
+        "sofitel sydney wentworth hotel",
+        "sofitel sydney wentworth prices",
+        "sofitel sydney wentworth location",
+        "sofitel sydney wentworth restaurant",
+        "sofitel sydney wentworth breakfast"
+      ]
+    },
+    {
+      "hotelSlug": "sofitel-sydney-wentworth",
+      "query": "sofitel sydney wentworth airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=sofitel+sydney+wentworth+airport",
+      "suggestions": [
+        "sofitel sydney wentworth airport transfer",
+        "sofitel sydney wentworth to sydney airport",
+        "sofitel wentworth to sydney domestic airport",
+        "sofitel sydney wentworth phone number",
+        "sofitel sydney wentworth history",
+        "sofitel sydney wentworth email address",
+        "sofitel wentworth sydney email"
+      ]
+    },
+    {
+      "hotelSlug": "hyatt-regency-sydney",
+      "query": "hyatt regency sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=hyatt+regency+sydney",
+      "suggestions": [
+        "hyatt regency sydney",
+        "hyatt regency sydney parking",
+        "hyatt regency sydney darling harbour",
+        "hyatt regency sydney reviews",
+        "hyatt regency sydney prices",
+        "hyatt regency sydney pool",
+        "hyatt regency sydney location",
+        "hyatt regency sydney breakfast",
+        "hyatt regency sydney breakfast buffet",
+        "hyatt regency sydney gym"
+      ]
+    },
+    {
+      "hotelSlug": "hyatt-regency-sydney",
+      "query": "hyatt regency sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=hyatt+regency+sydney+airport",
+      "suggestions": [
+        "hyatt regency sydney airport shuttle",
+        "hyatt regency sydney airport",
+        "hyatt regency sydney airport transfer",
+        "hyatt hotel sydney airport",
+        "hyatt regency sydney to international airport",
+        "hyatt regency sydney to sydney domestic airport",
+        "does hyatt regency sydney have an airport shuttle",
+        "is there parking at the hyatt regency sydney",
+        "hyatt regency sydney email address",
+        "hyatt regency sydney breakfast time"
+      ]
+    },
+    {
+      "hotelSlug": "sofitel-sydney-darling-harbour",
+      "query": "sofitel sydney darling harbour",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=sofitel+sydney+darling+harbour",
+      "suggestions": [
+        "sofitel sydney darling harbour",
+        "sofitel sydney darling harbour reviews",
+        "sofitel sydney darling harbour photos",
+        "sofitel sydney darling harbour restaurant",
+        "sofitel sydney darling harbour location",
+        "sofitel sydney darling harbour breakfast",
+        "sofitel sydney darling harbour parking",
+        "sofitel sydney darling harbour prices",
+        "sofitel sydney darling harbour address",
+        "sofitel sydney darling harbour room service menu"
+      ]
+    },
+    {
+      "hotelSlug": "sofitel-sydney-darling-harbour",
+      "query": "sofitel sydney darling harbour airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=sofitel+sydney+darling+harbour+airport",
+      "suggestions": [
+        "sofitel sydney darling harbour to airport",
+        "sofitel darling harbour to sydney domestic airport",
+        "sofitel darling harbour to sydney international airport",
+        "sydney airport to sofitel darling harbour train",
+        "sydney airport to sofitel darling harbour taxi fare",
+        "sofitel darling harbour phone number",
+        "distance from sydney airport to darling harbour"
+      ]
+    },
+    {
+      "hotelSlug": "w-sydney",
+      "query": "w sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=w+sydney",
+      "suggestions": [
+        "w sydney",
+        "w sydney hotel",
+        "w sydney reviews",
+        "w sydney pool",
+        "w sydney darling harbour",
+        "w sydney restaurant",
+        "w sydney spa",
+        "w sydney parking",
+        "w sydney breakfast",
+        "w sydney photos"
+      ]
+    },
+    {
+      "hotelSlug": "w-sydney",
+      "query": "w sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=w+sydney+airport",
+      "suggestions": [
+        "w sydney airport",
+        "western sydney airport opening date",
+        "western sydney airport jobs",
+        "western sydney airport",
+        "west sydney airport",
+        "western sydney airport flight paths",
+        "western sydney airport flights",
+        "western sydney airport opening",
+        "western sydney airport metro",
+        "western sydney airport run"
+      ]
+    },
+    {
+      "hotelSlug": "novotel-sydney-darling-harbour",
+      "query": "novotel sydney darling harbour",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=novotel+sydney+darling+harbour",
+      "suggestions": [
+        "novotel sydney darling harbour",
+        "novotel sydney darling harbour square",
+        "novotel sydney darling harbour parking",
+        "novotel sydney darling harbour restaurant",
+        "novotel sydney darling harbour address",
+        "novotel sydney darling harbour reviews",
+        "novotel sydney darling harbour phone number",
+        "novotel sydney darling harbour breakfast",
+        "novotel sydney darling harbour pool",
+        "novotel sydney darling harbour email address"
+      ]
+    },
+    {
+      "hotelSlug": "novotel-sydney-darling-harbour",
+      "query": "novotel sydney darling harbour airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=novotel+sydney+darling+harbour+airport",
+      "suggestions": [
+        "novotel sydney darling harbour airport shuttle",
+        "novotel sydney darling harbour to airport",
+        "novotel darling harbour to sydney international airport",
+        "novotel darling harbour to sydney domestic airport",
+        "sydney airport to novotel darling harbour taxi fare",
+        "sydney airport to novotel darling harbour train",
+        "sydney airport to novotel darling harbour distance",
+        "novotel sydney airport address",
+        "novotel sydney darling harbour phone number",
+        "does novotel darling harbour have parking"
+      ]
+    },
+    {
+      "hotelSlug": "ibis-sydney-darling-harbour",
+      "query": "ibis sydney darling harbour",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=ibis+sydney+darling+harbour",
+      "suggestions": [
+        "ibis sydney darling harbour",
+        "ibis sydney darling harbour reviews",
+        "ibis sydney darling harbour parking",
+        "ibis sydney darling harbour location",
+        "ibis sydney darling harbour breakfast",
+        "ibis sydney darling harbour phone number",
+        "ibis sydney darling harbour check in time",
+        "ibis sydney darling harbour gym",
+        "ibis sydney darling harbour restaurant",
+        "ibis sydney darling harbour email address"
+      ]
+    },
+    {
+      "hotelSlug": "ibis-sydney-darling-harbour",
+      "query": "ibis sydney darling harbour airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=ibis+sydney+darling+harbour+airport",
+      "suggestions": [
+        "ibis sydney darling harbour to airport",
+        "sydney airport to ibis hotel darling harbour",
+        "ibis budget sydney airport to darling harbour",
+        "sydney airport to ibis darling harbour taxi fare",
+        "sydney airport to ibis darling harbour train",
+        "ibis darling harbour parking cost",
+        "ibis near sydney airport",
+        "how far is ibis hotel from sydney airport",
+        "distance from sydney airport to darling harbour",
+        "train station near ibis darling harbour"
+      ]
+    },
+    {
+      "hotelSlug": "parkroyal-darling-harbour",
+      "query": "parkroyal darling harbour",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=parkroyal+darling+harbour",
+      "suggestions": [
+        "parkroyal darling harbour",
+        "parkroyal darling harbour sydney",
+        "parkroyal darling harbour sydney reviews",
+        "parkroyal darling harbour parking",
+        "parkroyal darling harbour sydney location",
+        "parkroyal darling harbour breakfast",
+        "parkroyal darling harbour sydney prices",
+        "parkroyal darling harbour sydney photos",
+        "parkroyal darling harbour room service",
+        "parkroyal darling harbour reviews"
+      ]
+    },
+    {
+      "hotelSlug": "parkroyal-darling-harbour",
+      "query": "parkroyal darling harbour airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=parkroyal+darling+harbour+airport",
+      "suggestions": [
+        "parkroyal darling harbour airport shuttle",
+        "parkroyal darling harbour to airport",
+        "parkroyal darling harbour to sydney airport",
+        "sydney airport to parkroyal darling harbour train",
+        "parking near parkroyal darling harbour",
+        "distance from sydney airport to darling harbour",
+        "parkroyal darling harbour email address"
+      ]
+    },
+    {
+      "hotelSlug": "crowne-plaza-sydney-darling-harbour",
+      "query": "crowne plaza sydney darling harbour",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=crowne+plaza+sydney+darling+harbour",
+      "suggestions": [
+        "crowne plaza sydney darling harbour",
+        "crowne plaza sydney darling harbour by ihg",
+        "crowne plaza sydney darling harbour reviews",
+        "crowne plaza sydney darling harbour location",
+        "crowne plaza sydney darling harbour breakfast",
+        "crowne plaza sydney darling harbour parking",
+        "crowne plaza sydney darling harbour address",
+        "crowne plaza sydney darling harbour prices",
+        "crowne plaza sydney darling harbour photos",
+        "crowne plaza sydney darling harbour by ihg photos"
+      ]
+    },
+    {
+      "hotelSlug": "crowne-plaza-sydney-darling-harbour",
+      "query": "crowne plaza sydney darling harbour airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=crowne+plaza+sydney+darling+harbour+airport",
+      "suggestions": [
+        "crowne plaza sydney darling harbour to sydney airport",
+        "distance from sydney airport to darling harbour",
+        "transfers from sydney airport to darling harbour"
+      ]
+    },
+    {
+      "hotelSlug": "the-star-grand-sydney",
+      "query": "star grand sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=star+grand+sydney",
+      "suggestions": [
+        "star grand sydney",
+        "star grand sydney hotel",
+        "star grand sydney gym",
+        "star grand sydney pool",
+        "star grand sydney phone number",
+        "star grand sydney parking",
+        "star grand sydney restaurants",
+        "star grand sydney accommodation",
+        "star grand sydney room service menu",
+        "star grand sydney address"
+      ]
+    },
+    {
+      "hotelSlug": "the-star-grand-sydney",
+      "query": "star grand sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=star+grand+sydney+airport",
+      "suggestions": [
+        "star grand hotel to sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "the-darling-sydney",
+      "query": "the darling sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=the+darling+sydney",
+      "suggestions": [
+        "the darling sydney",
+        "the darling sydney hotel",
+        "the darling sydney pool",
+        "the darling sydney room service menu",
+        "the darling sydney phone number",
+        "the darling sydney parking",
+        "the darling sydney gym",
+        "the darling sydney spa",
+        "the darling sydney breakfast",
+        "the darling sydney reviews"
+      ]
+    },
+    {
+      "hotelSlug": "the-darling-sydney",
+      "query": "the darling sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=the+darling+sydney+airport",
+      "suggestions": []
+    },
+    {
+      "hotelSlug": "rydges-sydney-airport",
+      "query": "rydges sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=rydges+sydney+airport",
+      "suggestions": [
+        "rydges sydney airport",
+        "rydges sydney airport hotel",
+        "rydges sydney airport restaurant",
+        "rydges sydney airport phone number",
+        "rydges sydney airport parking",
+        "rydges sydney airport reviews",
+        "rydges sydney airport restaurant menu",
+        "rydges sydney airport prices",
+        "rydges sydney airport room service menu",
+        "rydges sydney airport breakfast"
+      ]
+    },
+    {
+      "hotelSlug": "rydges-sydney-airport",
+      "query": "rydges sydney airport airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=rydges+sydney+airport+airport",
+      "suggestions": [
+        "rydges sydney airport airport view family suite",
+        "rydges sydney airport airport view",
+        "rydges airport sydney airport",
+        "rydges sydney airport hotel airport shuttle",
+        "rydges sydney airport to international airport",
+        "rydges sydney airport distance from airport",
+        "rydges sydney airport to domestic airport",
+        "rydges sydney airport hotel to sydney airport",
+        "how to get to rydges sydney airport from international terminal",
+        "how far is rydges hotel from sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "pullman-sydney-airport",
+      "query": "pullman sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=pullman+sydney+airport",
+      "suggestions": [
+        "pullman sydney airport",
+        "pullman sydney airport hotel",
+        "pullman sydney airport reviews",
+        "pullman sydney airport restaurant",
+        "pullman sydney airport shuttle",
+        "pullman sydney airport parking",
+        "pullman sydney airport menu",
+        "pullman sydney airport room service menu",
+        "pullman sydney airport location",
+        "pullman sydney airport prices"
+      ]
+    },
+    {
+      "hotelSlug": "pullman-sydney-airport",
+      "query": "pullman sydney airport airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=pullman+sydney+airport+airport",
+      "suggestions": [
+        "pullman sydney airport airport shuttle",
+        "pullman sydney airport to airport",
+        "pullman sydney airport to international airport",
+        "pullman sydney airport to domestic airport",
+        "pullman sydney airport distance to airport",
+        "pullman airport jobs",
+        "is there an airport in pullman washington",
+        "are planes landing at sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "stamford-plaza-sydney-airport",
+      "query": "stamford plaza sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=stamford+plaza+sydney+airport",
+      "suggestions": [
+        "stamford plaza sydney airport",
+        "stamford plaza sydney airport hotel & conference centre",
+        "stamford plaza sydney airport hotel",
+        "stamford plaza sydney airport hotel & conference centre reviews",
+        "stamford plaza sydney airport shuttle",
+        "stamford plaza sydney airport parking",
+        "stamford plaza sydney airport restaurant menu",
+        "stamford plaza sydney airport contact number",
+        "stamford plaza sydney airport breakfast",
+        "stamford plaza sydney airport restaurant"
+      ]
+    },
+    {
+      "hotelSlug": "stamford-plaza-sydney-airport",
+      "query": "stamford plaza sydney airport airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=stamford+plaza+sydney+airport+airport",
+      "suggestions": [
+        "stamford plaza sydney airport airport shuttle",
+        "crowne plaza sydney airport airport shuttle",
+        "stamford plaza sydney airport to international airport",
+        "stamford plaza sydney airport to sydney airport",
+        "crowne plaza sydney airport to airport",
+        "crowne plaza sydney airport to international airport",
+        "stamford plaza sydney airport hotel & conference centre airport shuttle",
+        "crowne plaza sydney airport by ihg airport shuttle",
+        "stamford plaza sydney airport hotel to sydney airport",
+        "stamford plaza sydney airport hotel & conference centre to sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "ibis-sydney-airport",
+      "query": "ibis sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=ibis+sydney+airport",
+      "suggestions": [
+        "ibis sydney airport",
+        "ibis sydney airport hotel",
+        "ibis sydney airport mascot",
+        "ibis sydney airport restaurant",
+        "ibis sydney airport parking",
+        "ibis sydney airport shuttle",
+        "ibis sydney airport to domestic terminal",
+        "ibis sydney airport reviews",
+        "ibis sydney airport contact number",
+        "ibis sydney airport breakfast"
+      ]
+    },
+    {
+      "hotelSlug": "ibis-sydney-airport",
+      "query": "ibis sydney airport airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=ibis+sydney+airport+airport",
+      "suggestions": [
+        "ibis sydney airport airport shuttle",
+        "ibis airport sydney airport",
+        "ibis budget sydney airport airport shuttle",
+        "ibis sydney airport to international airport",
+        "ibis sydney airport to domestic airport",
+        "ibis budget sydney airport to airport",
+        "ibis budget sydney airport to sydney international airport",
+        "ibis budget sydney airport to domestic airport",
+        "ibis sydney airport vs ibis budget sydney airport",
+        "ibis sydney airport best airport hotel in sydney"
+      ]
+    },
+    {
+      "hotelSlug": "ibis-budget-sydney-airport",
+      "query": "ibis budget sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=ibis+budget+sydney+airport",
+      "suggestions": [
+        "ibis budget sydney airport",
+        "ibis budget sydney airport reviews",
+        "ibis budget sydney airport shuttle",
+        "ibis budget sydney airport phone number",
+        "ibis budget sydney airport parking",
+        "ibis budget sydney airport location",
+        "ibis budget sydney airport shuttle timetable",
+        "ibis budget sydney airport to international terminal",
+        "ibis budget sydney airport to domestic terminal",
+        "ibis budget sydney airport hotel"
+      ]
+    },
+    {
+      "hotelSlug": "ibis-budget-sydney-airport",
+      "query": "ibis budget sydney airport airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=ibis+budget+sydney+airport+airport",
+      "suggestions": [
+        "ibis budget sydney airport airport shuttle",
+        "ibis budget sydney airport to airport",
+        "ibis budget sydney airport to international airport",
+        "ibis budget sydney airport to domestic airport",
+        "domestic airport station to ibis budget sydney airport",
+        "ibis sydney airport vs ibis budget sydney airport",
+        "ibis budget sydney airport address",
+        "ibis near sydney airport",
+        "how far is ibis hotel from sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "crowne-plaza-sydney-airport",
+      "query": "crowne plaza sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=crowne+plaza+sydney+airport",
+      "suggestions": [
+        "crowne plaza sydney airport",
+        "crowne plaza sydney airport by ihg",
+        "crowne plaza sydney airport shuttle",
+        "crowne plaza sydney airport address",
+        "crowne plaza sydney airport by ihg reviews",
+        "crowne plaza sydney airport by ihg photos",
+        "crowne plaza sydney airport parking",
+        "crowne plaza sydney airport breakfast",
+        "crowne plaza sydney airport restaurant",
+        "crowne plaza sydney airport mascot"
+      ]
+    },
+    {
+      "hotelSlug": "crowne-plaza-sydney-airport",
+      "query": "crowne plaza sydney airport airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=crowne+plaza+sydney+airport+airport",
+      "suggestions": [
+        "crowne plaza sydney airport airport shuttle",
+        "crowne plaza sydney airport to airport",
+        "crowne plaza sydney airport to international airport",
+        "crowne plaza sydney airport by ihg airport shuttle",
+        "sydney domestic airport to crowne plaza sydney airport",
+        "crowne plaza changi airport which terminal",
+        "crowne plaza near airport",
+        "crowne plaza changi airport address",
+        "how to get to crowne plaza changi airport from terminal 2"
+      ]
+    },
+    {
+      "hotelSlug": "crowne-plaza-sydney-airport",
+      "query": "holiday inn sydney airport airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=holiday+inn+sydney+airport+airport",
+      "suggestions": [
+        "holiday inn express sydney airport airport shuttle",
+        "holiday inn express sydney airport to airport",
+        "holiday inn express sydney airport by ihg airport shuttle",
+        "holiday inn express sydney airport to sydney international airport",
+        "holiday inn express sydney airport to domestic airport",
+        "sydney airport to holiday inn sydney airport",
+        "holiday inn express sydney airport by ihg to sydney airport",
+        "is there a hotel inside sydney airport",
+        "can you store luggage at sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "citadines-connect-sydney-airport",
+      "query": "citadines connect sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=citadines+connect+sydney+airport",
+      "suggestions": [
+        "citadines connect sydney airport",
+        "citadines connect sydney airport reviews",
+        "citadines connect sydney airport shuttle",
+        "citadines connect sydney airport parking",
+        "citadines connect sydney airport restaurant",
+        "citadines connect sydney airport breakfast",
+        "citadines connect sydney airport hotel",
+        "citadines connect sydney airport location",
+        "citadines connect sydney airport gym",
+        "citadines connect sydney airport to domestic terminal"
+      ]
+    },
+    {
+      "hotelSlug": "citadines-connect-sydney-airport",
+      "query": "citadines connect sydney airport airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=citadines+connect+sydney+airport+airport",
+      "suggestions": [
+        "citadines connect sydney airport airport shuttle",
+        "citadines connect sydney airport airport transfer",
+        "citadines connect sydney airport to international airport",
+        "citadines connect sydney airport to sydney airport",
+        "can you walk between terminals at sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "novotel-sydney-international-airport",
+      "query": "novotel sydney international airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=novotel+sydney+international+airport",
+      "suggestions": [
+        "novotel sydney international airport",
+        "novotel sydney international airport hotel",
+        "novotel sydney international airport shuttle",
+        "novotel sydney international airport location",
+        "novotel sydney international airport parking",
+        "novotel sydney international airport prices",
+        "novotel sydney international airport restaurant",
+        "novotel sydney international airport room service menu",
+        "novotel sydney international airport shuttle bus",
+        "novotel sydney international airport address"
+      ]
+    },
+    {
+      "hotelSlug": "novotel-sydney-international-airport",
+      "query": "novotel sydney international airport airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=novotel+sydney+international+airport+airport",
+      "suggestions": [
+        "novotel sydney international airport airport shuttle",
+        "novotel sydney international airport to airport",
+        "sydney domestic airport to novotel sydney international airport",
+        "how many international airports in sydney",
+        "novotel sydney airport address",
+        "novotel near sydney airport",
+        "how long before international flight do i need to be at airport sydney"
+      ]
+    },
+    {
+      "hotelSlug": "parkroyal-parramatta",
+      "query": "parkroyal parramatta",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=parkroyal+parramatta",
+      "suggestions": [
+        "parkroyal parramatta",
+        "parkroyal parramatta parking",
+        "parkroyal parramatta reviews",
+        "parkroyal parramatta sydney",
+        "parkroyal parramatta hotel",
+        "parkroyal parramatta breakfast",
+        "parkroyal parramatta check out time",
+        "parkroyal parramatta room service",
+        "parkroyal parramatta phone number",
+        "parkroyal parramatta high tea"
+      ]
+    },
+    {
+      "hotelSlug": "parkroyal-parramatta",
+      "query": "parkroyal parramatta airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=parkroyal+parramatta+airport",
+      "suggestions": [
+        "parkroyal parramatta to airport",
+        "parkroyal parramatta to sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "novotel-sydney-parramatta",
+      "query": "novotel sydney parramatta",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=novotel+sydney+parramatta",
+      "suggestions": [
+        "novotel sydney parramatta",
+        "novotel sydney parramatta reviews",
+        "novotel sydney parramatta parking",
+        "novotel sydney parramatta breakfast",
+        "novotel sydney parramatta email address",
+        "novotel sydney parramatta gym",
+        "novotel sydney parramatta photos",
+        "novotel sydney parramatta prices",
+        "novotel sydney parramatta location",
+        "novotel sydney address"
+      ]
+    },
+    {
+      "hotelSlug": "novotel-sydney-parramatta",
+      "query": "novotel sydney parramatta airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=novotel+sydney+parramatta+airport",
+      "suggestions": [
+        "novotel sydney parramatta to sydney airport",
+        "novotel sydney airport address",
+        "novotel near sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "rydges-parramatta",
+      "query": "rydges parramatta",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=rydges+parramatta",
+      "suggestions": [
+        "rydges parramatta",
+        "rydges parramatta sydney",
+        "rydges parramatta parking",
+        "rydges parramatta breakfast",
+        "rydges parramatta reviews",
+        "rydges parramatta gym",
+        "rydges parramatta photos",
+        "rydges parramatta rosehill",
+        "rydges parramatta restaurant",
+        "rydges parramatta menu"
+      ]
+    },
+    {
+      "hotelSlug": "rydges-parramatta",
+      "query": "rydges parramatta airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=rydges+parramatta+airport",
+      "suggestions": [
+        "rydges parramatta to airport",
+        "rydges parramatta to sydney airport",
+        "how far is rydges hotel from sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "meriton-suites-george-street-parramatta",
+      "query": "meriton suites george street parramatta",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=meriton+suites+george+street+parramatta",
+      "suggestions": [
+        "meriton suites george street parramatta",
+        "meriton suites george street parramatta reviews",
+        "meriton suites george street parramatta parking",
+        "meriton suites george street parramatta to accor stadium",
+        "meriton suites george street parramatta to parramatta station",
+        "meriton suites george street parramatta restaurant",
+        "meriton suites george street parramatta how many floors",
+        "meriton suites george street parramatta gym",
+        "meriton suites george street parramatta address",
+        "meriton suites george street parramatta george street parramatta nsw"
+      ]
+    },
+    {
+      "hotelSlug": "meriton-suites-george-street-parramatta",
+      "query": "meriton suites george street parramatta airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=meriton+suites+george+street+parramatta+airport",
+      "suggestions": [
+        "meriton suites george street parramatta to sydney airport",
+        "parking near meriton parramatta"
+      ]
+    },
+    {
+      "hotelSlug": "meriton-suites-church-street-parramatta",
+      "query": "meriton suites church street parramatta",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=meriton+suites+church+street+parramatta",
+      "suggestions": [
+        "meriton suites church street parramatta",
+        "meriton suites church street parramatta reviews",
+        "meriton suites church street parramatta photos",
+        "meriton suites church street parramatta parking",
+        "meriton suites church street parramatta church street parramatta nsw",
+        "meriton suites church street parramatta car park",
+        "meriton suites church street parramatta to sydney olympic park",
+        "meriton suites church street parramatta sydney",
+        "meriton suites church street parramatta to accor stadium",
+        "parking near meriton parramatta"
+      ]
+    },
+    {
+      "hotelSlug": "meriton-suites-church-street-parramatta",
+      "query": "meriton suites church street parramatta airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=meriton+suites+church+street+parramatta+airport",
+      "suggestions": []
+    },
+    {
+      "hotelSlug": "pullman-sydney-olympic-park",
+      "query": "pullman sydney olympic park",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=pullman+sydney+olympic+park",
+      "suggestions": [
+        "pullman sydney olympic park",
+        "pullman sydney olympic park reviews",
+        "pullman sydney olympic park restaurant",
+        "pullman sydney olympic park breakfast",
+        "pullman sydney olympic park photos",
+        "pullman sydney olympic park room service menu",
+        "pullman sydney olympic park phone number",
+        "pullman sydney olympic park gym",
+        "pullman sydney olympic park address",
+        "pullman sydney olympic park hotel"
+      ]
+    },
+    {
+      "hotelSlug": "pullman-sydney-olympic-park",
+      "query": "pullman sydney olympic park airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=pullman+sydney+olympic+park+airport",
+      "suggestions": [
+        "pullman sydney olympic park to sydney airport",
+        "pullman sydney hyde park to airport",
+        "ibis sydney olympic park to sydney airport",
+        "how much is parking at pullman airport",
+        "park and fly sydney promo code"
+      ]
+    },
+    {
+      "hotelSlug": "novotel-sydney-olympic-park",
+      "query": "novotel sydney olympic park",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=novotel+sydney+olympic+park",
+      "suggestions": [
+        "novotel sydney olympic park",
+        "novotel sydney olympic park reviews",
+        "novotel sydney olympic park photos",
+        "novotel sydney olympic park restaurant",
+        "novotel sydney olympic park breakfast",
+        "novotel sydney olympic park room service menu",
+        "novotel sydney olympic park phone number",
+        "novotel sydney olympic park buffet breakfast price",
+        "novotel sydney olympic park hotel",
+        "novotel sydney olympic park address"
+      ]
+    },
+    {
+      "hotelSlug": "novotel-sydney-olympic-park",
+      "query": "novotel sydney olympic park airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=novotel+sydney+olympic+park+airport",
+      "suggestions": [
+        "novotel sydney olympic park airport shuttle",
+        "novotel sydney olympic park to airport",
+        "parking near novotel sydney olympic park",
+        "novotel near sydney olympic park",
+        "novotel sydney olympic park email"
+      ]
+    },
+    {
+      "hotelSlug": "view-sydney",
+      "query": "view sydney hotel",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=view+sydney+hotel",
+      "suggestions": [
+        "view sydney hotel",
+        "view sydney hotel north sydney",
+        "view sydney hotel parking",
+        "view sydney hotel reviews",
+        "view sydney hotel breakfast",
+        "view sydney hotel to opera house",
+        "view sydney hotel gym",
+        "view sydney hotel restaurant",
+        "view sydney hotel location",
+        "view sydney hotel address"
+      ]
+    },
+    {
+      "hotelSlug": "view-sydney",
+      "query": "view sydney hotel airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=view+sydney+hotel+airport",
+      "suggestions": [
+        "view sydney hotel to sydney airport",
+        "sydney airport hotel runway view",
+        "is there a hotel inside sydney airport",
+        "closest hotel to sydney airport",
+        "closest hotel to sydney international terminal"
+      ]
+    },
+    {
+      "hotelSlug": "vibe-hotel-north-sydney",
+      "query": "vibe hotel north sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=vibe+hotel+north+sydney",
+      "suggestions": [
+        "vibe hotel north sydney",
+        "vibe hotel north sydney parking",
+        "vibe hotel north sydney reviews",
+        "vibe hotel north sydney photos",
+        "vibe hotel north sydney address",
+        "vibe hotel north sydney prices",
+        "vibe hotel north sydney location",
+        "vibe hotel north sydney phone number",
+        "vibe hotel north sydney check in time",
+        "vibe hotel north sydney gym"
+      ]
+    },
+    {
+      "hotelSlug": "vibe-hotel-north-sydney",
+      "query": "vibe hotel north sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=vibe+hotel+north+sydney+airport",
+      "suggestions": [
+        "vibe hotel north sydney to airport",
+        "vibe hotel north sydney reviews",
+        "vibe hotel north sydney email",
+        "vibe hotel north sydney phone number",
+        "vibe hotel north sydney address"
+      ]
+    },
+    {
+      "hotelSlug": "rydges-north-sydney",
+      "query": "rydges north sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=rydges+north+sydney",
+      "suggestions": [
+        "rydges north sydney",
+        "rydges north sydney parking",
+        "rydges north sydney reviews",
+        "rydges north sydney hotel",
+        "rydges north sydney breakfast",
+        "rydges north sydney photos",
+        "rydges north sydney address",
+        "rydges north sydney gym",
+        "rydges north sydney restaurant",
+        "rydges north sydney restaurant menu"
+      ]
+    },
+    {
+      "hotelSlug": "rydges-north-sydney",
+      "query": "rydges north sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=rydges+north+sydney+airport",
+      "suggestions": [
+        "rydges north sydney airport shuttle",
+        "rydges north sydney to airport",
+        "how far is rydges hotel from sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "elysium-manly",
+      "query": "elysium manly",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=elysium+manly",
+      "suggestions": [
+        "elysium manly",
+        "elysium manly reviews",
+        "elysium manly check out time",
+        "elysium manly pacific",
+        "elysium manly phone number",
+        "elysium manly location",
+        "elysium manly sydney",
+        "elysium manly spi",
+        "elysium manly check in time",
+        "elysium manly nsw"
+      ]
+    },
+    {
+      "hotelSlug": "elysium-manly",
+      "query": "elysium manly airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=elysium+manly+airport",
+      "suggestions": []
+    },
+    {
+      "hotelSlug": "elysium-manly",
+      "query": "manly pacific airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=manly+pacific+airport",
+      "suggestions": [
+        "sydney airport to manly pacific",
+        "manly pacific hotel to sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "intercontinental-sydney-coogee-beach",
+      "query": "intercontinental sydney coogee beach",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=intercontinental+sydney+coogee+beach",
+      "suggestions": [
+        "intercontinental sydney coogee beach",
+        "intercontinental sydney coogee beach by ihg",
+        "intercontinental sydney coogee beach by ihg reviews",
+        "intercontinental sydney coogee beach by ihg photos",
+        "intercontinental sydney coogee beach hotel",
+        "intercontinental sydney coogee beach by ihg prices",
+        "intercontinental sydney coogee beach by ihg location",
+        "intercontinental sydney coogee beach reviews",
+        "how to get to coogee beach from sydney",
+        "intercontinental sydney breakfast time"
+      ]
+    },
+    {
+      "hotelSlug": "intercontinental-sydney-coogee-beach",
+      "query": "intercontinental sydney coogee beach airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=intercontinental+sydney+coogee+beach+airport",
+      "suggestions": [
+        "intercontinental coogee beach to sydney airport",
+        "how far is coogee from sydney airport",
+        "how to get to coogee beach from sydney",
+        "beach near sydney airport",
+        "parking near intercontinental sydney"
+      ]
+    },
+    {
+      "hotelSlug": "intercontinental-sydney-coogee-beach",
+      "query": "crowne plaza sydney coogee beach airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=crowne+plaza+sydney+coogee+beach+airport",
+      "suggestions": []
+    },
+    {
+      "hotelSlug": "intercontinental-sydney-double-bay",
+      "query": "intercontinental sydney double bay",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=intercontinental+sydney+double+bay",
+      "suggestions": [
+        "intercontinental sydney double bay",
+        "intercontinental sydney double bay by ihg",
+        "intercontinental sydney double bay by ihg prices",
+        "intercontinental sydney double bay parking",
+        "intercontinental sydney double bay restaurant",
+        "intercontinental sydney double bay by ihg reviews",
+        "intercontinental sydney double bay by ihg photos",
+        "intercontinental sydney double bay by ihg location",
+        "intercontinental sydney double bay gym",
+        "intercontinental double bay phone number"
+      ]
+    },
+    {
+      "hotelSlug": "intercontinental-sydney-double-bay",
+      "query": "intercontinental sydney double bay airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=intercontinental+sydney+double+bay+airport",
+      "suggestions": [
+        "intercontinental double bay to sydney airport",
+        "intercontinental double bay phone number",
+        "distance between sydney international and domestic airport",
+        "difference between international and intercontinental airport",
+        "intercontinental airport jobs"
+      ]
+    },
+    {
+      "hotelSlug": "mercure-sydney",
+      "query": "mercure sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=mercure+sydney",
+      "suggestions": [
+        "mercure sydney",
+        "mercure sydney parramatta",
+        "mercure sydney central",
+        "mercure sydney liverpool",
+        "mercure sydney bankstown",
+        "mercure sydney macquarie park",
+        "mercure sydney manly warringah",
+        "mercure sydney george street",
+        "mercure sydney blacktown",
+        "mercure sydney st leonards"
+      ]
+    },
+    {
+      "hotelSlug": "mercure-sydney",
+      "query": "mercure sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=mercure+sydney+airport",
+      "suggestions": [
+        "mercure sydney airport",
+        "mercure sydney airport hotel",
+        "mercure sydney airport shuttle",
+        "mercure sydney airport transfer",
+        "mercure sydney international airport",
+        "mercure sydney domestic airport",
+        "mercure parramatta to sydney airport",
+        "mercure liverpool to sydney airport",
+        "mercure penrith to sydney airport",
+        "mercure bankstown to sydney airport"
+      ]
+    },
+    {
+      "hotelSlug": "rydges-world-square",
+      "query": "rydges world square",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=rydges+world+square",
+      "suggestions": [
+        "rydges world square",
+        "rydges world square sydney",
+        "rydges world square parking",
+        "rydges world square hotel",
+        "rydges world square reviews",
+        "rydges world square breakfast",
+        "rydges world square hotel sydney",
+        "rydges world square check out time",
+        "rydges world square restaurant",
+        "rydges world square prices"
+      ]
+    },
+    {
+      "hotelSlug": "rydges-world-square",
+      "query": "rydges world square airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=rydges+world+square+airport",
+      "suggestions": [
+        "rydges world square airport shuttle",
+        "rydges world square to airport",
+        "rydges world square to sydney airport",
+        "sydney airport to rydges world square train"
+      ]
+    },
+    {
+      "hotelSlug": "ace-hotel-sydney",
+      "query": "ace hotel sydney",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=ace+hotel+sydney",
+      "suggestions": [
+        "ace hotel sydney",
+        "ace hotel sydney reviews",
+        "ace hotel sydney photos",
+        "ace hotel sydney photobooth",
+        "ace hotel sydney parking",
+        "ace hotel sydney bar",
+        "ace hotel sydney gym",
+        "ace hotel sydney restaurant",
+        "ace hotel sydney location",
+        "ace hotel sydney address"
+      ]
+    },
+    {
+      "hotelSlug": "ace-hotel-sydney",
+      "query": "ace hotel sydney airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=ace+hotel+sydney+airport",
+      "suggestions": [
+        "ace hotel to sydney airport",
+        "is there a hotel inside sydney airport",
+        "ace hotel locations"
+      ]
+    },
+    {
+      "hotelSlug": "holiday-inn-sydney-potts-point",
+      "query": "holiday inn sydney potts point",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=holiday+inn+sydney+potts+point",
+      "suggestions": [
+        "holiday inn sydney potts point",
+        "holiday inn sydney potts point by ihg",
+        "holiday inn sydney potts point an ihg hotel",
+        "holiday inn sydney potts point breakfast",
+        "holiday inn sydney potts point by ihg photos",
+        "holiday inn sydney potts point parking",
+        "holiday inn sydney potts point address",
+        "holiday inn sydney potts point reviews",
+        "holiday inn sydney potts point phone number",
+        "holiday inn sydney potts point email"
+      ]
+    },
+    {
+      "hotelSlug": "holiday-inn-sydney-potts-point",
+      "query": "holiday inn sydney potts point airport",
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=au&q=holiday+inn+sydney+potts+point+airport",
+      "suggestions": [
+        "holiday inn sydney potts point to sydney airport",
+        "holiday inn potts point phone number"
+      ]
+    }
+  ]
+}

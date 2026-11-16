@@ -1,0 +1,930 @@
+{
+  "release": "bff6439434ee6459",
+  "verifiedAtUtc": "2026-11-05T21:12:13.657447+00:00",
+  "site": "https://northernsilvertaxisydney.com.au",
+  "pageResults": [
+    {
+      "path": "/",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/book",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/services/airport-taxi-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/services/western-sydney-airport-taxi",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/services/maxi-taxi-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/services/wheelchair-accessible-taxi-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/services/baby-seat-taxi-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/services/local-taxi-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/services/pre-booked-corporate-taxi-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/fares",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/fleet",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/how-it-works",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/faqs",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/about-us",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/contact-us",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/fare-policy",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/payment-policy",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/cancellation-policy",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/refund-policy",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/privacy-policy",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/cookie-policy",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/terms-and-conditions",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/driver-behaviour-report",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/parramatta-western-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/hills-district",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/eastern-suburbs",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/greater-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/manly",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/mona-vale",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/parramatta",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/westmead",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/auburn",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/north-parramatta",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/granville",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/merrylands",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/lidcombe",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/carlingford",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/seven-hills",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/wentworthville",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/harris-park",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/rosehill",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/guildford",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/clyde",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/north-rocks",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/dundas",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/telopea",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/toongabbie",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/winston-hills",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/northmead",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/oatlands",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/rydalmere",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/ermington",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/silverwater",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/castle-hill",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/baulkham-hills",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/kellyville",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/rouse-hill",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/bella-vista",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/norwest",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/cherrybrook",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/pennant-hills",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/dural",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/schofields",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/glenwood",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/beaumont-hills",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/box-hill",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/the-ponds",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/kellyville-ridge",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/north-kellyville",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/glenhaven",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/kenthurst",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/annangrove",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/arcadia",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/west-pennant-hills",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/beecroft",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/bondi-beach",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/bondi-junction",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/randwick",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/mascot",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/coogee",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/maroubra",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/paddington",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/double-bay",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/kensington",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/potts-point",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/bondi",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/bellevue-hill",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/rose-bay",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/vaucluse",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/watsons-bay",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/point-piper",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/woollahra",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/edgecliff",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/darling-point",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/rushcutters-bay",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/elizabeth-bay",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/kings-cross",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/clovelly",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/bronte",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/tamarama",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/waverley",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/queens-park",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/kingsford",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/rosebery",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/eastgardens",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/pagewood",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/matraville",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/sydney-cbd",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/north-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/liverpool",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/blacktown",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/penrith",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/campbelltown",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/bankstown",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/inner-west",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/northern-beaches",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/lower-north-shore",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/upper-north-shore",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/south-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/st-george",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/locations/sutherland-shire",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/four-seasons-hotel-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/shangri-la-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/park-hyatt-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/intercontinental-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/sydney-harbour-marriott",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/pullman-quay-grand-sydney-harbour",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/the-langham-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/capella-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/the-fullerton-hotel-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/hilton-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/swissotel-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/sheraton-grand-sydney-hyde-park",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/the-grace-hotel-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/amora-hotel-jamison-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/qt-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/sofitel-sydney-wentworth",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/hyatt-regency-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/sofitel-sydney-darling-harbour",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/w-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/novotel-sydney-darling-harbour",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/ibis-sydney-darling-harbour",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/parkroyal-darling-harbour",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/crowne-plaza-sydney-darling-harbour",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/the-star-grand-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/the-darling-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/rydges-sydney-airport",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/pullman-sydney-airport",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/stamford-plaza-sydney-airport",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/ibis-sydney-airport",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/ibis-budget-sydney-airport",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/crowne-plaza-sydney-airport",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/citadines-connect-sydney-airport",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/novotel-sydney-international-airport",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/parkroyal-parramatta",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/novotel-sydney-parramatta",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/rydges-parramatta",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/meriton-suites-george-street-parramatta",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/meriton-suites-church-street-parramatta",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/pullman-sydney-olympic-park",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/novotel-sydney-olympic-park",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/view-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/vibe-hotel-north-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/rydges-north-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/elysium-manly",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/intercontinental-sydney-coogee-beach",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/intercontinental-sydney-double-bay",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/mercure-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/rydges-world-square",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/ace-hotel-sydney",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/hotels/holiday-inn-sydney-potts-point",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "matchesBuiltFile": true
+    },
+    {
+      "path": "/admin/bookings",
+      "status": 200,
+      "matchesBuiltFile": true
+    }
+  ],
+  "otherChecks": [
+    {
+      "url": "https://silver-texi.web.app/",
+      "status": 200,
+      "finalUrl": "https://silver-texi.web.app/"
+    },
+    {
+      "url": "https://silver-texi.web.app/hotels",
+      "status": 200,
+      "finalUrl": "https://silver-texi.web.app/hotels"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/sitemap.xml",
+      "status": 200,
+      "finalUrl": "https://northernsilvertaxisydney.com.au/sitemap.xml"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/robots.txt",
+      "status": 200,
+      "finalUrl": "https://northernsilvertaxisydney.com.au/robots.txt"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/website",
+      "status": 200,
+      "finalUrl": "https://northernsilvertaxisydney.com.au/"
+    },
+    {
+      "url": "/_next/static/css/ec46c13d10d3fc24.css",
+      "status": 200
+    },
+    {
+      "url": "/_next/static/chunks/webpack-2f7db629c17aa98b.js",
+      "status": 200
+    },
+    {
+      "url": "/_next/static/chunks/4bd1b696-c2f6e0877b6c10aa.js",
+      "status": 200
+    },
+    {
+      "url": "/_next/static/chunks/3794-4976d25e092b288d.js",
+      "status": 200
+    }
+  ]
+}

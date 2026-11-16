@@ -17,115 +17,8 @@ function conversionCalls() {
   );
 }
 
-describe("purchase conversion on checkout return", () => {
-  it("fires once with the checkout session id as transaction_id", async () => {
-    vi.resetModules();
-    window.history.replaceState(
-      {},
-      "",
-      "/?booking_id=BOOK-1&checkout_session_id=cs_test_123",
-    );
-    const { firePurchaseConversionOnCheckoutReturn } = await import("@/lib/google-ads");
-
-    await firePurchaseConversionOnCheckoutReturn(async () => true);
-
-    expect(window.gtag).toHaveBeenCalledWith("event", "conversion", {
-      send_to: "AW-18318314053/a4N8CMzO_9scEMWU7Z5E",
-      transaction_id: "cs_test_123",
-    });
-  });
-
-  it("does not fire on a normal visit with no checkout params", async () => {
-    vi.resetModules();
-    const { firePurchaseConversionOnCheckoutReturn } = await import("@/lib/google-ads");
-
-    await firePurchaseConversionOnCheckoutReturn(async () => true);
-
-    expect(conversionCalls()).toHaveLength(0);
-  });
-
-  it("does not fire on the checkout cancel url", async () => {
-    vi.resetModules();
-    window.history.replaceState(
-      {},
-      "",
-      "/?booking_id=BOOK-1&checkout_cancelled=1",
-    );
-    const { firePurchaseConversionOnCheckoutReturn } = await import("@/lib/google-ads");
-
-    await firePurchaseConversionOnCheckoutReturn(async () => true);
-
-    expect(conversionCalls()).toHaveLength(0);
-  });
-
-  it("does not fire twice for the same checkout session", async () => {
-    vi.resetModules();
-    window.history.replaceState(
-      {},
-      "",
-      "/?booking_id=BOOK-1&checkout_session_id=cs_test_123",
-    );
-    const { firePurchaseConversionOnCheckoutReturn } = await import("@/lib/google-ads");
-
-    await firePurchaseConversionOnCheckoutReturn(async () => true);
-    await firePurchaseConversionOnCheckoutReturn(async () => true);
-
-    expect(conversionCalls()).toHaveLength(1);
-  });
-
-  it("fires again for a different checkout session", async () => {
-    vi.resetModules();
-    const { firePurchaseConversionOnCheckoutReturn } = await import("@/lib/google-ads");
-
-    window.history.replaceState(
-      {},
-      "",
-      "/?booking_id=BOOK-1&checkout_session_id=cs_test_123",
-    );
-    await firePurchaseConversionOnCheckoutReturn(async () => true);
-    window.history.replaceState(
-      {},
-      "",
-      "/?booking_id=BOOK-2&checkout_session_id=cs_test_456",
-    );
-    await firePurchaseConversionOnCheckoutReturn(async () => true);
-
-    expect(conversionCalls()).toHaveLength(2);
-  });
-
-  it("does not fire when the server cannot verify the checkout", async () => {
-    vi.resetModules();
-    window.history.replaceState(
-      {},
-      "",
-      "/?booking_id=BOOK-1&checkout_session_id=cs_test_unpaid",
-    );
-    const { firePurchaseConversionOnCheckoutReturn } = await import("@/lib/google-ads");
-
-    await firePurchaseConversionOnCheckoutReturn(async () => false);
-
-    expect(conversionCalls()).toHaveLength(0);
-    expect(window.sessionStorage.getItem("nst-purchase-conversion-fired")).toBeNull();
-  });
-
-  it("passes both return identifiers to server verification", async () => {
-    vi.resetModules();
-    window.history.replaceState(
-      {},
-      "",
-      "/?booking_id=BOOK-1&checkout_session_id=cs_test_123",
-    );
-    const verifyCheckout = vi.fn(async () => true);
-    const { firePurchaseConversionOnCheckoutReturn } = await import("@/lib/google-ads");
-
-    await firePurchaseConversionOnCheckoutReturn(verifyCheckout);
-
-    expect(verifyCheckout).toHaveBeenCalledWith("BOOK-1", "cs_test_123");
-  });
-});
-
 describe("google ads multi-account config", () => {
-  it("configures both the primary and purchase accounts after consent", async () => {
+  it("configures the existing and Northern Silver Ads destinations after consent", async () => {
     vi.resetModules();
     const { setMeasurementConsent } = await import("@/lib/google-ads");
 
@@ -136,7 +29,8 @@ describe("google ads multi-account config", () => {
       .map((call) => call[1]);
 
     expect(configuredIds).toContain("AW-18168503671");
-    expect(configuredIds).toContain("AW-18318314053");
+    expect(configuredIds).not.toContain("AW-18318314053");
+    expect(configuredIds).toContain("AW-18460747749");
   });
 
   it("does not configure Ads destinations twice after the head bootstrap", async () => {
@@ -145,8 +39,8 @@ describe("google ads multi-account config", () => {
     window.nstGoogleTagConfigured = [
       "G-2QX2CWQ2P7",
       "AW-18168503671",
-      "AW-18318314053",
       "AW-18375232449",
+      "AW-18460747749",
     ];
     const { setMeasurementConsent } = await import("@/lib/google-ads");
 
@@ -157,4 +51,24 @@ describe("google ads multi-account config", () => {
     );
     expect(configCalls).toHaveLength(0);
   });
+});
+
+describe("Northern Silver Taxi website conversions", () => {
+  it("sends the primary booking and secondary contact form actions to the Ads account", async () => {
+    vi.resetModules();
+    const { trackBookingLeadConversion, trackContactFormConversion } = await import("@/lib/google-ads");
+
+    trackBookingLeadConversion();
+    trackContactFormConversion();
+
+    expect(conversionCalls()).toContainEqual(["event", "conversion", {
+      send_to: "AW-18460747749/rFBXCMOm3fwcEOXP4uJE",
+    }]);
+    expect(conversionCalls()).toContainEqual(["event", "conversion", {
+      send_to: "AW-18460747749/SxGuCKvv1vwcEOXP4uJE",
+      value: 1,
+      currency: "AUD",
+    }]);
+  });
+
 });

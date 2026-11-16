@@ -38,14 +38,14 @@ export function LegalPage({ title, eyebrow, updated, children }: LegalPageProps)
       </header>
 
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_260px] lg:px-8">
-        <article className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <article className="min-w-0 rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">{eyebrow}</p>
           <h1 className="mt-3 text-3xl font-bold leading-tight text-navy sm:text-4xl">{title}</h1>
           {updated && <p className="mt-3 text-sm text-slate-500">Last updated: {updated}</p>}
           <div className="legal-copy mt-7 space-y-7 text-slate-700">{children}</div>
         </article>
 
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4 break-words">
           <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
             <h2 className="font-bold text-navy">Quick links</h2>
             <nav className="mt-3 grid gap-2" aria-label="Legal pages">
@@ -68,6 +68,7 @@ export function LegalPage({ title, eyebrow, updated, children }: LegalPageProps)
               <p>{businessInfo.bspLicenceStatement}</p>
               <p>BSP Licence No: {businessInfo.bspLicenceNumber}</p>
               {businessInfo.operator && <p>Operated by {businessInfo.operator}</p>}
+              <p className="text-xs leading-5 text-slate-500">{businessInfo.brandDisclaimer}</p>
               <p>{businessInfo.email}</p>
               <p>{businessInfo.phoneDisplay}</p>
             </div>

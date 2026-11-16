@@ -2,13 +2,18 @@
   "functions": {
     "source": "functions",
     "predeploy": [
-      "npm --prefix \"$RESOURCE_DIR\" run build"
+      "node scripts/verify-shared-rollout.mjs --require-classification",
+      "npm --prefix \"$RESOURCE_DIR\" run build",
+      "node scripts/verify-firebase-cost-policy.mjs"
     ],
     "ignore": [
       "node_modules",
       ".git",
       "firebase-debug.log",
       "firebase-debug.*.log"
+    ],
+    "postdeploy": [
+      "node scripts/firebase-cost-cleanup.mjs --functions --apply"
     ]
   },
   "firestore": {
@@ -25,10 +30,22 @@
     ],
     "cleanUrls": true,
     "trailingSlash": false,
-    "rewrites": [
+    "predeploy": [
+      "node scripts/verify-shared-rollout.mjs --require-classification"
+    ],
+    "postdeploy": [
+      "node scripts/firebase-cost-cleanup.mjs --hosting --apply"
+    ],
+    "redirects": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/website",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/website.html",
+        "destination": "/",
+        "type": 301
       }
     ]
   }

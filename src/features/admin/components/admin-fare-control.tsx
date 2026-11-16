@@ -13,7 +13,6 @@ import {
   DEFAULT_FARE_CONFIG,
   EVENING_SURCHARGE_PERCENT_STEP,
   FARE_CONFIG_COLLECTION,
-  FARE_CONFIG_DOCUMENT_ID,
   FARE_MULTIPLIER_STEP,
   type FareConfig,
   isValidFareTime,
@@ -35,8 +34,17 @@ import {
   normalizeMinimumFare,
   normalizeOnlinePaymentSurchargePercent,
 } from "@/features/booking/lib/fare-config";
+import {
+  WEBSITE_IDS,
+  WEBSITES,
+  getFareDocumentId,
+  type WebsiteId,
+} from "@/features/websites/websites";
 
 const SAVED_MESSAGE_TIMEOUT = 2200;
+
+/** Fare settings the admin saves, plus the website they belong to. */
+type FareConfigUpdate = FareConfig & { websiteId: WebsiteId };
 function formatPercent(multiplier: number) {
   const percent = Math.round((multiplier - 1) * 100);
   if (percent === 0) {
@@ -81,19 +89,32 @@ function getValidationError(config: FareConfig) {
 }
 
 export function AdminFareControl() {
+  const [websiteId, setWebsiteId] = useState<WebsiteId>("northern_silver_taxi");
   const [savedConfig, setSavedConfig] = useState<FareConfig>(DEFAULT_FARE_CONFIG);
   const [draft, setDraft] = useState<FareConfig>(DEFAULT_FARE_CONFIG);
+  // Derived rather than a separate flag: the panel is loading whenever the
+  // document on screen is not yet the one for the selected website.
+  const [loadedWebsiteId, setLoadedWebsiteId] = useState<WebsiteId | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const isDirtyRef = useRef(false);
+  // Read inside the save handler to detect the operator switching websites while
+  // a save is in flight.
+  const websiteIdRef = useRef(websiteId);
 
+  useEffect(() => {
+    websiteIdRef.current = websiteId;
+  }, [websiteId]);
+
+  // Each website owns a separate settings document, so switching resubscribes
+  // rather than filtering. Prices for one website are never derived from another.
   useEffect(() => {
     if (!isFirebaseConfigured) {
       return;
     }
 
-    const ref = doc(getClientDb(), FARE_CONFIG_COLLECTION, FARE_CONFIG_DOCUMENT_ID);
+    const ref = doc(getClientDb(), FARE_CONFIG_COLLECTION, getFareDocumentId(websiteId));
 
     return onSnapshot(
       ref,
@@ -101,16 +122,43 @@ export function AdminFareControl() {
         const config = snapshot.exists()
           ? normalizeFareConfig(snapshot.data())
           : DEFAULT_FARE_CONFIG;
+        setLoadedWebsiteId(websiteId);
         setSavedConfig(config);
         if (!isDirtyRef.current) {
           setDraft(config);
         }
       },
       (snapshotError) => {
+        setLoadedWebsiteId(websiteId);
         setError(snapshotError.message);
       },
     );
-  }, []);
+  }, [websiteId]);
+
+  function handleSelectWebsite(nextWebsiteId: WebsiteId) {
+    if (nextWebsiteId === websiteId || isSaving) {
+      return;
+    }
+
+    // Switching discards the draft, so make that explicit rather than losing
+    // edits the operator believed were still pending.
+    if (
+      isDirtyRef.current &&
+      !window.confirm(
+        `Discard your unsaved ${WEBSITES[websiteId].label} fare changes and switch to ${WEBSITES[nextWebsiteId].label}?`,
+      )
+    ) {
+      return;
+    }
+
+    isDirtyRef.current = false;
+    setSaveMessage(null);
+    setError(null);
+    setSavedConfig(DEFAULT_FARE_CONFIG);
+    setDraft(DEFAULT_FARE_CONFIG);
+    setLoadedWebsiteId(null);
+    setWebsiteId(nextWebsiteId);
+  }
 
   function updateDraft(updates: Partial<FareConfig>) {
     isDirtyRef.current = true;
@@ -134,17 +182,37 @@ export function AdminFareControl() {
     setSaveMessage(null);
     setError(null);
 
+    // Pin the target so a mid-save website switch cannot make this save look like
+    // it applied to whatever is on screen when it returns.
+    const targetWebsiteId = websiteId;
+
     try {
-      const updateFareSettings = httpsCallable<FareConfig, FareConfig>(
+      const updateFareSettings = httpsCallable<FareConfigUpdate, FareConfigUpdate>(
         getClientFunctions(),
         "updateFareSettings",
       );
-      const result = await updateFareSettings(draft);
+      const result = await updateFareSettings({ ...draft, websiteId: targetWebsiteId });
       const saved = normalizeFareConfig(result.data as unknown as Record<string, unknown>);
+
+      if (result.data?.websiteId !== targetWebsiteId) {
+        // The backend reported writing a different website than we asked for.
+        // Never show success for that.
+        setError(
+          "The server confirmed a different website. Your changes were not applied — reload and try again.",
+        );
+        return;
+      }
+
+      if (websiteIdRef.current !== targetWebsiteId) {
+        setSaveMessage(`${WEBSITES[targetWebsiteId].label} fares saved`);
+        window.setTimeout(() => setSaveMessage(null), SAVED_MESSAGE_TIMEOUT);
+        return;
+      }
+
       isDirtyRef.current = false;
       setSavedConfig(saved);
       setDraft(saved);
-      setSaveMessage("Fare settings updated");
+      setSaveMessage(`${WEBSITES[targetWebsiteId].label} fare settings updated`);
       window.setTimeout(() => setSaveMessage(null), SAVED_MESSAGE_TIMEOUT);
     } catch (saveError) {
       setError(
@@ -155,6 +223,8 @@ export function AdminFareControl() {
     }
   }
 
+  // Without Firebase there is nothing to wait for, so it is not "loading".
+  const isLoading = isFirebaseConfigured && loadedWebsiteId !== websiteId;
   const validationError = getValidationError(draft);
   const hasUnsavedChange = !configsMatch(draft, savedConfig);
   const multiplierControls = [
@@ -173,13 +243,22 @@ export function AdminFareControl() {
           </span>
           <div>
             <p className="text-xs font-bold uppercase text-slate-500">Fare control</p>
-            <h2 className="mt-1 text-xl font-bold text-navy">Distance fare adjustment</h2>
+            <h2 className="mt-1 text-xl font-bold text-navy">
+              Distance fare adjustment
+            </h2>
             <p className="mt-1 text-sm text-slate-500">
-              Preview the settings, then save them together for all new bookings.
+              Editing fares for{" "}
+              <span className="font-bold text-navy">{WEBSITES[websiteId].label}</span>. Preview the
+              settings, then save them together for that website&apos;s new bookings.
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {isLoading && (
+            <span className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-600">
+              Loading...
+            </span>
+          )}
           {saveMessage && (
             <span className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-900">
               {saveMessage}
@@ -188,12 +267,48 @@ export function AdminFareControl() {
           <Button
             type="button"
             onClick={handleMakeDefault}
-            disabled={isSaving || !hasUnsavedChange || Boolean(validationError)}
+            disabled={isSaving || isLoading || !hasUnsavedChange || Boolean(validationError)}
           >
             <Save className="h-4 w-4" aria-hidden="true" />
             {isSaving ? "Saving..." : "Make Default"}
           </Button>
         </div>
+      </div>
+
+      <div className="mt-5 rounded-md border border-slate-200 bg-slate-50 p-3">
+        <p id="fare-website-selector-label" className="text-xs font-bold uppercase text-slate-500">
+          Website
+        </p>
+        <div
+          role="group"
+          aria-labelledby="fare-website-selector-label"
+          className="mt-2 flex flex-wrap gap-2"
+        >
+          {WEBSITE_IDS.map((id) => {
+            const isSelected = id === websiteId;
+
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => handleSelectWebsite(id)}
+                aria-pressed={isSelected}
+                disabled={isSaving}
+                className={`rounded-md border px-3 py-2 text-sm font-bold transition disabled:opacity-60 ${
+                  isSelected
+                    ? "border-navy bg-navy text-white"
+                    : "border-slate-300 bg-white text-slate-700 hover:border-navy"
+                }`}
+              >
+                {WEBSITES[id].label}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-2 text-xs text-slate-500">
+          Each website keeps its own fares. Saving here changes only{" "}
+          {WEBSITES[websiteId].label}.
+        </p>
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-4">
@@ -347,7 +462,8 @@ export function AdminFareControl() {
           <div>
             <h3 className="font-bold text-navy">Airport pickup toll</h3>
             <p className="mt-1 text-sm text-slate-500">
-              Flat toll added once to every ride that picks up from Sydney Airport.
+              Flat toll added once to every ride that picks up from Sydney Airport or Western Sydney
+              Airport.
             </p>
           </div>
           <span className="text-lg font-bold text-navy">

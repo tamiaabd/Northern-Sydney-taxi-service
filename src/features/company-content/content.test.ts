@@ -6,9 +6,12 @@ import {
 
 describe("pricing policy content", () => {
   it("uses the current publication date on every pricing-related policy page", () => {
-    for (const pageKey of ["privacy", "terms", "fare", "payment", "refund"] as const) {
-      expect(defaultCompanyContent.pages[pageKey].updated).toBe("28 August 2026");
+    // Revised for the single-step booking form and the independent-brand statement.
+    for (const pageKey of ["privacy", "terms", "fare", "payment"] as const) {
+      expect(defaultCompanyContent.pages[pageKey].updated).toBe("21 September 2026");
     }
+    // Refund text did not change in that revision.
+    expect(defaultCompanyContent.pages.refund.updated).toBe("28 August 2026");
   });
 
   it("describes a configured surcharge instead of promising that 5% always applies", () => {
@@ -83,8 +86,8 @@ describe("pricing policy content", () => {
     expect(
       normalized.pages.fare.sections.some((section) => section.id === "custom-fare-section"),
     ).toBe(true);
-    expect(normalized.pages.fare.updated).toBe("28 August 2026");
-    expect(normalized.pages.payment.updated).toBe("28 August 2026");
+    expect(normalized.pages.fare.updated).toBe("21 September 2026");
+    expect(normalized.pages.payment.updated).toBe("21 September 2026");
     expect(normalized.pages.refund.updated).toBe("28 August 2026");
   });
 });

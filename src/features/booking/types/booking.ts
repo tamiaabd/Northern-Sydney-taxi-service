@@ -1,3 +1,5 @@
+import type { WebsiteId } from "@/features/websites/websites";
+
 export type BookingType = "now" | "later";
 
 export type PassengerCount = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
@@ -8,7 +10,7 @@ export type LocationKind = "pickup" | "destination";
 
 export type LocationSource = "places" | "map" | "preset" | "manual" | "current";
 
-export type PaymentMethod = "online" | "pay_to_driver" | "cabcharge";
+export type PaymentMethod = "online" | "pay_to_driver" | "pay_card_to_driver" | "cabcharge";
 export type OnlinePaymentType = "stripe_card";
 
 export type CallBookingPaymentType = "cash" | "card" | "cabcharge";
@@ -34,7 +36,12 @@ export type BookingPaymentStatus =
   | "captured"
   | "capture_failed"
   | "payment_failed"
-  | "pay_to_driver";
+  | "pay_to_driver"
+  // Return job of a card-paid return trip: the outbound booking holds the payment.
+  | "paid_with_outbound";
+
+/** Which job of a split return booking a record is; unset for one-way bookings. */
+export type TripLeg = "outbound" | "return";
 
 export type BookingCurrency = "AUD";
 
@@ -61,6 +68,8 @@ export interface FareBreakdown {
   eveningSurchargeCents: number;
   airportPickupTollCents: number;
   finalFareCents: number;
+  oneWayFareCents?: number;
+  tripMultiplier?: 1 | 2;
   rideFareCents?: number;
   estimateLowerCents?: number;
   estimateUpperCents?: number;
@@ -87,6 +96,12 @@ export interface Location {
   source?: LocationSource;
 }
 
+export interface ReturnTripDetails {
+  scheduledAt: string;
+  pickup: Location;
+  destination: Location;
+}
+
 export interface ContactDetails {
   name: string;
   countryIso?: string;
@@ -103,12 +118,23 @@ export interface RouteMetrics {
 }
 
 export interface BookingRequestPayload {
+  submissionFlow?: "quick";
+  /**
+   * Which website the booking was made on. Selects the fare settings and the
+   * Stripe return URL, and labels the booking in the shared admin portal.
+   *
+   * Required so a new submission path cannot forget to tag itself. The server
+   * re-validates it against its own list and never treats it as authorization.
+   */
+  websiteId: WebsiteId;
   analyticsSessionId?: string;
   pickup: Location;
   destination: Location;
   stops: Location[];
   bookingType: BookingType;
   scheduledAt: string | null;
+  isReturn: boolean;
+  returnTrip: ReturnTripDetails | null;
   fixedPrice: boolean;
   paymentMethod: PaymentMethod;
   onlinePaymentType?: OnlinePaymentType | null;
@@ -129,6 +155,10 @@ export interface BookingRequestPayload {
 }
 
 export interface BookingCheckoutResult {
+  submissionFlow?: "quick";
+  contactDetailsSaved?: boolean;
+  contactNotificationPending?: boolean;
+  contactSubmission?: { requestId: string; contact: ContactDetails };
   bookingId: string;
   displayId?: string;
   checkoutUrl?: string;
@@ -176,19 +206,45 @@ export interface BookingPricingPreview {
 }
 
 export interface BookingStatusSnapshot {
+  displayId?: string;
+  websiteId?: WebsiteId;
+  etaMinutes?: number;
+  etaUpdatedAt?: unknown;
+  estimatedArrivalAt?: unknown;
   bookingId: string;
   status: BookingStatus;
   paymentStatus?: BookingPaymentStatus;
   updatedAt?: unknown;
 }
 
-export interface BookingRecord extends BookingRequestPayload {
+// `websiteId` is omitted and redeclared as optional: a new submission must carry
+// one, but records stored before the shared admin rollout have none.
+export interface BookingRecord
+  extends Omit<BookingRequestPayload, "websiteId" | "isReturn" | "returnTrip"> {
+  /**
+   * Use `resolveWebsiteId` rather than reading this directly, so untagged
+   * records are not silently attributed to a website.
+   */
+  websiteId?: WebsiteId;
   id: string;
   displayId?: string;
   bookingSource?: BookingSource;
   isReturn?: boolean;
+  returnTrip?: ReturnTripDetails | null;
+  /** A return trip is dispatched as two linked jobs; see functions/src/return-jobs.ts. */
+  tripLeg?: TripLeg;
+  linkedBookingId?: string;
+  linkedDisplayId?: string;
+  /** This job's one-way fare for the driver; `fare` stays what the customer pays. */
+  jobFareCents?: number;
   callBookingPaymentType?: CallBookingPaymentType;
   routeMetricsStatus?: RouteMetricsStatus;
+  etaMinutes?: number;
+  etaUpdatedAt?: unknown;
+  etaUpdateRequestId?: string;
+  etaEmailStatus?: "sent" | "pending" | "not_available" | "not_requested";
+  estimatedArrivalAt?: unknown;
+  contactDetailsSaved?: boolean;
   riderPhone?: string;
   riderAssignedAt?: unknown;
   riderAssignedByUid?: string;
@@ -198,6 +254,11 @@ export interface BookingRecord extends BookingRequestPayload {
   taxiNumberUpdatedByUid?: string;
   taxiUpdateRequestId?: string;
   taxiUpdateEmailRequestId?: string;
+  /** The latest customer email and its result. */
+  lastCustomerEmail?: LastCustomerEmail;
+  /** Set when an admin replaces the original quote; `fare` is then the agreed price. */
+  fareEditedAt?: unknown;
+  lastEditedAt?: unknown;
   status: BookingStatus;
   paymentStatus?: BookingPaymentStatus;
   fare: number;
@@ -234,11 +295,63 @@ export interface BookingRecord extends BookingRequestPayload {
   updatedAt: unknown;
 }
 
+export interface LastCustomerEmail {
+  kind: string;
+  subject: string;
+  to: string;
+  status: "sent" | "failed";
+  at?: unknown;
+}
+
+/** What happened to the optional customer email of an admin action. */
+export type EmailNotification = "sent" | "failed" | "no_email" | "not_requested";
+
+export interface BookingRecipientChannels {
+  email: boolean;
+  sms: boolean;
+}
+
+export interface BookingRecipient {
+  id: string;
+  name: string;
+  email: string | null;
+  phoneE164: string | null;
+  channels: BookingRecipientChannels;
+  websiteIds: WebsiteId[];
+  active: boolean;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+  createdByUid?: string;
+  updatedByUid?: string;
+}
+
+export interface BookingRecipientInput {
+  name: string;
+  email: string;
+  phone: string;
+  channels: BookingRecipientChannels;
+  websiteIds: WebsiteId[];
+  active: boolean;
+}
+
+export interface BookingRecipientMutationResult {
+  recipientId: string;
+}
+
+export interface UpdateBookingRecipientPayload extends BookingRecipientInput {
+  recipientId: string;
+}
+
+export interface DeleteBookingRecipientPayload {
+  recipientId: string;
+}
+
 export interface BookingStatusUpdateResult {
   bookingId: string;
   status: BookingStatus;
   paymentStatus: BookingPaymentStatus;
-  smsNotification?: "queued" | "already_exists" | "skipped_invalid_phone";
+  smsNotification?: "queued" | "already_exists" | "skipped_invalid_phone" | "not_requested";
+  emailNotification?: EmailNotification;
 }
 
 export interface AssignBookingRiderPayload {
@@ -258,6 +371,8 @@ export interface UpdateBookingTaxiPayload {
   bookingId: string;
   taxiNumber: string;
   requestId: string;
+  sendSms: boolean;
+  sendEmail: boolean;
 }
 
 export interface UpdateBookingTaxiResult {
@@ -269,8 +384,41 @@ export interface UpdateBookingTaxiResult {
     | "email_sent"
     | "email_already_exists"
     | "no_recipient"
+    | "no_notification"
     | "unchanged";
   jobId?: string;
+  emailNotification?: EmailNotification;
+}
+
+export type BookingEditChannelStatus = "queued" | "not_requested" | "not_available";
+
+export interface UpdateBookingDetailsPayload {
+  bookingId: string;
+  requestId: string;
+  contact: { name: string; phone: string; email: string };
+  pickup: Location;
+  destination: Location;
+  stops: Location[];
+  bookingType: BookingType;
+  scheduledAt: string | null;
+  vehicle: string;
+  passengerCount: PassengerCount;
+  luggage: LuggageCount;
+  babySeat: boolean;
+  notes: string;
+  callBookingPaymentType: CallBookingPaymentType | null;
+  fareCents: number;
+  routeDistanceKm: number | null;
+  routeDurationText: string | null;
+  notify: { sms: boolean; email: boolean; rider: boolean };
+}
+
+export interface UpdateBookingDetailsResult {
+  bookingId: string;
+  changed: string[];
+  smsNotification: BookingEditChannelStatus;
+  riderSmsNotification: BookingEditChannelStatus;
+  emailNotification: EmailNotification;
 }
 
 export interface BookingCancelResult {
@@ -285,4 +433,12 @@ export interface RefundBookingPaymentResult {
   grossRefundCents: number;
   stripeRefundId: string;
   status: string;
+}
+
+export interface TrackingUpdateResult {
+  bookingId: string;
+  contactDetailsSaved?: boolean;
+  estimatedArrivalAtMs: number | null;
+  emailStatus: "sent" | "pending" | "not_available" | "not_requested";
+  smsStatus: "queued" | "not_available" | "not_requested";
 }

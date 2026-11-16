@@ -1,0 +1,98 @@
+{
+  "release": "21d840bcfc406dd9",
+  "verifiedAtUtc": "2026-11-09T18:49:32.228252+00:00",
+  "site": "https://northernsilvertaxisydney.com.au",
+  "pageResults": [
+    {
+      "path": "/",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "eb9a8ff8d38233257b6abe86cf867e749f2512b4d71e9a39551e45205843a32d"
+    },
+    {
+      "path": "/book",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "9b044231b583d7abbccfad6195920fb35adfcd43b5d37d1b87331844fc4ef928"
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "deb73a71461c06fe829cfb09fd0d14d45b82b520aebff2ec4b207e6dc108b95a"
+    },
+    {
+      "path": "/services/airport-taxi-sydney",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "d8f1c83aa9912b10afddb2b0b8b1757a60486f77cfb8bef91b6fa642d4c740f4"
+    },
+    {
+      "path": "/hotels",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "e3c64889f5aa5c23a06a728eb8c362ca8d6c42ec6f3f216e8b21761af86bd704"
+    },
+    {
+      "path": "/hotels/four-seasons-hotel-sydney",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "eee3721b570cdf5ec8f906abba74e39bef010b4fa583570f4b160dbb9143d456"
+    },
+    {
+      "path": "/locations/parramatta-western-sydney",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "687f281261b6e20b05db3a63f53cfbb34200279bf5b0c2feb792cdbcc193b4be"
+    },
+    {
+      "path": "/about-us",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "499533ba2de6280599bc96d0ff9e52fdd718790230f7210388137d8032e389d8"
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "6cd626f3658be22b5b1fa833bb15aa296cf48d568e540c91a3c92e27d07ed46e"
+    },
+    {
+      "path": "/admin/bookings",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "044577d09906f1c56a6ed75635d9509a8a8cf49cce0d5d1e53d02579805eb60e"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "43517c35f91826be33c3f9ba420dbabf24543235285812e50f1e9efea12a42b9"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "07f6953a21e60a79c10ed7d719fa4506267b0106b569a16c339754b3d2a7517c"
+    },
+    {
+      "path": "/_next/static/css/efc99a137c0adde3.css",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "9f70c52f31ac868d7c99b23f2525fb9035f693531ae5b61ec2a762c204f8b053"
+    },
+    {
+      "path": "/_next/static/chunks/webpack-2f7db629c17aa98b.js",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "2130610a898ad4c1d61428058c817ad9e6e5c3321df0394f11865793dcf682aa"
+    },
+    {
+      "path": "/_next/static/chunks/4bd1b696-c2f6e0877b6c10aa.js",
+      "status": 200,
+      "matchesBuiltFile": true,
+      "sha256": "c44812d818aed0a5034941164dcad78b5bb7d8a00daed7a33efe3ebc6ccfb492"
+    }
+  ],
+  "firebaseDefaultDomainMatches": true
+}

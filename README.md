@@ -110,7 +110,7 @@ Create a Stripe webhook endpoint pointing to the deployed `stripeWebhook` functi
 
 ## Resend Email Setup
 
-Cloud Functions sends an admin notification email immediately after a booking is saved. The Resend API key stays server-side in Firebase Functions secrets.
+Cloud Functions sends admin notifications immediately after a website booking is saved. The Resend API key stays server-side in Firebase Functions secrets.
 
 Set the Cloud Functions secret:
 
@@ -118,7 +118,7 @@ Set the Cloud Functions secret:
 firebase functions:secrets:set RESEND_API_KEY
 ```
 
-Verify `northernsilvertaxisydney.com.au` in Resend before production sending. By default, booking emails are sent from `Northern Silver Taxi Sydney <book@northernsilvertaxisydney.com.au>` to `silvercabsydney6@gmail.com`.
+Verify `northernsilvertaxisydney.com.au` in Resend before production sending. By default, Northern booking emails are sent from `Northern Silver Taxi Sydney <book@northernsilvertaxisydney.com.au>` to `silvercabsydney6@gmail.com`; Silver Cab uses its configured booking address.
 
 Override the defaults with Cloud Functions runtime parameters if needed:
 
@@ -135,11 +135,14 @@ npm install
 npm run build
 ```
 
-Deploy Firestore rules, Functions, and Hosting:
+Deploy Firestore rules, Functions, and Hosting in that order:
 
 ```powershell
+firebase deploy --only firestore:rules
+npm --prefix functions run build
+firebase deploy --only functions
 npm run build
-firebase deploy
+firebase deploy --only hosting
 ```
 
 ## Admin Access
@@ -148,6 +151,22 @@ firebase deploy
 2. Copy that user's UID.
 3. In Firestore, create `admins/{uid}` with any simple field, for example `{ "role": "admin" }`.
 4. Open `/admin` and sign in with that email/password.
+
+### Multiple booking recipients
+
+Open `/admin/bookings` and select the **Recipients** tab to add, edit, pause, or delete internal notification recipients. Each recipient can subscribe to Northern Silver Taxi, Silver Cab Sydney, or both, using email, SMS, or both channels. A maximum of 25 recipients can be active at once.
+
+Only website bookings trigger these notifications, and online bookings trigger them only once Stripe authorizes the payment. Email recipients receive the full booking email individually, while SMS recipients receive a concise booking summary and admin link through the connected Android SMS gateway. If a brand has no matching active email recipient, or every recipient email fails, the existing brand email above is used. Recipient contact details are readable only by allowlisted admins, and every change is validated by an authenticated Cloud Function.
+
+## Customer Emails From the Admin
+
+Admin actions send the customer nothing unless the admin chooses to. Status changes, taxi numbers, arrival updates, refunds and new call bookings each show a popup with **SMS** and **Email** tick boxes, both unticked. Leaving both unticked does the action without a message, and **Cancel** does nothing. An email uses the same text as its SMS. The popup is skipped when the booking has no valid phone number or email address. Customer cancellations and refunds made directly in Stripe have no admin to ask, so they send both automatically. Assigning a rider always sends the rider their job SMS.
+
+Open bookings have an **Edit** button beside **Copy**. Before saving, the admin chooses whether to send the update by customer SMS, customer email and rider SMS; all three start unticked. Card-paid fares are locked, because a Stripe authorization cannot be raised. Each save is recorded in the `edits` subcollection of the booking.
+
+**SMS history** appears on both **Messages** and **Call bookings** and lists the latest 80 SMS of every status, including those still waiting for the Android gateway. The **New SMS** button on those pages opens a popup for typing one SMS to any number. A number with no country code is read as Australian. The popup shows the SMS status live, and the send counts toward the limit of 60 manual SMS per hour for each admin.
+
+The booking details show the latest customer email and its result. A failed email can be sent again with **Retry email**.
 
 Bookings are stored in `bookings/{bookingId}` with status `payment_pending` until Stripe authorizes the card, then `pending`. Admins update status through a Cloud Function so `completed` captures payment and `rejected`/`cancelled` release uncaptured authorizations.
 

@@ -1,14 +1,13 @@
-2026/08/24-17:47:37.994 7618 Reusing MANIFEST D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/MANIFEST-000001
-2026/08/24-17:47:37.995 7618 Recovering log #225
-2026/08/24-17:47:38.095 7618 Reusing old log D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/000225.log 
-2026/08/24-17:47:38.096 7618 Delete type=2 #224
-2026/08/24-17:47:38.385 6a54 Level-0 table #230: started
-2026/08/24-17:47:38.457 6a54 Level-0 table #230: 7350 bytes OK
-2026/08/24-17:47:38.540 6a54 Delete type=0 #225
-2026/08/24-17:47:38.541 6a54 Manual compaction at level-0 from '\x00S\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00T\x00\x00\x00' @ 0 : 0; will stop at '\x00S\x00\x00\x05' @ 2167 : 1
-2026/08/24-17:47:38.544 6a54 Compacting 1@0 + 1@1 files
-2026/08/24-17:47:38.648 6a54 Generated table #231@0: 148 keys, 4133 bytes
-2026/08/24-17:47:38.649 6a54 Compacted 1@0 + 1@1 files => 4133 bytes
-2026/08/24-17:47:38.719 6a54 compacted to: files[ 0 1 1 0 0 0 0 ]
-2026/08/24-17:47:38.720 6a54 Delete type=2 #230
-2026/08/24-17:47:38.720 6a54 Manual compaction at level-0 from '\x00S\x00\x00\x05' @ 2167 : 1 .. '\x00T\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/09/24-03:49:09.274 5408 Reusing MANIFEST D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/MANIFEST-000001
+2026/09/24-03:49:09.276 5408 Recovering log #270
+2026/09/24-03:49:09.276 5408 Reusing old log D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/000270.log 
+2026/09/24-03:49:09.836 9ce8 Level-0 table #274: started
+2026/09/24-03:49:09.932 9ce8 Level-0 table #274: 1494 bytes OK
+2026/09/24-03:49:10.004 9ce8 Delete type=0 #270
+2026/09/24-03:49:10.005 5408 Manual compaction at level-0 from '\x00`\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00a\x00\x00\x00' @ 0 : 0; will stop at '\x00`\x00\x00\x05' @ 2511 : 1
+2026/09/24-03:49:10.005 5408 Compacting 1@0 + 1@1 files
+2026/09/24-03:49:10.076 5408 Generated table #275@0: 18 keys, 1056 bytes
+2026/09/24-03:49:10.076 5408 Compacted 1@0 + 1@1 files => 1056 bytes
+2026/09/24-03:49:10.159 5408 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/09/24-03:49:10.159 5408 Delete type=2 #274
+2026/09/24-03:49:10.160 5408 Manual compaction at level-0 from '\x00`\x00\x00\x05' @ 2511 : 1 .. '\x00a\x00\x00\x00' @ 0 : 0; will stop at (end)

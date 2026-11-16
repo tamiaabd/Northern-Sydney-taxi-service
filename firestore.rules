@@ -29,10 +29,31 @@ service cloud.firestore {
       allow create, update, delete: if false;
     }
 
+    // Internal notification recipients contain private contact details. Admins
+    // may view the list, while all mutations go through validated callables.
+    match /bookingRecipients/{recipientId} {
+      allow read: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
     match /bookingStatuses/{bookingId} {
       allow get: if true;
       allow list: if false;
       allow create, update, delete: if false;
+    }
+
+    // Customer contact enquiries from both websites. Only admins read the shared
+    // inbox, and every write goes through the validated submitContactMessage /
+    // updateMessageState callables so a visitor cannot store arbitrary fields,
+    // mark its own message read, or edit anyone else's enquiry.
+    match /messages/{messageId} {
+      allow read: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Per-IP submission counters. Backend-only; readable by nobody.
+    match /contactRateLimits/{limitId} {
+      allow read, write: if false;
     }
 
     match /websiteContent/{contentId} {

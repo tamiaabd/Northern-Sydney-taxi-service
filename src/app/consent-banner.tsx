@@ -44,7 +44,7 @@ export function ConsentBanner() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="measurement-consent-title"
-      className="fixed inset-x-0 bottom-0 z-[100] border-t border-slate-200 bg-white/98 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(15,23,42,0.12)] backdrop-blur sm:px-6"
+      className="consent-panel fixed inset-x-0 bottom-0 z-[100] border-t border-slate-200 bg-white/[0.98] px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(15,23,42,0.12)] backdrop-blur sm:px-6"
     >
       <div className="mx-auto max-w-4xl">
         <h2 id="measurement-consent-title" className="font-bold text-navy">

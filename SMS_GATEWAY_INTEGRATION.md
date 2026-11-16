@@ -8,7 +8,7 @@ Use the Firebase Functions region `us-central1` (or the value of `NEXT_PUBLIC_FI
 
 | Function | Request | Result / use |
 | --- | --- | --- |
-| `claimNextSmsJob` | `{}` | Returns `{ job: null }` or `{ job: { id, phone, message, type, bookingId } }`. Call every 10-20 seconds while gateway mode is active. |
+| `claimNextSmsJob` | `{}` | Returns `{ job: null }` or `{ job: { id, phone, message, type, bookingId } }`. Poll immediately on start; after empty responses back off 15, 30, then 60 seconds, capped at 60. Reset after receiving work. |
 | `reportSmsJob` | `{ jobId, status: "sent" }` | Call after Android reports the SMS was sent to the carrier. |
 | `reportSmsJob` | `{ jobId, status: "failed", errorMessage }` | Call if Android cannot send the SMS. |
 
@@ -35,4 +35,4 @@ npm run build
 firebase deploy --only functions,firestore:rules,firestore:indexes,hosting
 ```
 
-After deployment, log in on the Android phone with the same admin email/password, grant SMS permission, enable Gateway mode, and submit a manual SMS from `/admin` → **SMS**.
+After deployment, log in on the Android phone with the same admin email/password, grant SMS permission, enable Gateway mode, and submit a manual SMS from `/admin` â†’ **SMS**.

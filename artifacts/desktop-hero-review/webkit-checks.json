@@ -1,0 +1,34 @@
+[
+  {
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 669.875,
+    "imageHeight": 187.5,
+    "alignment": "center",
+    "imageLoaded": true
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "height": 584.59375,
+    "imageHeight": 584.59375,
+    "alignment": "right",
+    "imageLoaded": true
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 560,
+    "imageHeight": 560,
+    "alignment": "right",
+    "imageLoaded": true
+  },
+  {
+    "width": 1920,
+    "scrollWidth": 1920,
+    "height": 560,
+    "imageHeight": 560,
+    "alignment": "right",
+    "imageLoaded": true
+  }
+]

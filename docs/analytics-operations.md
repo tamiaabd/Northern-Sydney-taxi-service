@@ -1,3 +1,5 @@
+> Cost-control update: separate heartbeat, canary, attribution retry, reconciliation and cleanup triggers are replaced by one `analyticsMaintenance` scheduler. See [firebase-cost-controls.md](firebase-cost-controls.md). Monitor the consolidated function and existing health timestamps; do not redeploy retired scheduler exports.
+
 # Admin analytics operations
 
 This release adds consent-aware first-party analytics without changing Stripe Checkout or the existing booking, dispatch, and fare workflows. It does not deploy anything, enable App Check, change production admin records, or run a write backfill.

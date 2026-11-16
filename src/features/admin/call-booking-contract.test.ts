@@ -29,7 +29,8 @@ describe("call booking callable contract", () => {
     expect(callable).toContain("batch.set(bookingRef");
     expect(callable).toContain("batch.set(smsRef");
     expect(callable).toContain("await batch.commit()");
-    expect(callable).not.toContain("trySendAdminBookingEmail");
+    expect(callable).toContain("payload.sendEmail");
+    expect(callable).not.toContain("tryNotifyBookingRecipients");
     expect(callable).not.toContain("addInitialOperationalEventsToBatch");
   });
 
@@ -48,6 +49,7 @@ describe("call booking callable contract", () => {
       "callBookingPaymentType,",
       "vehicle,",
       "isReturn,",
+      "returnTrip:",
       "fareCents,",
       "routeDistanceKm: routeMetrics.distanceKm",
       "routeDurationText: routeMetrics.durationText",
@@ -182,13 +184,46 @@ describe("call booking callable contract", () => {
 
     expect(taxiMessage).toContain("Your Taxi no is ${taxiNumber}.");
     expect(taxiCallable).toContain("getBookingSmsPhone(booking)");
-    expect(taxiCallable).toContain('booking.bookingSource !== "call_booking"');
     expect(taxiCallable).toContain("getValidBookingEmail(booking)");
-    expect(taxiCallable).toContain('delivery: "no_recipient"');
+    expect(taxiCallable).toContain("payload.sendEmail ? customerEmail : null");
+    expect(taxiCallable).toContain('"no_recipient"');
     expect(taxiCallable).toContain('delivery: "email_pending"');
     expect(taxiCallable).toContain('delivery: "email_sent"');
     expect(taxiCallable).toContain("taxiUpdateRequestId");
     expect(taxiCallable).toContain("requestId: payload.requestId");
+  });
+
+  it("offers Edit beside both Copy buttons, only for bookings that can change", async () => {
+    const source = await readFile(dashboardSourceUrl, "utf8");
+
+    expect(source.match(/canEditBooking\(/g)).toHaveLength(2);
+    expect(source.match(/handleEditClick\(/g)).toHaveLength(3);
+    expect(source.indexOf("canEditBooking(booking)")).toBeGreaterThan(source.indexOf("handleCopyClick(booking)"));
+    expect(source.indexOf("canEditBooking(selectedBooking)")).toBeGreaterThan(
+      source.indexOf("handleCopyClick(selectedBooking)"),
+    );
+  });
+
+  it("asks what to send on every customer-facing admin action", async () => {
+    const [dashboard, smsPanel, arrivalForm] = await Promise.all([
+      readFile(dashboardSourceUrl, "utf8"),
+      readFile(smsPanelSourceUrl, "utf8"),
+      readFile(new URL("./components/admin-arrival-form.tsx", import.meta.url), "utf8"),
+    ]);
+
+    expect(dashboard.match(/await askNotificationChoice\(/g)).toHaveLength(3);
+    for (const handler of ["handleStatusUpdate", "handleTaxiUpdate", "handleRefundPayment"]) {
+      const start = dashboard.indexOf(`async function ${handler}`);
+      expect(dashboard.slice(start, dashboard.indexOf("\n  }\n", start))).toContain("askNotificationChoice");
+    }
+    expect(smsPanel).toContain("await askNotificationChoice(");
+    expect(arrivalForm).toContain("await askNotificationChoice(");
+
+    const riderHandler = dashboard.slice(
+      dashboard.indexOf("async function handleAssignRider"),
+      dashboard.indexOf("async function handleTaxiUpdate"),
+    );
+    expect(riderHandler).not.toContain("askNotificationChoice");
   });
 
   it("renders backward-compatible call-booking and unavailable-route labels", async () => {

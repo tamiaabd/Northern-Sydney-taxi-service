@@ -28,8 +28,10 @@ import {
   calculateFareEstimateRange,
 } from "../../../../functions/src/fare-pricing";
 import { deriveAirportDirection } from "@/features/booking/lib/airport-fare";
+import type { AirportId } from "@/features/booking/lib/locations";
 import {
   getPersistedCountry,
+  isIncompleteAustralianNumber,
   normalizeContactPhone,
 } from "@/features/booking/lib/phone-number";
 
@@ -74,9 +76,11 @@ const ELEVEN_SEATER_VEHICLE_NAME = "11 seater";
 const LEGACY_WHEELCHAIR_VEHICLE_NAME = "Wheel chair";
 const LEGACY_ELEVEN_SEATER_NAME = "11 seeter";
 const LEGACY_STANDARD_VEHICLE_NAME = "Standard";
-const FINAL_STEP = 3;
+// The booking form is a single step; kept as a constant so step clamping stays explicit.
+const FINAL_STEP = 1;
 export const ONLINE_AUTHORIZATION_MAX_MS = 6 * 24 * 60 * 60 * 1000;
 const DEFAULT_SCHEDULE_BUFFER_MS = 5 * 60 * 1000;
+const MAX_BOOKING_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
 // Pickup + up to this many destinations (final + intermediate stops) per trip.
 export const MAX_DESTINATIONS_TOTAL = 5;
 const DEFAULT_PASSENGER_COUNT: PassengerCount = 1;
@@ -200,6 +204,7 @@ interface FareCalculationInput {
   fareConfig: FareConfig;
   bookingType: BookingType;
   scheduledAt: string;
+  isReturn?: boolean;
   airportTerminalId: string | null;
 }
 
@@ -216,6 +221,7 @@ export function calculateFareBreakdown({
   fareConfig,
   bookingType,
   scheduledAt,
+  isReturn = false,
   airportTerminalId,
 }: FareCalculationInput): FareBreakdown | null {
   // Luggage is a pricing input reserved by the existing booking model, but it
@@ -245,11 +251,24 @@ export function calculateFareBreakdown({
     },
     fareConfig,
   );
-  const estimate = calculateFareEstimateRange(calculated.finalFareCents);
+  const tripMultiplier = isReturn ? 2 : 1;
+  const oneWayFareCents = calculated.finalFareCents;
+  const tripFare = {
+    ...calculated,
+    calculatedFareCents: calculated.calculatedFareCents * tripMultiplier,
+    applicableMinimumFareCents: calculated.applicableMinimumFareCents * tripMultiplier,
+    minimumAdjustmentCents: calculated.minimumAdjustmentCents * tripMultiplier,
+    eveningSurchargeCents: calculated.eveningSurchargeCents * tripMultiplier,
+    airportPickupTollCents: calculated.airportPickupTollCents * tripMultiplier,
+    finalFareCents: oneWayFareCents * tripMultiplier,
+  };
+  const estimate = calculateFareEstimateRange(tripFare.finalFareCents);
 
   return {
-    ...calculated,
-    rideFareCents: calculated.finalFareCents,
+    ...tripFare,
+    oneWayFareCents,
+    tripMultiplier,
+    rideFareCents: tripFare.finalFareCents,
     ...estimate,
     airportDirection,
     airportTerminalId: airportDirection ? airportTerminalId : null,
@@ -278,6 +297,11 @@ interface BookingState {
   stops: StopSlot[];
   bookingType: BookingType;
   scheduledAt: string;
+  isReturn: boolean;
+  returnScheduledAt: string;
+  returnPickup: Location | null;
+  returnDestination: Location | null;
+  returnRouteCustomized: boolean;
   fixedPrice: boolean;
   paymentMethod: PaymentMethod;
   fare: number;
@@ -297,11 +321,14 @@ interface BookingState {
   submittedBooking: BookingCheckoutResult | null;
   airportMode: boolean;
   airportDirection: AirportDirection;
+  airportId: AirportId;
   airportTerminalId: string | null;
   flightNumber: string;
+  stepAdvanceAttempt: number;
   setStep: (step: number) => void;
   nextStep: () => void;
   previousStep: () => void;
+  bumpStepAdvanceAttempt: () => void;
   setPickup: (location: Location | null) => void;
   setDestination: (location: Location | null) => void;
   addDestination: () => void;
@@ -309,8 +336,14 @@ interface BookingState {
   removeStop: (key: string) => void;
   setBookingType: (bookingType: BookingType) => void;
   setScheduledAt: (scheduledAt: string) => void;
+  setIsReturn: (isReturn: boolean) => void;
+  setReturnScheduledAt: (scheduledAt: string) => void;
+  setReturnPickup: (location: Location | null) => void;
+  setReturnDestination: (location: Location | null) => void;
+  resetReturnRoute: () => void;
   setAirportMode: (airportMode: boolean) => void;
   setAirportDirection: (airportDirection: AirportDirection) => void;
+  setAirportId: (airportId: AirportId) => void;
   setAirportTerminalId: (airportTerminalId: string | null) => void;
   setFlightNumber: (flightNumber: string) => void;
   setFixedPrice: (fixedPrice: boolean) => void;
@@ -336,6 +369,8 @@ interface BookingState {
     paymentStatus?: BookingPaymentStatus,
   ) => void;
   clearSubmittedBooking: () => void;
+  /** Resets the trip form but keeps `submittedBooking` for the confirmation page. */
+  clearBookingForm: () => void;
   resetBooking: () => void;
 }
 
@@ -356,6 +391,7 @@ function calculateFareForState(
     fareConfig: state.fareConfig,
     bookingType: state.bookingType,
     scheduledAt: state.scheduledAt,
+    isReturn: state.isReturn,
     airportTerminalId: state.airportTerminalId,
     ...overrides,
   });
@@ -378,6 +414,29 @@ export function isOnlinePaymentAvailable(
   );
 }
 
+export function isTripOnlinePaymentAvailable(
+  bookingType: BookingType,
+  scheduledAt: string,
+  isReturn: boolean,
+  returnScheduledAt: string,
+  now = Date.now(),
+) {
+  if (!isOnlinePaymentAvailable(bookingType, scheduledAt, now)) {
+    return false;
+  }
+
+  if (!isReturn) {
+    return true;
+  }
+
+  const returnTime = parseSydneyDateTimeLocal(returnScheduledAt);
+  return Boolean(
+    returnTime &&
+      returnTime.getTime() >= now &&
+      returnTime.getTime() <= now + ONLINE_AUTHORIZATION_MAX_MS,
+  );
+}
+
 type BookingValidationState = Pick<
   BookingState,
   | "airportMode"
@@ -386,12 +445,15 @@ type BookingValidationState = Pick<
   | "bookingType"
   | "contact"
   | "destination"
-  | "flightNumber"
   | "legalAccepted"
   | "pickup"
   | "paymentMethod"
   | "routeDistanceKm"
   | "scheduledAt"
+  | "isReturn"
+  | "returnScheduledAt"
+  | "returnPickup"
+  | "returnDestination"
   | "step"
   | "stops"
 >;
@@ -404,6 +466,11 @@ type BookingSnapshot = Pick<
   | "stops"
   | "bookingType"
   | "scheduledAt"
+  | "isReturn"
+  | "returnScheduledAt"
+  | "returnPickup"
+  | "returnDestination"
+  | "returnRouteCustomized"
   | "fixedPrice"
   | "paymentMethod"
   | "fare"
@@ -429,6 +496,11 @@ const initialState: BookingSnapshot = {
   stops: [],
   bookingType: "now" as BookingType,
   scheduledAt: "",
+  isReturn: false,
+  returnScheduledAt: "",
+  returnPickup: null,
+  returnDestination: null,
+  returnRouteCustomized: false,
   fixedPrice: true,
   paymentMethod: "pay_to_driver",
   fare: 0,
@@ -454,14 +526,19 @@ export const useBookingStore = create<BookingState>()(
       fareConfig: DEFAULT_FARE_CONFIG,
       airportMode: false,
       airportDirection: "pickup" as AirportDirection,
+      airportId: "sydney" as AirportId,
       airportTerminalId: null,
       flightNumber: "",
+      stepAdvanceAttempt: 0,
       setStep: (step) => set({ step: Math.min(FINAL_STEP, Math.max(1, step)) }),
       nextStep: () => set((state) => ({ step: Math.min(FINAL_STEP, state.step + 1) })),
       previousStep: () => set((state) => ({ step: Math.max(1, state.step - 1) })),
+      bumpStepAdvanceAttempt: () =>
+        set((state) => ({ stepAdvanceAttempt: state.stepAdvanceAttempt + 1 })),
       setPickup: (pickup) =>
         set((state) => ({
           pickup,
+          ...(state.isReturn && !state.returnRouteCustomized ? { returnDestination: pickup } : {}),
           routeDistanceKm: null,
           routeDistanceMeters: null,
           routeDurationText: null,
@@ -470,6 +547,7 @@ export const useBookingStore = create<BookingState>()(
       setDestination: (destination) =>
         set((state) => ({
           destination,
+          ...(state.isReturn && !state.returnRouteCustomized ? { returnPickup: destination } : {}),
           routeDistanceKm: null,
           routeDistanceMeters: null,
           routeDurationText: null,
@@ -486,6 +564,7 @@ export const useBookingStore = create<BookingState>()(
           return {
             stops: [...state.stops, { key: newStopKey(), location: state.destination }],
             destination: null,
+            ...(state.isReturn && !state.returnRouteCustomized ? { returnPickup: null } : {}),
             routeDistanceKm: null,
             routeDistanceMeters: null,
             routeDurationText: null,
@@ -540,6 +619,26 @@ export const useBookingStore = create<BookingState>()(
           scheduledAt,
           fare: calculateFareForState(state, { scheduledAt }),
         })),
+      setIsReturn: (isReturn) =>
+        set((state) => ({
+          isReturn,
+          returnScheduledAt: isReturn ? state.returnScheduledAt : "",
+          returnPickup: isReturn ? state.destination : null,
+          returnDestination: isReturn ? state.pickup : null,
+          returnRouteCustomized: false,
+          fare: calculateFareForState(state, { isReturn }),
+        })),
+      setReturnScheduledAt: (returnScheduledAt) => set({ returnScheduledAt }),
+      setReturnPickup: (returnPickup) =>
+        set({ returnPickup, returnRouteCustomized: true }),
+      setReturnDestination: (returnDestination) =>
+        set({ returnDestination, returnRouteCustomized: true }),
+      resetReturnRoute: () =>
+        set((state) => ({
+          returnPickup: state.destination,
+          returnDestination: state.pickup,
+          returnRouteCustomized: false,
+        })),
       setAirportMode: (airportMode) =>
         set((state) => ({
           airportMode,
@@ -550,6 +649,7 @@ export const useBookingStore = create<BookingState>()(
           airportDirection,
           fare: calculateFareForState(state),
         })),
+      setAirportId: (airportId) => set({ airportId }),
       setAirportTerminalId: (airportTerminalId) =>
         set((state) => ({
           airportTerminalId,
@@ -667,6 +767,19 @@ export const useBookingStore = create<BookingState>()(
             : null,
         })),
       clearSubmittedBooking: () => set({ submittedBooking: null }),
+      clearBookingForm: () =>
+        set((state) => ({
+          ...initialState,
+          contact: { ...DEFAULT_CONTACT },
+          submittedBooking: state.submittedBooking,
+          fareConfig: state.fareConfig,
+          airportMode: false,
+          airportDirection: "pickup",
+          airportId: "sydney",
+          airportTerminalId: null,
+          flightNumber: "",
+          stepAdvanceAttempt: 0,
+        })),
       resetBooking: () =>
         set((state) => ({
           ...initialState,
@@ -674,21 +787,31 @@ export const useBookingStore = create<BookingState>()(
           fareConfig: state.fareConfig,
           airportMode: false,
           airportDirection: "pickup",
+          airportId: "sydney",
           airportTerminalId: null,
           flightNumber: "",
+          stepAdvanceAttempt: 0,
         })),
     }),
     {
       name: "silver-taxi-sydney-booking-state",
-      version: 20,
+      version: 24,
       migrate: (persistedState) => {
         const state = persistedState as Partial<BookingSnapshot> | undefined;
         const contact = state?.contact as Partial<ContactDetails> | undefined;
         const submittedBooking = state?.submittedBooking as BookingCheckoutResult | undefined;
         const pickup = state?.pickup ?? null;
         const destination = state?.destination ?? null;
+        const isReturn = state?.isReturn === true;
+        const returnRouteCustomized = isReturn && state?.returnRouteCustomized === true;
+        const returnPickup = isReturn
+          ? (returnRouteCustomized ? state?.returnPickup ?? null : destination)
+          : null;
+        const returnDestination = isReturn
+          ? (returnRouteCustomized ? state?.returnDestination ?? null : pickup)
+          : null;
         const stops = Array.isArray(state?.stops) ? state.stops.filter(isValidStopSlot) : [];
-        const fixedPrice = state?.fixedPrice ?? initialState.fixedPrice;
+        const fixedPrice = true;
         const routeDistanceKm = state?.routeDistanceKm ?? null;
         const routeDistanceMeters = state?.routeDistanceMeters ?? (
           routeDistanceKm === null ? null : Math.round(routeDistanceKm * 1_000)
@@ -740,6 +863,11 @@ export const useBookingStore = create<BookingState>()(
           stops,
           bookingType: state?.bookingType ?? initialState.bookingType,
           scheduledAt: state?.scheduledAt ?? "",
+          isReturn,
+          returnScheduledAt: isReturn ? state?.returnScheduledAt ?? "" : "",
+          returnPickup,
+          returnDestination,
+          returnRouteCustomized,
           fixedPrice,
           paymentMethod,
           fare: calculateFare({
@@ -755,6 +883,7 @@ export const useBookingStore = create<BookingState>()(
             fareConfig: DEFAULT_FARE_CONFIG,
             bookingType: state?.bookingType ?? initialState.bookingType,
             scheduledAt: state?.scheduledAt ?? "",
+            isReturn,
             airportTerminalId: null,
           }),
           fareConfig: DEFAULT_FARE_CONFIG,
@@ -768,15 +897,16 @@ export const useBookingStore = create<BookingState>()(
           bookFullVehicle: false,
           babySeat,
           contact: migratedContact,
-          notes: state?.notes ?? "",
-          legalAccepted: state?.legalAccepted ?? false,
+          notes: "",
+          legalAccepted: false,
           submittedBooking: submittedBooking?.bookingId
             ? {
                 ...submittedBooking,
                 paymentMethod: submittedBooking.paymentMethod ?? paymentMethod,
               }
             : null,
-          step: Math.min(FINAL_STEP, Math.max(1, Number(state?.step) || 1)),
+          // The form used to have two steps; every stored step now lands on the only one.
+          step: 1,
         };
       },
       partialize: (state) => {
@@ -787,6 +917,11 @@ export const useBookingStore = create<BookingState>()(
           stops,
           bookingType,
           scheduledAt,
+          isReturn,
+          returnScheduledAt,
+          returnPickup,
+          returnDestination,
+          returnRouteCustomized,
           fixedPrice,
           paymentMethod,
           fare,
@@ -812,6 +947,11 @@ export const useBookingStore = create<BookingState>()(
           stops,
           bookingType,
           scheduledAt,
+          isReturn,
+          returnScheduledAt,
+          returnPickup,
+          returnDestination,
+          returnRouteCustomized,
           fixedPrice,
           paymentMethod,
           fare,
@@ -834,86 +974,25 @@ export const useBookingStore = create<BookingState>()(
   ),
 );
 
-export function getStepValidity(state: BookingValidationState, step = state.step) {
-  return getStepIssues(state, step).length === 0;
+export function getStepValidity(state: BookingValidationState) {
+  return getStepIssues(state).length === 0;
 }
 
-export function getStepIssues(state: BookingValidationState, step = state.step) {
+export function getStepIssues(state: BookingValidationState) {
   const hasLocations = Boolean(state.pickup && state.destination);
   const hasEmptyStop = state.stops.some((slot) => slot.location === null);
   const hasRoute = hasLocations && !hasEmptyStop && state.routeDistanceKm !== null;
   const hasTime = state.bookingType === "now" || Boolean(state.scheduledAt);
-  const hasContact = Boolean(state.contact.name.trim() && state.contact.phone.trim());
   const hasLegal = state.legalAccepted;
   const issues: string[] = [];
+  const now = Date.now();
 
-  if (step === 1) {
-    if (!state.pickup) {
-      issues.push("Add a pickup location.");
-    }
-
-    if (!state.destination) {
-      issues.push("Add a destination.");
-    }
-
-    if (hasEmptyStop) {
-      issues.push("Finish or remove the empty destination.");
-    }
-
-    if (hasLocations && !hasEmptyStop && !hasRoute) {
-      issues.push("Wait for Google Maps to calculate the route.");
-    }
-
-    if (!hasTime) {
-      issues.push("You can change your pickup time at any time.");
-    }
-
-    if (state.bookingType === "later" && state.scheduledAt) {
-      const when = parseSydneyDateTimeLocal(state.scheduledAt);
-      if (!when) {
-        issues.push("Enter a valid pickup date and time.");
-      } else if (when.getTime() < Date.now()) {
-        issues.push("Pickup time can't be in the past.");
-      }
-    }
-
-    if (
-      state.airportMode &&
-      state.airportDirection === "pickup" &&
-      state.airportTerminalId &&
-      !state.flightNumber.trim()
-    ) {
-      issues.push("Enter your flight number.");
-    }
-
-    if (!hasLegal) {
-      issues.push("Accept the collection statement, privacy notice, fare policy, and terms.");
-    }
-
-    return issues;
+  if (!state.pickup) {
+    issues.push("Add a pickup location.");
   }
 
-  if (step === 2) {
-    if (!state.contact.name.trim()) {
-      issues.push("Enter the passenger name.");
-    }
-
-    if (!state.contact.phone.trim()) {
-      issues.push("Enter a contact number.");
-    }
-
-    if (
-      state.contact.email?.trim() &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.contact.email.trim())
-    ) {
-      issues.push("Enter a valid email address.");
-    }
-
-    return issues;
-  }
-
-  if (!hasLocations) {
-    issues.push("Complete pickup and destination details.");
+  if (!state.destination) {
+    issues.push("Add a destination.");
   }
 
   if (hasEmptyStop) {
@@ -928,8 +1007,53 @@ export function getStepIssues(state: BookingValidationState, step = state.step) 
     issues.push("You can change your pickup time at any time.");
   }
 
-  if (!hasContact) {
-    issues.push("Complete passenger contact details.");
+  if (state.bookingType === "later" && state.scheduledAt) {
+    const when = parseSydneyDateTimeLocal(state.scheduledAt);
+    if (!when) {
+      issues.push("Enter a valid pickup date and time.");
+    } else if (when.getTime() < now) {
+      issues.push("Pickup time can't be in the past.");
+    }
+  }
+
+  if (state.isReturn) {
+    const returnTime = parseSydneyDateTimeLocal(state.returnScheduledAt);
+    const outboundTime =
+      state.bookingType === "later" ? parseSydneyDateTimeLocal(state.scheduledAt) : null;
+
+    if (!state.returnScheduledAt) {
+      issues.push("Choose a return date and time.");
+    } else if (!returnTime) {
+      issues.push("Enter a valid return date and time.");
+    } else if (returnTime.getTime() <= (outboundTime?.getTime() ?? now)) {
+      issues.push("Return time must be after the outbound pickup.");
+    } else if (returnTime.getTime() > now + MAX_BOOKING_WINDOW_MS) {
+      issues.push("Return time must be within the next 90 days.");
+    }
+
+    if (!state.returnPickup) {
+      issues.push("Add a return pickup location.");
+    }
+    if (!state.returnDestination) {
+      issues.push("Add a return destination.");
+    }
+  }
+
+  if (!state.contact.name.trim()) {
+    issues.push("Enter the passenger name.");
+  }
+
+  if (!state.contact.phone.trim()) {
+    issues.push("Enter a contact number.");
+  } else if (isIncompleteAustralianNumber(state.contact.phone, state.contact.countryIso)) {
+    issues.push("Check the contact number. It looks incomplete.");
+  }
+
+  if (
+    state.contact.email?.trim() &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.contact.email.trim())
+  ) {
+    issues.push("Enter a valid email address.");
   }
 
   if (!hasLegal) {
@@ -937,12 +1061,16 @@ export function getStepIssues(state: BookingValidationState, step = state.step) 
   }
 
   if (
-    step === FINAL_STEP &&
     state.paymentMethod === "online" &&
-    !isOnlinePaymentAvailable(state.bookingType, state.scheduledAt)
+    !isTripOnlinePaymentAvailable(
+      state.bookingType,
+      state.scheduledAt,
+      state.isReturn,
+      state.returnScheduledAt,
+    )
   ) {
     issues.push(
-      "Online card authorization is available only for pickups within the next 6 days. Choose pay to driver or Cabcharge.",
+      "Online card authorization is available only when the complete trip is within the next 6 days. Choose pay to driver or Cabcharge.",
     );
   }
 

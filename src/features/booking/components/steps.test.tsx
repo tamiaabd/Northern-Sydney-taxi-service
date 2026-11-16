@@ -2,9 +2,9 @@
 
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BookingDetailsStep, PaymentReviewStep } from "./steps";
-import { StepIndicator } from "./step-indicator";
-import { calculateFareBreakdown, getStepIssues, useBookingStore } from "../store/booking-store";
+import { BookingConsentNotice, BookingDetailsStep } from "./steps";
+import { deriveAirportDirection } from "../lib/airport-fare";
+import { getStepIssues, useBookingStore } from "../store/booking-store";
 
 vi.mock("@/features/analytics/client", () => ({
   trackTaxiFormStarted: vi.fn(),
@@ -47,19 +47,55 @@ describe("future booking date and time", () => {
     fireEvent.click(screen.getByRole("button", { name: "Edit pickup date and time" }));
 
     expect(showPicker).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(scheduledAt);
+  });
+
+  it.each(["unavailable", "throws"])("keeps the date input editable when the native picker %s", (behavior) => {
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Book for Later" }));
+    const scheduledAt = screen.getByLabelText("Pickup Date & Time (Sydney time)");
+    Object.defineProperty(scheduledAt, "showPicker", {
+      value: behavior === "unavailable" ? undefined : () => { throw new DOMException("Picker unavailable", "NotAllowedError"); },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Edit pickup date and time" }));
+
+    expect(document.activeElement).toBe(scheduledAt);
+    fireEvent.change(scheduledAt, { target: { value: "2026-08-19T10:30" } });
+    expect(useBookingStore.getState().scheduledAt).toBe("2026-08-19T10:30");
   });
 
   it("uses the reassurance for an empty time and keeps the past-time error", () => {
     act(() => useBookingStore.getState().setBookingType("later"));
     act(() => useBookingStore.getState().setScheduledAt(""));
-    expect(getStepIssues(useBookingStore.getState(), 1)).toContain(
+    expect(getStepIssues(useBookingStore.getState())).toContain(
       "You can change your pickup time at any time.",
     );
 
     act(() => useBookingStore.getState().setScheduledAt("2026-08-18T12:29"));
-    expect(getStepIssues(useBookingStore.getState(), 1)).toContain(
+    expect(getStepIssues(useBookingStore.getState())).toContain(
       "Pickup time can't be in the past.",
     );
+  });
+
+  it("defaults to one way and reveals return time and optional route controls", () => {
+    act(() => {
+      const state = useBookingStore.getState();
+      state.setPickup({ id: "pickup", label: "City", address: "Sydney CBD", lat: -33.86, lng: 151.2 });
+      state.setDestination({ id: "drop", label: "Airport", address: "Sydney Airport", lat: -33.94, lng: 151.18 });
+    });
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+
+    expect((screen.getByRole("radio", { name: "One way" }) as HTMLInputElement).checked).toBe(true);
+    expect(screen.queryByLabelText("Return Date & Time (Sydney time)")).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "Return" }));
+    expect(screen.getByLabelText("Return Date & Time (Sydney time)")).toBeTruthy();
+    expect(screen.getByText("Sydney Airport")).toBeTruthy();
+    expect(screen.getByText("Sydney CBD")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /Change/ }));
+    expect(screen.getByLabelText("Return pickup")).toBeTruthy();
+    expect(screen.getByLabelText("Return destination")).toBeTruthy();
   });
 });
 
@@ -114,28 +150,152 @@ describe("compact booking detail controls", () => {
     expect(screen.getByRole("button", { name: "Luggage — 2" })).toBeTruthy();
   });
 
-  it("keeps driver notes optional and requires legal acceptance in step one", () => {
+  it("uses submission-based consent and removes the extra fare and notes controls", () => {
+    render(<><BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} /><BookingConsentNotice /></>);
+    expect(screen.queryByRole("button", { name: /Add driver notes/ })).toBeNull();
+    expect(screen.queryByRole("switch", { name: "Toggle fixed price" })).toBeNull();
+    expect(screen.queryByRole("checkbox", { name: "Accept legal terms" })).toBeNull();
+    expect(screen.getByText(/By sending this request/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Collection Statement" }).getAttribute("href"))
+      .toBe("/privacy-policy#collection-statement");
+    expect(screen.getByRole("link", { name: "Fare Policy" })).toBeTruthy();
+  });
+
+  it("starts contact details collapsed and updates the summary as fields are filled", () => {
     render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
 
-    const notesButton = screen.getByRole("button", { name: /Add driver notes/ });
-    expect(notesButton.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(notesButton);
-    fireEvent.change(screen.getByLabelText("Notes for driver"), {
-      target: { value: "Please wait near the side entrance." },
+    const contactButton = screen.getByRole("button", { name: /Contact details/ });
+    expect(contactButton.getAttribute("aria-expanded")).toBe("false");
+    expect(contactButton.getAttribute("aria-controls")).toBe("contact-selector-panel");
+    expect(document.getElementById("contact-selector-panel")?.hidden).toBe(true);
+    expect(contactButton.textContent).toContain("Add contact details");
+
+    fireEvent.click(contactButton);
+    const contactPanel = document.getElementById("contact-selector-panel")!;
+    expect(contactPanel.hidden).toBe(false);
+
+    fireEvent.change(within(contactPanel).getByLabelText("Passenger name"), {
+      target: { value: "Jane Doe" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /Driver notes added/ }));
+    fireEvent.change(within(contactPanel).getByLabelText("Contact number including country code"), {
+      target: { value: "+61 412 345 678" },
+    });
 
-    expect(useBookingStore.getState().notes).toBe("Please wait near the side entrance.");
-    expect(screen.getByRole("button", { name: /Driver notes added/ }).getAttribute("aria-expanded"))
-      .toBe("false");
-    expect(getStepIssues(useBookingStore.getState(), 1)).toContain(
-      "Accept the collection statement, privacy notice, fare policy, and terms.",
+    expect(useBookingStore.getState().contact.name).toBe("Jane Doe");
+    expect(screen.getByRole("button", { name: /Contact details.*Jane Doe/ })).toBeTruthy();
+  });
+
+  it("auto-opens contact details with a red outline after a blocked advance attempt, and clears it once fixed", () => {
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+
+    const contactButton = screen.getByRole("button", { name: /Contact details/ });
+    expect(contactButton.getAttribute("aria-expanded")).toBe("false");
+    expect(contactButton.getAttribute("data-invalid")).toBe("false");
+
+    act(() => useBookingStore.getState().bumpStepAdvanceAttempt());
+
+    expect(contactButton.getAttribute("aria-expanded")).toBe("true");
+    expect(contactButton.getAttribute("data-invalid")).toBe("true");
+    expect(contactButton.className).toContain("border-red-400");
+    expect(document.getElementById("contact-selector-panel")?.hidden).toBe(false);
+
+    const contactPanel = document.getElementById("contact-selector-panel")!;
+    const nameInput = within(contactPanel).getByLabelText("Passenger name");
+    expect(nameInput.getAttribute("aria-invalid")).toBe("true");
+
+    fireEvent.change(nameInput, { target: { value: "Jane Doe" } });
+    fireEvent.change(
+      within(contactPanel).getByLabelText("Contact number including country code"),
+      { target: { value: "+61 412 345 678" } },
     );
 
-    fireEvent.click(screen.getByRole("checkbox", { name: "Accept legal terms" }));
-    expect(getStepIssues(useBookingStore.getState(), 1)).not.toContain(
-      "Accept the collection statement, privacy notice, fare policy, and terms.",
+    expect(nameInput.getAttribute("aria-invalid")).toBe("false");
+    expect(contactButton.getAttribute("data-invalid")).toBe("false");
+    expect(contactButton.className).not.toContain("border-red-400");
+  });
+
+  it("keeps the calling code once when the browser autofills after the prefilled +61", () => {
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: /Contact details/ }));
+    const contactPanel = document.getElementById("contact-selector-panel")!;
+    const phoneInput = within(contactPanel).getByLabelText(
+      "Contact number including country code",
+    ) as HTMLInputElement;
+
+    expect(phoneInput.getAttribute("autocomplete")).toBe("tel");
+    fireEvent.change(phoneInput, { target: { value: "+61 +61 412 345 678" } });
+    expect(phoneInput.value).toBe("+61 412 345 678");
+
+    fireEvent.blur(phoneInput);
+    expect(phoneInput.value).toBe("+61412345678");
+    expect(useBookingStore.getState().contact).toMatchObject({
+      countryCode: "+61",
+      phone: "412345678",
+      phoneE164: "+61412345678",
+    });
+  });
+
+  it("warns when an Australian number is missing a digit", () => {
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: /Contact details/ }));
+    const contactPanel = document.getElementById("contact-selector-panel")!;
+    const phoneInput = within(contactPanel).getByLabelText("Contact number including country code");
+
+    fireEvent.change(phoneInput, { target: { value: "+61 412 345 67" } });
+    fireEvent.blur(phoneInput);
+
+    expect(within(contactPanel).getByRole("alert").textContent).toContain(
+      "This number looks incomplete",
     );
+    expect(phoneInput.getAttribute("aria-invalid")).toBe("true");
+    expect(getStepIssues(useBookingStore.getState())).toContain(
+      "Check the contact number. It looks incomplete.",
+    );
+  });
+
+  it("defaults the airport dropdown to Sydney Airport", () => {
+    act(() => useBookingStore.getState().setAirportMode(true));
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+
+    expect(screen.getByRole("combobox", { name: "Airport" }).textContent).toBe("Sydney Airport");
+    expect(screen.getByText("Choose terminal (Mascot)")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "T1 International" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Switch to Western Sydney Airport" })).toBeTruthy();
+  });
+
+  it("switches to Western Sydney Airport, fills its terminal, and clears it when switching back", async () => {
+    act(() => useBookingStore.getState().setAirportMode(true));
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Switch to Western Sydney Airport" }));
+    });
+
+    expect(screen.getByRole("combobox", { name: "Airport" }).textContent).toBe(
+      "Western Sydney Airport",
+    );
+    expect(screen.getByText("Terminal — 40 Nancy Drive, Luddenham")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "T1 International" })).toBeNull();
+    const state = useBookingStore.getState();
+    expect(state.airportId).toBe("western-sydney");
+    expect(state.airportTerminalId).toBe("wsi-terminal");
+    expect(state.pickup?.address).toContain("40 Nancy Drive, Luddenham NSW 2745");
+    expect(deriveAirportDirection(state.pickup, state.destination)).toBe("pickup");
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Switch to Sydney Airport" }));
+    });
+
+    expect(screen.getByText("Choose terminal (Mascot)")).toBeTruthy();
+    expect(useBookingStore.getState().airportTerminalId).toBeNull();
+    expect(useBookingStore.getState().pickup).toBeNull();
+  });
+
+  it("resets the airport choice to Sydney Airport", () => {
+    act(() => useBookingStore.getState().setAirportId("western-sydney"));
+    act(() => useBookingStore.getState().resetBooking());
+
+    expect(useBookingStore.getState().airportId).toBe("sydney");
   });
 
   it("exposes the selected booking time through aria-pressed", () => {
@@ -152,86 +312,59 @@ describe("compact booking detail controls", () => {
   });
 });
 
-describe("three-step progress", () => {
-  afterEach(cleanup);
-
-  it("shows payment and review as the third and final step", () => {
-    render(<StepIndicator step={3} />);
-
-    expect(screen.getByText("Step 3 of 3")).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Payment and review" })).toBeTruthy();
-  });
-});
-
-describe("fare estimate and online authorization disclosure", () => {
+describe("single-step payment option", () => {
   beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-08-18T02:30:15.000Z"));
     act(() => useBookingStore.getState().resetBooking());
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  it("defaults the payment dropdown to Pay to driver", () => {
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+
+    const trigger = screen.getByRole("combobox", { name: "Payment option" });
+    expect(trigger.textContent).toContain("Pay to driver");
+    expect(useBookingStore.getState().paymentMethod).toBe("pay_to_driver");
+  });
+
+  it("discloses the card surcharge only when Online card is selected", () => {
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+    expect(screen.queryByText(/website card surcharge applies/)).toBeNull();
+
+    act(() => useBookingStore.getState().setPaymentMethod("online"));
+
+    expect(screen.getByText(/website card surcharge applies/)).toBeTruthy();
+  });
+
+  it("explains why Online card is unavailable for trips beyond six days", () => {
     act(() => {
       const state = useBookingStore.getState();
-      state.setPickup({
-        id: "pickup",
-        label: "Sydney CBD",
-        address: "Sydney NSW",
-        lat: -33.8688,
-        lng: 151.2093,
-      });
-      state.setDestination({
-        id: "destination",
-        label: "North Sydney",
-        address: "North Sydney NSW",
-        lat: -33.839,
-        lng: 151.207,
-      });
-      state.setRouteMetrics(30_000, 30, "35 mins");
-      state.setPaymentMethod("online");
+      state.setBookingType("later");
+      state.setScheduledAt("2026-08-30T10:00");
     });
+
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+
+    expect(
+      screen.getByText("Online card is available only when the complete trip is within the next 6 days."),
+    ).toBeTruthy();
   });
 
-  afterEach(cleanup);
+  it("never shows a fare estimate inside the form", () => {
+    act(() => {
+      const state = useBookingStore.getState();
+      state.setPickup({ id: "p", label: "Sydney CBD", address: "Sydney NSW", lat: -33.8688, lng: 151.2093 });
+      state.setDestination({ id: "d", label: "North Sydney", address: "North Sydney NSW", lat: -33.839, lng: 151.207 });
+      state.setRouteMetrics(30_000, 30, "35 mins");
+    });
 
-  it("shows a range separately from the exact online authorization", () => {
-    const state = useBookingStore.getState();
-    const fareBreakdown = calculateFareBreakdown({
-      pickup: state.pickup,
-      destination: state.destination,
-      fixedPrice: state.fixedPrice,
-      routeDistanceMeters: state.routeDistanceMeters,
-      routeDistanceKm: state.routeDistanceKm,
-      vehicle: state.vehicle,
-      passengerCount: state.passengerCount,
-      luggage: state.luggage,
-      babySeat: state.babySeat,
-      fareConfig: state.fareConfig,
-      bookingType: state.bookingType,
-      scheduledAt: state.scheduledAt,
-      airportTerminalId: state.airportTerminalId,
-    })!;
+    const { container } = render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
 
-    render(
-      <PaymentReviewStep
-        pricingPreview={{
-          estimateLowerCents: 9_000,
-          estimateUpperCents: 10_500,
-          estimateVersion: "fare_estimate_v1",
-          rideFareCents: 10_372,
-          onlinePaymentSurchargePercent: 5,
-          onlinePaymentSurchargeCents: 519,
-          paymentTotalCents: 10_891,
-          routeDistanceMeters: 30_000,
-          routeDistanceKm: 30,
-          routeDurationText: "35 mins",
-          pricingVersion: "v4",
-          pricingFingerprint: "test-fingerprint",
-          onlinePaymentAvailable: true,
-          fareBreakdown,
-        }}
-      />,
-    );
-
-    expect(screen.getAllByText("Est. $90–$105").length).toBeGreaterThan(0);
-    expect(screen.getByText("Online card surcharge (5%)")).toBeTruthy();
-    expect(screen.getByText("$5.19")).toBeTruthy();
-    expect(screen.getByText("Amount authorized online")).toBeTruthy();
-    expect(screen.getByText("$108.91")).toBeTruthy();
+    expect(container.textContent).not.toMatch(/Est\. \$/);
   });
 });

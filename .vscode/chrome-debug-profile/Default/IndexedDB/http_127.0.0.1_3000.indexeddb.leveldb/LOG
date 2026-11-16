@@ -1,25 +1,14 @@
-2026/08/28-01:39:12.774 8e48 Reusing MANIFEST D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/MANIFEST-000001
-2026/08/28-01:39:12.775 8e48 Recovering log #229
-2026/08/28-01:39:12.775 8e48 Reusing old log D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/000229.log 
-2026/08/28-01:39:12.775 8e48 Delete type=2 #227
-2026/08/28-01:39:13.386 f90 Level-0 table #234: started
-2026/08/28-01:39:13.482 f90 Level-0 table #234: 1185 bytes OK
-2026/08/28-01:39:13.567 f90 Delete type=0 #229
-2026/08/28-01:39:13.568 8e48 Manual compaction at level-0 from '\x00T\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00U\x00\x00\x00' @ 0 : 0; will stop at '\x00T\x00\x00\x05' @ 2198 : 1
-2026/08/28-01:39:13.568 8e48 Compacting 1@0 + 1@1 files
-2026/08/28-01:39:13.616 8e48 Generated table #235@0: 148 keys, 4329 bytes
-2026/08/28-01:39:13.616 8e48 Compacted 1@0 + 1@1 files => 4329 bytes
-2026/08/28-01:39:13.651 8e48 compacted to: files[ 0 1 1 0 0 0 0 ]
-2026/08/28-01:39:13.652 8e48 Delete type=2 #234
-2026/08/28-01:39:13.652 8e48 Manual compaction at level-0 from '\x00T\x00\x00\x05' @ 2198 : 1 .. '\x00U\x00\x00\x00' @ 0 : 0; will stop at (end)
-2026/08/28-01:39:27.066 3bb4 Level-0 table #237: started
-2026/08/28-01:39:27.102 3bb4 Level-0 table #237: 1220 bytes OK
-2026/08/28-01:39:27.149 3bb4 Delete type=2 #231
-2026/08/28-01:39:27.150 3bb4 Delete type=0 #233
-2026/08/28-01:39:27.151 c54 Manual compaction at level-0 from '\x00U\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00V\x00\x00\x00' @ 0 : 0; will stop at '\x00U\x00\x00\x05' @ 2229 : 1
-2026/08/28-01:39:27.151 c54 Compacting 1@0 + 1@1 files
-2026/08/28-01:39:27.222 c54 Generated table #238@0: 148 keys, 4349 bytes
-2026/08/28-01:39:27.223 c54 Compacted 1@0 + 1@1 files => 4349 bytes
-2026/08/28-01:39:27.270 c54 compacted to: files[ 0 1 1 0 0 0 0 ]
-2026/08/28-01:39:27.270 c54 Delete type=2 #237
-2026/08/28-01:39:27.271 c54 Manual compaction at level-0 from '\x00U\x00\x00\x05' @ 2229 : 1 .. '\x00V\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/09-23:44:42.413 9ea0 Reusing MANIFEST D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/MANIFEST-000001
+2026/11/09-23:44:42.414 9ea0 Recovering log #273
+2026/11/09-23:44:42.414 9ea0 Reusing old log D:\Flutter\flutter projects\booking_website\.vscode\chrome-debug-profile\Default\IndexedDB\http_127.0.0.1_3000.indexeddb.leveldb/000273.log 
+2026/11/09-23:44:42.414 9ea0 Delete type=2 #271
+2026/11/09-23:44:44.359 a300 Level-0 table #278: started
+2026/11/09-23:44:44.921 a300 Level-0 table #278: 639 bytes OK
+2026/11/09-23:44:45.135 a300 Delete type=0 #273
+2026/11/09-23:44:45.136 9ea0 Manual compaction at level-0 from '\x00a\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00b\x00\x00\x00' @ 0 : 0; will stop at '\x00a\x00\x00\x05' @ 2530 : 1
+2026/11/09-23:44:45.139 9ea0 Compacting 1@0 + 1@1 files
+2026/11/09-23:44:45.291 9ea0 Generated table #279@0: 18 keys, 1056 bytes
+2026/11/09-23:44:45.291 9ea0 Compacted 1@0 + 1@1 files => 1056 bytes
+2026/11/09-23:44:45.409 9ea0 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/09-23:44:45.409 9ea0 Delete type=2 #278
+2026/11/09-23:44:45.410 9ea0 Manual compaction at level-0 from '\x00a\x00\x00\x05' @ 2530 : 1 .. '\x00b\x00\x00\x00' @ 0 : 0; will stop at (end)

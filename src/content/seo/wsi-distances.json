@@ -1,0 +1,78 @@
+{
+  "measuredOn": "2026-09-24",
+  "method": "Google Distance Matrix, driving to the Western Sydney International Airport terminal (40 Nancy Drive, Luddenham), Tuesday 11am (off-peak) and 8am (peak) Sydney time. Suburbs from their geocoded centre; St Marys and Parramatta = their stations; CBD = Town Hall station; Sydney Airport = T1 International.",
+  "routes": {
+    "penrith": {
+      "label": "Penrith",
+      "km": 24.3,
+      "offPeakMin": 25,
+      "peakMin": 25
+    },
+    "st-marys": {
+      "label": "St Marys station",
+      "km": 19.6,
+      "offPeakMin": 28,
+      "peakMin": 28
+    },
+    "blacktown": {
+      "label": "Blacktown",
+      "km": 33,
+      "offPeakMin": 31,
+      "peakMin": 33
+    },
+    "liverpool": {
+      "label": "Liverpool",
+      "km": 31.1,
+      "offPeakMin": 28,
+      "peakMin": 29
+    },
+    "fairfield": {
+      "label": "Fairfield",
+      "km": 27.5,
+      "offPeakMin": 34,
+      "peakMin": 36
+    },
+    "campbelltown": {
+      "label": "Campbelltown",
+      "km": 40,
+      "offPeakMin": 31,
+      "peakMin": 34
+    },
+    "camden": {
+      "label": "Camden",
+      "km": 26,
+      "offPeakMin": 29,
+      "peakMin": 30
+    },
+    "castle-hill": {
+      "label": "Castle Hill",
+      "km": 51.4,
+      "offPeakMin": 40,
+      "peakMin": 42
+    },
+    "bankstown": {
+      "label": "Bankstown",
+      "km": 41.7,
+      "offPeakMin": 35,
+      "peakMin": 37
+    },
+    "parramatta": {
+      "label": "Parramatta station",
+      "km": 38.3,
+      "offPeakMin": 37,
+      "peakMin": 39
+    },
+    "sydney-cbd": {
+      "label": "Sydney CBD (Town Hall)",
+      "km": 59.6,
+      "offPeakMin": 46,
+      "peakMin": 49
+    },
+    "sydney-airport": {
+      "label": "Sydney Airport T1",
+      "km": 52.7,
+      "offPeakMin": 41,
+      "peakMin": 43
+    }
+  }
+}

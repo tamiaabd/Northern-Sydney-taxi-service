@@ -1,11 +1,13 @@
+import "./runtime-options.js";
 import { createHmac, createHash, randomUUID } from "crypto";
 import { getApps, initializeApp } from "firebase-admin/app";
 import { FieldValue, Timestamp, getFirestore } from "firebase-admin/firestore";
-import type { DocumentData, DocumentReference, Transaction, WriteBatch } from "firebase-admin/firestore";
+import type { DocumentData, DocumentReference, Transaction, SetOptions } from "firebase-admin/firestore";
 import { logger } from "firebase-functions";
 import { defineBoolean, defineSecret, defineString } from "firebase-functions/params";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
+import { runMaintenanceCycle, type MaintenanceLeaseStore, type MaintenanceTask } from "./maintenance-cycle.js";
 
 const REGION = "us-central1";
 export const ANALYTICS_TIMEZONE = "Australia/Sydney";
@@ -646,7 +648,7 @@ export const ingestAnalyticsBatch = onCall(
     region: REGION,
     enforceAppCheck: analyticsRequireAppCheck,
     secrets: [analyticsRateLimitSecret],
-    maxInstances: 10,
+    maxInstances: 5,
     concurrency: 40,
   },
   async (request) => {
@@ -793,10 +795,14 @@ function applyOperationalEvent(rollup: OperationalRollup, event: OperationalEven
 }
 
 export function addInitialOperationalEventsToBatch(
-  batch: WriteBatch,
+  batch: {
+    create: (ref: DocumentReference, data: DocumentData) => unknown;
+    set(ref: DocumentReference, data: DocumentData): unknown;
+    set(ref: DocumentReference, data: DocumentData, options: SetOptions): unknown;
+  },
   input: {
     bookingId: string;
-    paymentMethod: "online" | "pay_to_driver" | "cabcharge";
+    paymentMethod: "online" | "pay_to_driver" | "pay_card_to_driver" | "cabcharge";
     eventAt: Date;
     paymentEventAt?: Date;
     analyticsSessionId?: string;
@@ -829,7 +835,7 @@ export function addInitialOperationalEventsToBatch(
     },
     ...(input.paymentMethod === "online"
       ? [{ ...base, id: `taxi:${input.bookingId}:online_payment_started`, eventType: "online_payment_started" as const, eventAt: paymentEventAt }]
-      : input.paymentMethod === "pay_to_driver"
+      : input.paymentMethod === "pay_to_driver" || input.paymentMethod === "pay_card_to_driver"
         ? [{ ...base, id: `taxi:${input.bookingId}:pay_to_driver_selected`, eventType: "pay_to_driver_selected" as const, eventAt: paymentEventAt }]
         : [{ ...base, id: `taxi:${input.bookingId}:cabcharge_selected`, eventType: "cabcharge_selected" as const, eventAt: paymentEventAt }]),
   ];
@@ -1545,31 +1551,31 @@ export const getRecentAnalyticsActivity = onCall({ region: REGION }, async (requ
   }
 });
 
-export const analyticsHeartbeat = onSchedule({ region: REGION, schedule: "every 15 minutes" }, async () => {
+async function analyticsHeartbeat() {
   await db().collection("analyticsSystem").doc("status").set({
     lastHeartbeatAt: Timestamp.now(),
     ingestionEnabled: analyticsIngestionEnabled.value(),
     reportingEnabled: analyticsReportingEnabled.value(),
   }, { merge: true });
-});
+}
 
-export const retryPendingAnalyticsAttribution = onSchedule({ region: REGION, schedule: "every 15 minutes" }, async () => {
+async function retryPendingAnalyticsAttribution() {
   const snapshot = await db().collection("analyticsPendingAttribution")
     .where("status", "==", "pending")
     .where("nextAttemptAt", "<=", Timestamp.now())
     .orderBy("nextAttemptAt", "asc")
     .limit(100)
     .get();
+  let failed = false;
   for (const document of snapshot.docs) {
-    await reconcileAttribution(document.id).catch((error) => {
-      logger.error("Pending analytics attribution failed", { id: document.id, error: error instanceof Error ? error.message : "unknown" });
-    });
+    try { await reconcileAttribution(document.id); }
+    catch { failed = true; logger.error("Pending analytics attribution attempt failed"); }
   }
-});
+  if (failed) throw new Error("Some pending analytics attribution attempts failed");
+}
 
-export const analyticsReportCanary = onSchedule({ region: REGION, schedule: "every 60 minutes" }, async () => {
+async function analyticsReportCanary(date = toSydneyDate(new Date())) {
   try {
-    const date = toSydneyDate(new Date());
     await Promise.all([
       db()
         .collection("analyticsRollups")
@@ -1585,12 +1591,12 @@ export const analyticsReportCanary = onSchedule({ region: REGION, schedule: "eve
     ]);
     await db().collection("analyticsSystem").doc("status").set({ lastReportSuccessAt: Timestamp.now() }, { merge: true });
   } catch (error) {
-    logger.error("Analytics report canary failed", { error: error instanceof Error ? error.message : "unknown" });
+    logger.error("Analytics report canary failed");
+    throw error;
   }
-});
+}
 
-export const reconcileAnalyticsDaily = onSchedule({ region: REGION, schedule: "every day 03:15", timeZone: ANALYTICS_TIMEZONE }, async () => {
-  const date = addCalendarDays(toSydneyDate(new Date()), -1);
+async function reconcileAnalyticsDaily(date = addCalendarDays(toSydneyDate(new Date()), -1)) {
   let hasDrift = false;
   const details: Record<string, unknown> = {};
   for (const scope of ["allWebsite", "taxiBookings"] as const) {
@@ -1659,9 +1665,9 @@ export const reconcileAnalyticsDaily = onSchedule({ region: REGION, schedule: "e
     expiresAt: retentionTimestamp(),
   });
   if (hasDrift) logger.error("Analytics reconciliation drift detected", { date, details });
-});
+}
 
-export const cleanupExpiredAnalytics = onSchedule({ region: REGION, schedule: "every day 04:15", timeZone: ANALYTICS_TIMEZONE }, async () => {
+async function cleanupExpiredAnalytics() {
   const expiredPending = await db()
     .collection("analyticsPendingAttribution")
     .where("expiresAt", "<=", Timestamp.now())
@@ -1707,4 +1713,65 @@ export const cleanupExpiredAnalytics = onSchedule({ region: REGION, schedule: "e
       if (snapshot.size < 400) break;
     }
   }
+}
+
+
+function maintenanceLeases(): MaintenanceLeaseStore {
+  const ref = (task: MaintenanceTask) => db().collection("analyticsMaintenanceState").doc(task.name);
+  return {
+    dailyState: async () => {
+      const documents = await db().getAll(
+        db().collection("analyticsMaintenanceState").doc("reconciliation"),
+        db().collection("analyticsMaintenanceState").doc("cleanup"),
+      );
+      return Object.fromEntries(documents.map((document) => [document.id, {
+        completedKey: document.get("completedKey"), periodKey: document.get("periodKey"),
+      }]));
+    },
+    claim: (task, owner, now) => db().runTransaction(async (transaction) => {
+      const document = ref(task);
+      const snapshot = await transaction.get(document);
+      const completedKey = snapshot.get("completedKey");
+      const leaseUntil = snapshot.get("leaseUntil");
+      if (typeof completedKey === "string" && completedKey >= task.key) return false;
+      if (leaseUntil instanceof Timestamp && leaseUntil.toMillis() > now.getTime()) return false;
+      transaction.set(document, {
+        periodKey: task.key, owner, status: "running",
+        leaseUntil: Timestamp.fromMillis(now.getTime() + 12 * 60_000),
+        startedAt: Timestamp.fromDate(now),
+      }, { merge: true });
+      return true;
+    }),
+    complete: (task, owner) => db().runTransaction(async (transaction) => {
+      const document = ref(task);
+      const snapshot = await transaction.get(document);
+      if (snapshot.get("owner") !== owner || snapshot.get("periodKey") !== task.key) return;
+      transaction.set(document, {
+        completedKey: task.key, status: "complete", finishedAt: Timestamp.now(),
+        owner: FieldValue.delete(), leaseUntil: FieldValue.delete(),
+      }, { merge: true });
+    }),
+    fail: (task, owner) => db().runTransaction(async (transaction) => {
+      const document = ref(task);
+      const snapshot = await transaction.get(document);
+      if (snapshot.get("owner") !== owner || snapshot.get("periodKey") !== task.key) return;
+      transaction.set(document, {
+        status: "failed", failedAt: Timestamp.now(),
+        owner: FieldValue.delete(), leaseUntil: FieldValue.delete(),
+      }, { merge: true });
+    }),
+  };
+}
+
+export const analyticsMaintenance = onSchedule({
+  region: REGION, schedule: "every 15 minutes", timeZone: ANALYTICS_TIMEZONE,
+  minInstances: 0, maxInstances: 1, concurrency: 1,
+  memory: "256MiB", cpu: "gcf_gen1", timeoutSeconds: 540,
+}, async () => {
+  await runMaintenanceCycle(new Date(), maintenanceLeases(), {
+    heartbeat: analyticsHeartbeat, attribution: retryPendingAnalyticsAttribution,
+    report: (task) => analyticsReportCanary(toSydneyDate(new Date(task.key))),
+    reconciliation: (task) => reconcileAnalyticsDaily(addCalendarDays(task.key, -1)),
+    cleanup: cleanupExpiredAnalytics,
+  }, (task) => logger.error("Analytics maintenance task failed; will retry", { task: task.name }));
 });

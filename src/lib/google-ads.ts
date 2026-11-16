@@ -2,12 +2,9 @@
 
 const GOOGLE_ADS_ID = "AW-18168503671";
 const CONTACT_CONVERSION_ID = "AW-18168503671/DbDuCLT8_bAcEPe6tddD";
-// Second Google Ads property used for purchase-conversion tracking. gtag.js is
-// fetched once and supports multiple `config` calls, so this account runs
-// alongside the primary one instead of replacing it.
-const GOOGLE_ADS_PURCHASE_ID = "AW-18318314053";
-const PURCHASE_CONVERSION_ID = "AW-18318314053/a4N8CMzO_9scEMWU7Z5E";
-const PURCHASE_CONVERSION_FIRED_KEY = "nst-purchase-conversion-fired";
+const NORTHERN_SILVER_ADS_ID = "AW-18460747749";
+const BOOKING_LEAD_CONVERSION_ID = "AW-18460747749/rFBXCMOm3fwcEOXP4uJE";
+const CONTACT_FORM_CONVERSION_ID = "AW-18460747749/SxGuCKvv1vwcEOXP4uJE";
 
 declare global {
   interface Window {
@@ -34,16 +31,14 @@ export interface MeasurementConsent {
 
 let adsLoadPromise: Promise<void> | null = null;
 let adsConfigured = false;
-let purchaseAdsConfigured = false;
+let northernAdsConfigured = false;
 let consentDefaultsSet = false;
 let storedConsentApplied = false;
-const purchaseConversionsInFlight = new Set<string>();
 
 function clearFirstPartyAnalyticsStorage() {
   try {
     window.sessionStorage.removeItem(ANALYTICS_SESSION_STORAGE_KEY);
     window.sessionStorage.removeItem(ANALYTICS_QUEUE_STORAGE_KEY);
-    window.sessionStorage.removeItem(PURCHASE_CONVERSION_FIRED_KEY);
   } catch {
     // The consent state still blocks collection when session storage is unavailable.
   }
@@ -109,7 +104,7 @@ function initializeGtagQueue() {
   const headConfiguredTags = window.nstGoogleTagConfigured ?? [];
   consentDefaultsSet ||= window.nstGoogleConsentDefaultSet === true;
   adsConfigured ||= headConfiguredTags.includes(GOOGLE_ADS_ID);
-  purchaseAdsConfigured ||= headConfiguredTags.includes(GOOGLE_ADS_PURCHASE_ID);
+  northernAdsConfigured ||= headConfiguredTags.includes(NORTHERN_SILVER_ADS_ID);
 
   if (!consentDefaultsSet) {
     // Consent Mode v2: default everything to denied until the visitor accepts in the banner.
@@ -138,9 +133,9 @@ function initializeGtagQueue() {
     adsConfigured = true;
   }
 
-  if (!purchaseAdsConfigured) {
-    window.gtag("config", GOOGLE_ADS_PURCHASE_ID);
-    purchaseAdsConfigured = true;
+  if (!northernAdsConfigured) {
+    window.gtag("config", NORTHERN_SILVER_ADS_ID);
+    northernAdsConfigured = true;
   }
 }
 
@@ -212,7 +207,7 @@ export function ensureGoogleAdsLoaded() {
   adsLoadPromise = new Promise<void>((resolve) => {
     const script = document.createElement("script");
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${NORTHERN_SILVER_ADS_ID}`;
     script.onload = () => resolve();
     script.onerror = () => resolve();
     document.head.appendChild(script);
@@ -233,91 +228,24 @@ export function trackContactConversion() {
   });
 }
 
-export function trackPurchaseConversion(transactionId?: string) {
-  if (typeof window === "undefined") {
-    return;
-  }
+/** Fires only after the booking callable confirms that the request was stored. */
+export function trackBookingLeadConversion() {
+  if (typeof window === "undefined") return;
 
   void ensureGoogleAdsLoaded();
-
   window.gtag?.("event", "conversion", {
-    send_to: PURCHASE_CONVERSION_ID,
-    ...(transactionId ? { transaction_id: transactionId } : {}),
+    send_to: BOOKING_LEAD_CONVERSION_ID,
   });
 }
 
-/**
- * Fires the Google Ads purchase conversion once after Stripe Checkout. The
- * identifiers in the success URL are lookup keys only; the supplied verifier
- * must confirm the server-side Checkout Session before the event is sent.
- */
-export async function firePurchaseConversionOnCheckoutReturn(
-  verifyCheckout: (bookingId: string, checkoutSessionId: string) => Promise<boolean>,
-) {
-  if (typeof window === "undefined") {
-    return false;
-  }
+/** Fires only after the contact message callable confirms delivery. */
+export function trackContactFormConversion() {
+  if (typeof window === "undefined") return;
 
-  const params = new URLSearchParams(window.location.search);
-  const bookingId = params.get("booking_id");
-  const checkoutSessionId = params.get("checkout_session_id");
-  if (!bookingId || !checkoutSessionId) {
-    return false;
-  }
-
-  const dedupeKey = `${bookingId}:${checkoutSessionId}`;
-  try {
-    const parsed = JSON.parse(
-      window.sessionStorage.getItem(PURCHASE_CONVERSION_FIRED_KEY) ?? "[]",
-    ) as unknown;
-    const fired = Array.isArray(parsed)
-      ? parsed.filter((value): value is string => typeof value === "string")
-      : [];
-    if (fired.includes(dedupeKey)) {
-      return false;
-    }
-  } catch {
-    // Continue with server verification. Google's transaction_id remains the
-    // authoritative dedupe signal when browser storage is unavailable.
-  }
-
-  // React Strict Mode can start the same async verification twice before
-  // session storage is updated.
-  if (purchaseConversionsInFlight.has(dedupeKey)) {
-    return false;
-  }
-
-  purchaseConversionsInFlight.add(dedupeKey);
-  try {
-    if (!(await verifyCheckout(bookingId, checkoutSessionId))) {
-      return false;
-    }
-
-    try {
-      const parsed = JSON.parse(
-        window.sessionStorage.getItem(PURCHASE_CONVERSION_FIRED_KEY) ?? "[]",
-      ) as unknown;
-      const fired = Array.isArray(parsed)
-        ? parsed.filter((value): value is string => typeof value === "string")
-        : [];
-      if (fired.includes(dedupeKey)) {
-        return false;
-      }
-      fired.push(dedupeKey);
-      window.sessionStorage.setItem(
-        PURCHASE_CONVERSION_FIRED_KEY,
-        JSON.stringify(fired.slice(-50)),
-      );
-    } catch {
-      // The verified Stripe session id still provides Google-side deduplication.
-    }
-
-    trackPurchaseConversion(checkoutSessionId);
-    return true;
-  } catch {
-    // Fail closed when Firebase or Stripe cannot verify the payment.
-    return false;
-  } finally {
-    purchaseConversionsInFlight.delete(dedupeKey);
-  }
+  void ensureGoogleAdsLoaded();
+  window.gtag?.("event", "conversion", {
+    send_to: CONTACT_FORM_CONVERSION_ID,
+    value: 1,
+    currency: "AUD",
+  });
 }

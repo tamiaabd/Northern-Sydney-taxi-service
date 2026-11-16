@@ -2,8 +2,8 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { httpsCallable } from "firebase/functions";
-import { collection, doc, limit, onSnapshot, orderBy, query } from "firebase/firestore";
-import { CalendarDays, MessageSquare, Plus, RefreshCw, Send, X } from "lucide-react";
+import { doc, onSnapshot } from "firebase/firestore";
+import { CalendarDays, MessageSquare, Plus, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -16,11 +16,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { AdminNewSmsButton } from "@/features/admin/components/admin-new-sms-dialog";
+import { AdminSmsHistory } from "@/features/admin/components/admin-sms-history";
+import {
+  getNotificationNotice,
+  hasValidCustomerEmail,
+  useNotificationChoice,
+} from "@/features/admin/components/admin-notification-choice";
 import {
   buildAdminBookingSmsMessage,
+  getAdminReturnScheduleError,
   getAdminSmsScheduleBounds,
   getAdminSmsScheduleError,
   MAX_SMS_MESSAGE_LENGTH,
+  splitReturnFareCents,
   toggleReturnFareCents,
 } from "@/features/admin/lib/admin-sms-message";
 import { LocationInput } from "@/features/booking/components/location-input";
@@ -46,33 +55,13 @@ import {
 import type {
   BookingType,
   CallBookingPaymentType,
+  EmailNotification,
   Location,
   LuggageCount,
   PassengerCount,
 } from "@/features/booking/types/booking";
 import { getClientDb, getClientFunctions } from "@/lib/firebase";
-
-type SmsStatus = "pending" | "sending" | "sent" | "failed";
-
-interface SmsJob {
-  id: string;
-  phone: string;
-  message: string;
-  status: SmsStatus;
-  type:
-    | "manual"
-    | "booking_confirmation"
-    | "booking_completion"
-    | "booking_status"
-    | "booking_refund";
-  bookingDisplayId?: string;
-  bookingStatus?: string;
-  refundId?: string;
-  purpose?: "rider_assignment" | "taxi_update";
-  attempts?: number;
-  lastError?: string | null;
-  createdAt?: { toDate?: () => Date } | null;
-}
+import { WEBSITE_IDS, WEBSITES, type WebsiteId } from "@/features/websites/websites";
 
 interface AdminDestinationStop {
   key: string;
@@ -80,9 +69,13 @@ interface AdminDestinationStop {
 }
 
 interface CreateCallBookingRequest {
+  websiteId: WebsiteId;
   phone: string;
   message: string;
   name: string;
+  email: string;
+  sendSms: boolean;
+  sendEmail: boolean;
   pickup: Location;
   destination: Location;
   stops: Location[];
@@ -93,6 +86,8 @@ interface CreateCallBookingRequest {
   luggage: LuggageCount;
   callBookingPaymentType: CallBookingPaymentType;
   isReturn: boolean;
+  /** With a return time, the server dispatches the return leg as its own job. */
+  returnTrip: { scheduledAt: string; pickup: Location; destination: Location } | null;
   fareCents: number;
   taxiNumber: string;
   instructions: string;
@@ -103,8 +98,12 @@ interface CreateCallBookingRequest {
 interface CreateCallBookingResult {
   bookingId: string;
   displayId: string;
-  jobId: string;
+  jobId?: string;
   status: "accepted";
+  smsNotification?: "queued" | "not_requested";
+  emailNotification?: EmailNotification;
+  returnBookingId?: string;
+  returnDisplayId?: string;
 }
 
 const DEFAULT_PASSENGER_COUNT: PassengerCount = 1;
@@ -121,40 +120,6 @@ const CALL_BOOKING_PAYMENT_OPTIONS: Array<{
   { value: "card", label: "Card" },
   { value: "cabcharge", label: "Cabcharge" },
 ];
-
-const statusStyles: Record<SmsStatus, string> = {
-  pending: "border-amber-200 bg-amber-50 text-amber-800",
-  sending: "border-blue-200 bg-blue-50 text-blue-800",
-  sent: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  failed: "border-red-200 bg-red-50 text-red-800",
-};
-
-function formatDate(value: SmsJob["createdAt"]) {
-  const date = value?.toDate?.();
-  return date ? date.toLocaleString("en-AU") : "Just now";
-}
-
-function formatSmsJobLabel(job: SmsJob) {
-  const bookingId = job.bookingDisplayId ?? "";
-  if (job.type === "manual") {
-    if (job.purpose === "rider_assignment") {
-      return `Rider assignment ${bookingId}`.trim();
-    }
-    if (job.purpose === "taxi_update") {
-      return `Taxi update ${bookingId}`.trim();
-    }
-    return "Manual message";
-  }
-  if (job.type === "booking_refund") return `Refund ${bookingId}`.trim();
-  if (job.type === "booking_status") {
-    const status = job.bookingStatus
-      ? `${job.bookingStatus.charAt(0).toUpperCase()}${job.bookingStatus.slice(1)}`
-      : "Status update";
-    return `Booking ${bookingId} · ${status}`.trim();
-  }
-  if (job.type === "booking_completion") return `Completion ${bookingId}`.trim();
-  return `Booking ${bookingId || "confirmation"}`;
-}
 
 function formatFareInput(fareCents: number) {
   return (fareCents / 100).toFixed(2);
@@ -176,8 +141,10 @@ function normalizeSmsPhone(value: string) {
 }
 
 export function AdminSmsPanel() {
+  const [websiteId, setWebsiteId] = useState<WebsiteId>("northern_silver_taxi");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [pickup, setPickup] = useState<Location | null>(null);
   const [destination, setDestination] = useState<Location | null>(null);
   const [stops, setStops] = useState<AdminDestinationStop[]>([]);
@@ -191,18 +158,23 @@ export function AdminSmsPanel() {
   const [vehicle, setVehicle] = useState<ServiceName>(DEFAULT_VEHICLE);
   const [vehicleToRestore, setVehicleToRestore] = useState<ServiceName | null>(null);
   const [isReturn, setIsReturn] = useState(false);
+  const [returnScheduledAt, setReturnScheduledAt] = useState("");
+  // null = the outbound route reversed; set only when the dispatcher changes it.
+  const [returnRouteOverride, setReturnRouteOverride] = useState<{
+    pickup: Location | null;
+    destination: Location | null;
+  } | null>(null);
   const [fareInput, setFareInput] = useState("");
   const [taxiNumber, setTaxiNumber] = useState("");
   const [instructions, setInstructions] = useState("");
   const [fareConfig, setFareConfig] = useState<FareConfig>(DEFAULT_FARE_CONFIG);
-  const [jobs, setJobs] = useState<SmsJob[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
-  const [retryingId, setRetryingId] = useState<string | null>(null);
   const lastAutomaticPricingKeyRef = useRef("");
   const nextStopKeyRef = useRef(0);
   const db = useMemo(() => getClientDb(), []);
+  const { askNotificationChoice, notificationChoiceDialog } = useNotificationChoice();
   const { minScheduledAt, maxScheduledAt } = useMemo(
     () => getAdminSmsScheduleBounds(),
     [],
@@ -228,6 +200,8 @@ export function AdminSmsPanel() {
     [destination, routeWaypoints],
   );
   const fareCents = useMemo(() => parseFareInput(fareInput), [fareInput]);
+  const returnPickup = returnRouteOverride ? returnRouteOverride.pickup : destination;
+  const returnDestination = returnRouteOverride ? returnRouteOverride.destination : pickup;
 
   const automaticFareBreakdown = useMemo(
     () =>
@@ -301,6 +275,7 @@ export function AdminSmsPanel() {
   const message = useMemo(
     () =>
       buildAdminBookingSmsMessage({
+        websiteId,
         name,
         pickup: pickup?.address ?? "",
         destinations: messageDestinations,
@@ -311,6 +286,7 @@ export function AdminSmsPanel() {
         paymentType: callBookingPaymentType,
         vehicle,
         isReturn,
+        returnScheduledAt: isReturn ? returnScheduledAt : "",
         fareCents,
         taxiNumber,
         instructions,
@@ -320,6 +296,7 @@ export function AdminSmsPanel() {
       fareCents,
       instructions,
       isReturn,
+      returnScheduledAt,
       messageDestinations,
       name,
       passengerCount,
@@ -329,18 +306,9 @@ export function AdminSmsPanel() {
       scheduledAt,
       taxiNumber,
       vehicle,
+      websiteId,
     ],
   );
-
-  useEffect(() => {
-    return onSnapshot(
-      query(collection(db, "smsJobs"), orderBy("createdAt", "desc"), limit(80)),
-      (snapshot) => {
-        setJobs(snapshot.docs.map((item) => ({ id: item.id, ...(item.data() as Omit<SmsJob, "id">) })));
-      },
-      (snapshotError) => setError(snapshotError.message),
-    );
-  }, [db]);
 
   useEffect(() => {
     return onSnapshot(
@@ -449,6 +417,7 @@ export function AdminSmsPanel() {
   function resetForm() {
     setName("");
     setPhone("");
+    setEmail("");
     setPickup(null);
     setDestination(null);
     setStops([]);
@@ -460,6 +429,8 @@ export function AdminSmsPanel() {
     setVehicle(DEFAULT_VEHICLE);
     setVehicleToRestore(null);
     setIsReturn(false);
+    setReturnScheduledAt("");
+    setReturnRouteOverride(null);
     setFareInput("");
     setTaxiNumber("");
     setInstructions("");
@@ -477,6 +448,7 @@ export function AdminSmsPanel() {
       typeof submittedFareValue === "string" ? submittedFareValue : "",
     );
     const submittedMessage = buildAdminBookingSmsMessage({
+      websiteId,
       name,
       pickup: pickup?.address ?? "",
       destinations: messageDestinations,
@@ -487,6 +459,7 @@ export function AdminSmsPanel() {
       paymentType: callBookingPaymentType,
       vehicle,
       isReturn,
+      returnScheduledAt: isReturn ? returnScheduledAt : "",
       fareCents: submittedFareCents,
       taxiNumber,
       instructions,
@@ -500,6 +473,10 @@ export function AdminSmsPanel() {
       setError("Use an international phone number, for example +61412345678.");
       return;
     }
+    if (email.trim() && !hasValidCustomerEmail(email)) {
+      setError("Enter a valid customer email address.");
+      return;
+    }
     if (!pickup || !destination || hasEmptyStop) {
       setError("Select or enter the pickup and every destination address.");
       return;
@@ -508,6 +485,21 @@ export function AdminSmsPanel() {
     if (scheduleError) {
       setError(scheduleError);
       return;
+    }
+    if (isReturn) {
+      const returnScheduleError = getAdminReturnScheduleError(
+        bookingType,
+        scheduledAt,
+        returnScheduledAt,
+      );
+      if (returnScheduleError) {
+        setError(returnScheduleError);
+        return;
+      }
+      if (!returnPickup || !returnDestination) {
+        setError("Select the return pickup and return destination.");
+        return;
+      }
     }
     if (submittedFareCents === null || submittedFareCents <= 0) {
       setError("Enter a fare greater than zero.");
@@ -518,6 +510,12 @@ export function AdminSmsPanel() {
       return;
     }
 
+    const choice = await askNotificationChoice({
+      title: "Create this call booking?",
+      contact: { phoneE164: normalizedPhone, email: email.trim() },
+    });
+    if (choice === null) return;
+
     setIsSending(true);
 
     try {
@@ -526,9 +524,12 @@ export function AdminSmsPanel() {
         CreateCallBookingResult
       >(getClientFunctions(), "createCallBookingWithSms");
       const result = await createCallBooking({
+        websiteId,
         phone: normalizedPhone,
         message: submittedMessage,
         name: name.trim(),
+        email: email.trim(),
+        ...choice,
         pickup,
         destination,
         stops: routeWaypoints,
@@ -539,6 +540,10 @@ export function AdminSmsPanel() {
         luggage,
         callBookingPaymentType,
         isReturn,
+        returnTrip:
+          isReturn && returnPickup && returnDestination
+            ? { scheduledAt: returnScheduledAt, pickup: returnPickup, destination: returnDestination }
+            : null,
         fareCents: submittedFareCents,
         taxiNumber: taxiNumber.trim(),
         instructions: instructions.trim(),
@@ -546,8 +551,11 @@ export function AdminSmsPanel() {
         routeDurationText: routeMetrics.durationText,
       });
       resetForm();
+      const createdJobs = result.data.returnDisplayId
+        ? `Call booking ${result.data.displayId} and return job ${result.data.returnDisplayId} created`
+        : `Call booking ${result.data.displayId} created`;
       setNotice(
-        `Call booking ${result.data.displayId} created and SMS queued. Your Android gateway will send it when online.`,
+        `${createdJobs}. ${getNotificationNotice(result.data.smsNotification, result.data.emailNotification)}`,
       );
     } catch (submitError) {
       setError(
@@ -560,21 +568,6 @@ export function AdminSmsPanel() {
     }
   }
 
-  async function retry(jobId: string) {
-    setError(null);
-    setNotice(null);
-    setRetryingId(jobId);
-    try {
-      const retryJob = httpsCallable<{ jobId: string }, unknown>(getClientFunctions(), "retrySmsJob");
-      await retryJob({ jobId });
-      setNotice("SMS moved back to the queue.");
-    } catch (retryError) {
-      setError(retryError instanceof Error ? retryError.message : "Unable to retry SMS.");
-    } finally {
-      setRetryingId(null);
-    }
-  }
-
   const disallowedVehicles = getDisallowedVehicles(passengerCount);
   const messageTooLong = message.length > MAX_SMS_MESSAGE_LENGTH;
   const canAddDestination =
@@ -584,15 +577,47 @@ export function AdminSmsPanel() {
 
   return (
     <div className="mx-auto grid max-w-7xl gap-5 px-5 py-5 lg:grid-cols-[420px_1fr]">
+      {notificationChoiceDialog}
       <section className="h-fit rounded-md border border-slate-200 bg-white p-5">
         <div className="flex items-center gap-2 text-navy">
           <MessageSquare className="h-5 w-5" aria-hidden="true" />
-          <h2 className="text-lg font-bold">Send SMS</h2>
+          <h2 className="text-lg font-bold">Create call booking</h2>
         </div>
         <p className="mt-2 text-sm leading-6 text-slate-500">
           Messages are sent from your connected Android phone and its SIM card.
         </p>
         <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
+          <div>
+            <p id="sms-website-label" className="font-bold text-navy">Website</p>
+            <div
+              role="group"
+              aria-labelledby="sms-website-label"
+              className="mt-1 flex flex-wrap gap-2"
+            >
+              {WEBSITE_IDS.map((id) => {
+                const isSelected = id === websiteId;
+
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setWebsiteId(id)}
+                    aria-pressed={isSelected}
+                    className={`rounded-md border px-3 py-2 text-sm font-bold transition ${
+                      isSelected
+                        ? "border-navy bg-navy text-white"
+                        : "border-slate-300 bg-white text-slate-700 hover:border-navy"
+                    }`}
+                  >
+                    {WEBSITES[id].label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-1 text-xs text-slate-500">
+              Which brand this phone booking belongs to. It stays a call booking either way.
+            </p>
+          </div>
           <div>
             <Label className="font-bold text-navy" htmlFor="sms-name">Customer name</Label>
             <Input id="sms-name" className="mt-1" value={name} onChange={(event) => setName(event.target.value)} placeholder="Customer name" required />
@@ -600,6 +625,12 @@ export function AdminSmsPanel() {
           <div>
             <Label className="font-bold text-navy" htmlFor="sms-phone">Phone number</Label>
             <Input id="sms-phone" className="mt-1" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+61412345678" required />
+          </div>
+          <div>
+            <Label className="font-bold text-navy" htmlFor="sms-email">
+              Customer email <span className="font-normal text-slate-500">(optional)</span>
+            </Label>
+            <Input id="sms-email" className="mt-1" type="email" maxLength={120} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="customer@example.com" />
           </div>
 
           <LocationInput
@@ -791,18 +822,105 @@ export function AdminSmsPanel() {
             </div>
           </div>
 
-          <div className="flex items-start gap-3 rounded-md border border-slate-200 p-3">
-            <Checkbox id="sms-return" checked={isReturn} onCheckedChange={handleReturnChange} />
-            <div>
-              <Label className="cursor-pointer font-bold text-navy" htmlFor="sms-return">Return</Label>
-              <p className="mt-0.5 text-xs leading-5 text-slate-500">
-                Double the current fare for a return trip.
-              </p>
+          <div className="rounded-md border border-slate-200 p-3">
+            <div className="flex items-start gap-3">
+              <Checkbox id="sms-return" checked={isReturn} onCheckedChange={handleReturnChange} />
+              <div>
+                <Label className="cursor-pointer font-bold text-navy" htmlFor="sms-return">Return</Label>
+                <p className="mt-0.5 text-xs leading-5 text-slate-500">
+                  Creates a separate return job. Doubles the fare; each job gets half.
+                </p>
+              </div>
             </div>
+
+            {isReturn && (
+              <div className="mt-3 space-y-3 border-t border-slate-200 pt-3">
+                <div>
+                  <Label className="font-bold text-navy" htmlFor="sms-return-scheduled-at">
+                    Return date &amp; time <span className="font-normal text-slate-500">(Sydney time)</span>
+                  </Label>
+                  <div className="relative mt-1">
+                    <CalendarDays
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                      aria-hidden="true"
+                    />
+                    <Input
+                      id="sms-return-scheduled-at"
+                      type="datetime-local"
+                      value={returnScheduledAt}
+                      min={bookingType === "later" && scheduledAt ? scheduledAt : minScheduledAt}
+                      max={maxScheduledAt}
+                      step={60}
+                      className="pl-10"
+                      onChange={(event) => setReturnScheduledAt(event.target.value)}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="rounded-md bg-slate-50 p-3 text-xs">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="min-w-0 text-slate-600">
+                      <span className="font-bold text-navy">
+                        {returnRouteOverride ? "Custom return route" : "Reversed outbound route"}
+                      </span>
+                      <br />
+                      <span className="break-words">
+                        {returnPickup?.address || "Add the outbound destination"} →{" "}
+                        {returnDestination?.address || "Add the outbound pickup"}
+                      </span>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setReturnRouteOverride((current) =>
+                          current ? null : { pickup: destination, destination: pickup },
+                        )
+                      }
+                      className="shrink-0 font-bold text-navy underline underline-offset-4"
+                    >
+                      {returnRouteOverride ? "Use reversed route" : "Change"}
+                    </button>
+                  </div>
+                  {returnRouteOverride && (
+                    <div className="mt-3 space-y-3">
+                      <LocationInput
+                        kind="pickup"
+                        label="Return pickup"
+                        placeholder="Return pickup address"
+                        location={returnRouteOverride.pickup}
+                        inputId="sms-return-pickup"
+                        onLocationChange={(location) =>
+                          setReturnRouteOverride((current) => ({
+                            pickup: location,
+                            destination: current?.destination ?? null,
+                          }))
+                        }
+                      />
+                      <LocationInput
+                        kind="destination"
+                        label="Return destination"
+                        placeholder="Return destination address"
+                        location={returnRouteOverride.destination}
+                        inputId="sms-return-destination"
+                        onLocationChange={(location) =>
+                          setReturnRouteOverride((current) => ({
+                            pickup: current?.pickup ?? null,
+                            destination: location,
+                          }))
+                        }
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
 
           <div>
-            <Label className="font-bold text-navy" htmlFor="sms-fare">Fare (AUD)</Label>
+            <Label className="font-bold text-navy" htmlFor="sms-fare">
+              {isReturn ? "Total fare for both trips (AUD)" : "Fare (AUD)"}
+            </Label>
             <Input
               id="sms-fare"
               name="fare"
@@ -821,7 +939,12 @@ export function AdminSmsPanel() {
               placeholder={routeMetrics.isCalculating ? "Calculating…" : "e.g. 45.00"}
               required
             />
-            <p className="mt-1 text-xs text-slate-500">Calculated automatically and still editable.</p>
+            <p className="mt-1 text-xs text-slate-500">
+              Calculated automatically and still editable.
+              {isReturn && fareCents !== null && fareCents > 0
+                ? ` Outbound job $${formatFareInput(splitReturnFareCents(fareCents).outboundCents)} + return job $${formatFareInput(splitReturnFareCents(fareCents).returnCents)}.`
+                : ""}
+            </p>
           </div>
 
           <div>
@@ -855,44 +978,14 @@ export function AdminSmsPanel() {
           </div>
           <Button type="submit" className="w-full" disabled={isSending || messageTooLong}>
             <Send className="h-4 w-4" aria-hidden="true" />
-            {isSending ? "Queueing…" : "Send SMS"}
+            {isSending ? "Creating…" : "Create booking"}
           </Button>
         </form>
         {notice && <p className="mt-4 rounded-md bg-emerald-50 p-3 text-sm font-medium text-emerald-800">{notice}</p>}
         {error && <p className="mt-4 rounded-md bg-red-50 p-3 text-sm font-medium text-red-800">{error}</p>}
       </section>
 
-      <section className="rounded-md border border-slate-200 bg-white">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="font-bold text-navy">SMS history</h2>
-          <p className="mt-1 text-sm text-slate-500">Booking confirmations and manual messages.</p>
-        </div>
-        <div className="divide-y divide-slate-100">
-          {jobs.length === 0 ? (
-            <p className="p-5 text-sm text-slate-500">No SMS jobs yet.</p>
-          ) : jobs.map((job) => (
-            <article key={job.id} className="p-4 sm:p-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <p className="font-bold text-navy">{job.phone}</p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {formatSmsJobLabel(job)} · {formatDate(job.createdAt)}
-                  </p>
-                </div>
-                <span className={`rounded-md border px-2.5 py-1 text-xs font-bold capitalize ${statusStyles[job.status]}`}>{job.status}</span>
-              </div>
-              <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-700">{job.message}</p>
-              {job.lastError && <p className="mt-3 text-sm font-medium text-red-700">{job.lastError}</p>}
-              {job.status !== "sent" && (
-                <Button type="button" variant="outline" size="sm" className="mt-3" onClick={() => retry(job.id)} disabled={retryingId === job.id}>
-                  <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                  {retryingId === job.id ? "Retrying…" : "Retry"}
-                </Button>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
+      <AdminSmsHistory action={<AdminNewSmsButton />} />
     </div>
   );
 }

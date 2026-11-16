@@ -3,11 +3,12 @@
 import { useEffect } from "react";
 import { doc, onSnapshot } from "firebase/firestore";
 import { getClientDb, isFirebaseConfigured } from "@/lib/firebase";
+import { CURRENT_WEBSITE_ID } from "@/features/websites/current-website";
+import { getFareDocumentId } from "@/features/websites/websites";
 import { useBookingStore } from "@/features/booking/store/booking-store";
 import {
   DEFAULT_FARE_CONFIG,
   FARE_CONFIG_COLLECTION,
-  FARE_CONFIG_DOCUMENT_ID,
   normalizeFareConfig,
 } from "@/features/booking/lib/fare-config";
 
@@ -19,7 +20,14 @@ export function FareConfigSync() {
       return;
     }
 
-    const ref = doc(getClientDb(), FARE_CONFIG_COLLECTION, FARE_CONFIG_DOCUMENT_ID);
+    // Resolved through the registry rather than hardcoded, so this file stays
+    // identical across both website repositories. For Northern it resolves to the
+    // original "fare" document, so behaviour is unchanged.
+    const ref = doc(
+      getClientDb(),
+      FARE_CONFIG_COLLECTION,
+      getFareDocumentId(CURRENT_WEBSITE_ID),
+    );
 
     return onSnapshot(
       ref,

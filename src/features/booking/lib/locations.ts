@@ -3,32 +3,19 @@ import {
   loadGoogleMapsLibrary,
 } from "@/features/booking/lib/google-maps";
 import type { Location, LocationKind } from "@/features/booking/types/booking";
+import { AIRPORTS } from "../../../../functions/src/airports";
 
-export interface AirportTerminal {
-  id: string;
-  name: string;
-  address: string;
-}
+export {
+  AIRPORTS,
+  AIRPORT_LIST,
+  type Airport,
+  type AirportId,
+  type AirportTerminal,
+} from "../../../../functions/src/airports";
 
 // The real, fixed Sydney (Kingsford Smith) Airport terminals. Names are shown
-// in the "Airport Pickup" panel; addresses are geocoded to lat/lng for the fare.
-export const SYDNEY_AIRPORT_TERMINALS: AirportTerminal[] = [
-  {
-    id: "t1-international",
-    name: "T1 International",
-    address: "Sydney Airport T1 International, Departure Plaza, Mascot NSW 2020, Australia",
-  },
-  {
-    id: "t2-domestic",
-    name: "T2 Domestic",
-    address: "Sydney Airport T2 Domestic, Ross Smith Ave, Mascot NSW 2020, Australia",
-  },
-  {
-    id: "t3-domestic",
-    name: "T3 Domestic (Qantas)",
-    address: "Sydney Airport T3 Domestic, Qantas Dr, Mascot NSW 2020, Australia",
-  },
-];
+// in the airport panel; addresses are geocoded to lat/lng for the fare.
+export const SYDNEY_AIRPORT_TERMINALS = AIRPORTS.sydney.terminals;
 
 export const AUSTRALIAN_PLACE_PRESETS: Location[] = [
   {
@@ -37,6 +24,14 @@ export const AUSTRALIAN_PLACE_PRESETS: Location[] = [
     address: "Sydney Airport, Mascot NSW 2020, Australia",
     lat: -33.9399,
     lng: 151.1753,
+    source: "preset",
+  },
+  {
+    id: "western-sydney-airport",
+    label: "Western Sydney Airport (WSI)",
+    address: "Western Sydney International Airport, 40 Nancy Drive, Luddenham NSW 2745, Australia",
+    lat: AIRPORTS["western-sydney"].lat,
+    lng: AIRPORTS["western-sydney"].lng,
     source: "preset",
   },
   {

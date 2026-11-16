@@ -10,7 +10,8 @@ import {
 } from "./fare-config";
 import {
   deriveAirportDirection,
-  isRecognizedSydneyAirportLocation,
+  isActiveAirportTerminalId,
+  isRecognizedAirportLocation,
 } from "./airport-fare";
 import {
   calculateFareBreakdown,
@@ -47,6 +48,21 @@ const airport: Location = {
   address: "Sydney Airport, Mascot NSW, Australia",
   lat: -33.9399,
   lng: 151.1753,
+};
+// A geocoded WSI terminal: Google returns a place id, so only the coordinates identify it.
+const westernSydneyAirport: Location = {
+  id: "google-place-wsi",
+  label: "Western Sydney International Airport",
+  address: "Western Sydney International Airport, 40 Nancy Drive, Luddenham NSW 2745, Australia",
+  lat: -33.887206,
+  lng: 150.7199018,
+};
+const penrith: Location = {
+  id: "penrith",
+  label: "Penrith",
+  address: "Penrith NSW 2750, Australia",
+  lat: -33.7507,
+  lng: 150.6877,
 };
 
 function minimumFare(
@@ -124,6 +140,33 @@ describe("fare minimums and night percentage", () => {
 
   it("uses pickup when both endpoints are recognized as airport locations", () => {
     expect(deriveAirportDirection(airport, airport)).toBe("pickup");
+    expect(deriveAirportDirection(airport, westernSydneyAirport)).toBe("pickup");
+    expect(deriveAirportDirection(westernSydneyAirport, airport)).toBe("pickup");
+  });
+
+  it("gives Western Sydney Airport the same airport minimums and pickup toll", () => {
+    expect(minimumFare(westernSydneyAirport, penrith)?.finalFareCents).toBe(5125);
+    expect(minimumFare(westernSydneyAirport, penrith)?.airportPickupTollCents).toBe(625);
+    expect(minimumFare(penrith, westernSydneyAirport)?.finalFareCents).toBe(4000);
+    expect(minimumFare(penrith, westernSydneyAirport)?.airportPickupTollCents).toBe(0);
+  });
+
+  it("recognizes WSI by terminal id, preset id and coordinates, but not the nearby suburbs", () => {
+    expect(isActiveAirportTerminalId("wsi-terminal")).toBe(true);
+    expect(isActiveAirportTerminalId("t1-international")).toBe(true);
+    expect(isActiveAirportTerminalId("wsi-t2")).toBe(false);
+    expect(
+      isRecognizedAirportLocation({ ...penrith, id: "terminal-wsi-terminal" }),
+    ).toBe(true);
+    expect(
+      isRecognizedAirportLocation({ ...penrith, id: "western-sydney-airport" }),
+    ).toBe(true);
+    expect(isRecognizedAirportLocation(westernSydneyAirport)).toBe(true);
+    // Luddenham Public School, in the village ~2.7 km west of the terminal.
+    expect(
+      isRecognizedAirportLocation({ ...penrith, id: "luddenham", lat: -33.8811407, lng: 150.6918408 }),
+    ).toBe(false);
+    expect(isRecognizedAirportLocation(penrith)).toBe(false);
   });
 });
 
@@ -300,6 +343,39 @@ describe("distance-based fare adjustment and cent precision", () => {
 
     expect(clientFare).toMatchObject(serverFare);
   });
+
+  it("keeps the WSI terminal id and matches the server for a Western Sydney Airport pickup", () => {
+    const clientFare = calculateFareBreakdown({
+      pickup: westernSydneyAirport,
+      destination: penrith,
+      fixedPrice: true,
+      routeDistanceKm: 21.4,
+      vehicle: "Sedan",
+      passengerCount: 2,
+      luggage: 2,
+      babySeat: false,
+      fareConfig: DEFAULT_FARE_CONFIG,
+      bookingType: "later",
+      scheduledAt: "2026-11-03T10:00",
+      airportTerminalId: "wsi-terminal",
+    });
+    const serverFare = calculateFareAmounts(
+      {
+        distanceMeters: 21_400,
+        fixedPrice: true,
+        vehicle: "Sedan",
+        passengerCount: 2,
+        babySeat: false,
+        airportDirection: "pickup",
+        eveningPricingApplied: false,
+      },
+      DEFAULT_FARE_CONFIG,
+    );
+
+    expect(clientFare).toMatchObject(serverFare);
+    expect(clientFare?.airportDirection).toBe("pickup");
+    expect(clientFare?.airportTerminalId).toBe("wsi-terminal");
+  });
 });
 
 describe("dynamic fare estimates and online surcharge", () => {
@@ -387,7 +463,7 @@ describe("night window and Sydney time", () => {
 
   it("does not classify airport-like free text without a recognized location", () => {
     expect(
-      isRecognizedSydneyAirportLocation({
+      isRecognizedAirportLocation({
         ...cityPickup,
         id: "manual-airport-hotel",
         label: "Sydney Airport Hotel",

@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* A modal dialog disables pointer events on the body, where Google Places renders. */
+.pac-container {
+  pointer-events: auto;
+}
+
 :root {
   --primary-navy: #002d58;
   --accent-gold: #facc15;
@@ -23,6 +28,7 @@ body {
    band. Do not remove this — see memory: ios-overscroll-root-background. */
 html {
   background-color: var(--primary-navy);
+  scroll-padding-top: env(safe-area-inset-top, 0px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -39,6 +45,10 @@ html {
 
 body {
   margin: 0;
+  /* viewport-fit=cover lets landscape content extend underneath an iPhone notch.
+     Inset the document; fixed overlays provide their own matching padding. */
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   background: var(--background-light);
   color: #102033;
   font-family:
@@ -51,6 +61,66 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+/* A <fieldset> defaults to min-width: min-content, so a long unbroken child (e.g. a
+   truncated address) widens it past the screen instead of truncating. */
+fieldset {
+  min-width: 0;
+}
+
+/* Bound overlays to Safari's visible viewport, including short landscape screens. */
+.viewport-menu {
+  max-height: calc(100vh - 68px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 68px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.consent-panel {
+  max-height: calc(100vh - env(safe-area-inset-top, 0px));
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.viewport-dialog {
+  max-height: calc(100vh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.admin-bottom-nav {
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .consent-panel {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* iOS Safari gives date/time inputs a native intrinsic width that ignores width:100%
+   and pushes them (and their card) off-screen on narrow phones. It also centres the
+   value and collapses the height of an empty field. Normalise all of that. */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+input::-webkit-date-and-time-value {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: left;
 }
 
 @media (hover: none) and (pointer: coarse) {
@@ -77,6 +147,11 @@ select {
     100% 100%,
     100% 100%,
     100% 100%;
+}
+
+.legal-copy {
+  /* Contact email addresses and references must not expand the grid track. */
+  overflow-wrap: anywhere;
 }
 
 .legal-copy h2 {
@@ -133,4 +208,53 @@ select {
   margin-top: 0.25rem;
   color: var(--primary-navy);
   font-weight: 700;
+}
+
+/* Compact booking sections retain Northern's colours and focus treatment. */
+.compact-booking,
+.compact-booking > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.compact-trip-options,
+.compact-contact {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+}
+
+.compact-trip-options > div + div {
+  border-top: 1px solid #e2e8f0;
+}
+
+.compact-booking :is(.compact-trip-options, .compact-contact) button[aria-controls] {
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 0.875rem;
+}
+
+.compact-booking :is(.compact-trip-options, .compact-contact) [role="region"] {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.compact-booking .compact-contact button[data-invalid="true"] {
+  box-shadow: inset 0 0 0 1px #f87171;
+}
+
+.compact-booking :is(.compact-trip-options, .compact-contact) button[aria-controls]:focus-visible {
+  outline: 2px solid var(--primary-navy);
+  outline-offset: -3px;
+}
+
+.compact-booking input[type="datetime-local"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
 }
