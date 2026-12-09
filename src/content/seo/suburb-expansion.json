@@ -1,0 +1,2543 @@
+{
+  "Northern Beaches": [
+    {
+      "slug": "dee-why",
+      "name": "Dee Why",
+      "postcode": "2099",
+      "metaDescription": "Request a taxi in Dee Why for a local ride or Sydney Airport transfer. Find pickup advice for Dee Why Beach and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Dee Why. Find pickup advice for Dee Why Beach, Dee Why B-Line and nearby addresses.",
+      "intro": [
+        "The Strand curves past Dee Why Beach and its cafés. The town centre and B-Line are inland on Pittwater Road.",
+        "Beachfront rides work best from street level with a café or signed access as a landmark."
+      ],
+      "pickups": [
+        {
+          "name": "Dee Why Beach",
+          "note": "Name your café or the end of The Strand you can reach from the sand."
+        },
+        {
+          "name": "Dee Why B-Line",
+          "note": "Give the bus direction and meet outside the bus zone."
+        },
+        {
+          "name": "Dee Why Grand",
+          "note": "Specify the particular commercial entrance you are using."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I take a surfboard from Dee Why?",
+          "answer": "Give dispatch the board length and passenger count so they can check space."
+        },
+        {
+          "question": "Where should I wait after lunch on The Strand?",
+          "answer": "Choose a legal stopping place on the street and share the closest business."
+        }
+      ],
+      "nearby": [
+        "Brookvale",
+        "Collaroy",
+        "Freshwater"
+      ]
+    },
+    {
+      "slug": "brookvale",
+      "name": "Brookvale",
+      "postcode": "2100",
+      "metaDescription": "Request a taxi in Brookvale for a local ride or Sydney Airport transfer. Find pickup advice for Warringah Mall and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Brookvale. Find pickup advice for Warringah Mall, 4 Pines Park and nearby addresses.",
+      "intro": [
+        "Brookvale combines Warringah Mall, 4 Pines Park and a separate brewery and light-industrial area.",
+        "For a match, choose a meeting spot everyone can reach after the crowd leaves the gates."
+      ],
+      "pickups": [
+        {
+          "name": "Warringah Mall",
+          "note": "Identify your street exit or arrange to meet at the signed taxi rank."
+        },
+        {
+          "name": "4 Pines Park",
+          "note": "Name your gate and check match-day pickup instructions."
+        },
+        {
+          "name": "Brookvale brewery precinct",
+          "note": "Give the brewery's address and the public entrance to the building."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where is Mercure Sydney Manly Warringah?",
+          "answer": "Use 4 Victor Road in Brookvale and confirm the reception meeting point."
+        },
+        {
+          "question": "How do I arrange several Brookvale pickups?",
+          "answer": "List the exact addresses and the order you want to stop at them."
+        }
+      ],
+      "nearby": [
+        "Dee Why",
+        "Allambie Heights",
+        "Freshwater"
+      ]
+    },
+    {
+      "slug": "narrabeen",
+      "name": "Narrabeen",
+      "postcode": "2101",
+      "metaDescription": "Request a taxi in Narrabeen for a local ride or Sydney Airport transfer. Find pickup advice for Narrabeen Beach and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Narrabeen. Find pickup advice for Narrabeen Beach, Berry Reserve and nearby addresses.",
+      "intro": [
+        "Narrabeen's ocean beach and lagoon are separated by the peninsula. A pin on the water can send the car to the wrong shore.",
+        "Choose the reserve or street where you will finish the lagoon walk before arranging a ride."
+      ],
+      "pickups": [
+        {
+          "name": "Narrabeen Beach",
+          "note": "Specify the Ocean Street access or surf club you are near."
+        },
+        {
+          "name": "Berry Reserve",
+          "note": "Name the reserve and agree on a road-accessible spot off the lakefront."
+        },
+        {
+          "name": "Narrabeen B-Line",
+          "note": "Say which direction you came from and pick a stopping point outside the bus bay."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I get picked up after a lagoon walk?",
+          "answer": "Give the reserve and street where you finish, especially if ending on the Cromer or North Narrabeen side."
+        },
+        {
+          "question": "How should I book with beach equipment?",
+          "answer": "Tell dispatch the number and lengths of your bags or boards."
+        }
+      ],
+      "nearby": [
+        "Collaroy",
+        "Warriewood",
+        "Dee Why"
+      ]
+    },
+    {
+      "slug": "warriewood",
+      "name": "Warriewood",
+      "postcode": "2102",
+      "metaDescription": "Request a taxi in Warriewood for a local ride or Sydney Airport transfer. Find pickup advice for Warriewood Square and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Warriewood. Find pickup advice for Warriewood Square, Warriewood Beach and nearby addresses.",
+      "intro": [
+        "Warriewood Square and the wetlands are inland from the beach. Each has a different road approach.",
+        "The wetland paths emerge onto several streets. Choose the exit you will reach after walking."
+      ],
+      "pickups": [
+        {
+          "name": "Warriewood Square",
+          "note": "Name the shopping exit and mention a trolley or large bags."
+        },
+        {
+          "name": "Warriewood Beach",
+          "note": "Use the Narrabeen Park Parade beach access."
+        },
+        {
+          "name": "Warriewood Wetlands",
+          "note": "Give the signed entry or nearby street where you will leave the walking path."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I meet at the Warriewood Square bus stops?",
+          "answer": "Choose an accessible place outside the bus bays and name the closest centre entrance."
+        },
+        {
+          "question": "What about a townhouse pickup?",
+          "answer": "Use the street number and give the visitor-driveway instructions."
+        }
+      ],
+      "nearby": [
+        "Narrabeen",
+        "Mona Vale",
+        "Newport"
+      ]
+    },
+    {
+      "slug": "collaroy",
+      "name": "Collaroy",
+      "postcode": "2097",
+      "metaDescription": "Request a taxi in Collaroy for a local ride or Sydney Airport transfer. Find pickup advice for Collaroy Beach and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Collaroy. Find pickup advice for Collaroy Beach, Collaroy Ocean Pool and nearby addresses.",
+      "intro": [
+        "Collaroy's shops and bus stops face Pittwater Road. The beach and pool have their own access points.",
+        "Long Reef visitors should include the reserve, golf club or other actual destination in the request."
+      ],
+      "pickups": [
+        {
+          "name": "Collaroy Beach",
+          "note": "Identify the surf club or street-side access you can reach."
+        },
+        {
+          "name": "Collaroy Ocean Pool",
+          "note": "Leave time to walk up from the pool to the agreed road pickup."
+        },
+        {
+          "name": "Collaroy town centre",
+          "note": "Give the shop or side street and stay clear of the bus stops."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Are Collaroy Beach and Long Reef the same pickup?",
+          "answer": "Give the specific beach access or venue. The driver approaches them from different parts of the coast."
+        },
+        {
+          "question": "What should I include for a board bag?",
+          "answer": "List its length and the number of passengers before dispatch checks which vehicle suits."
+        }
+      ],
+      "nearby": [
+        "Narrabeen",
+        "Dee Why",
+        "Brookvale"
+      ]
+    },
+    {
+      "slug": "freshwater",
+      "name": "Freshwater",
+      "postcode": "2096",
+      "metaDescription": "Request a taxi in Freshwater for a local ride or Sydney Airport transfer. Find pickup advice for Freshwater village and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Freshwater. Find pickup advice for Freshwater village, Freshwater Beach and nearby addresses.",
+      "intro": [
+        "Freshwater's Lawrence Street village sits uphill from the coastal reserve.",
+        "Use the entrance for the venue where your trip will actually start, especially after an event at Harbord Diggers."
+      ],
+      "pickups": [
+        {
+          "name": "Freshwater village",
+          "note": "Give the Lawrence Street business or cross street."
+        },
+        {
+          "name": "Freshwater Beach",
+          "note": "Use the Kooloora Avenue access and meet at street level."
+        },
+        {
+          "name": "Harbord Diggers",
+          "note": "Ask venue staff which public entry to use for collection."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where should I book after a coastal walk?",
+          "answer": "Use the street you finish at, including the correct suburb if you end in Curl Curl or Queenscliff."
+        },
+        {
+          "question": "Should I use Lawrence Street for beach collection?",
+          "answer": "If you are by the sand, use the beach access you can reach."
+        }
+      ],
+      "nearby": [
+        "Curl Curl",
+        "Brookvale",
+        "Manly"
+      ]
+    },
+    {
+      "slug": "curl-curl",
+      "name": "Curl Curl",
+      "postcode": "2096",
+      "metaDescription": "Request a taxi in Curl Curl for a local ride or Sydney Airport transfer. Find pickup advice for South Curl Curl and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Curl Curl. Find pickup advice for South Curl Curl, Curl Curl Lagoon and nearby addresses.",
+      "intro": [
+        "South Curl Curl and North Curl Curl are separate pickups on either side of the beach and lagoon area.",
+        "A cliff walk can end at a different street. Share a surf club name or an exact address for the return."
+      ],
+      "pickups": [
+        {
+          "name": "South Curl Curl",
+          "note": "Name the southern surf club or Carrington Parade access."
+        },
+        {
+          "name": "Curl Curl Lagoon",
+          "note": "Use the field or street entry where you will exit the lagoon path."
+        },
+        {
+          "name": "John Fisher Park",
+          "note": "Give the field and public driveway or road where the group will stand."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I be picked up from the north end instead?",
+          "answer": "Use North Curl Curl and the beach access on that side as your pickup."
+        },
+        {
+          "question": "How much time should I allow after a swim?",
+          "answer": "Leave time to pack equipment and walk up to the agreed roadside spot."
+        }
+      ],
+      "nearby": [
+        "Freshwater",
+        "Dee Why",
+        "Brookvale"
+      ]
+    },
+    {
+      "slug": "balgowlah",
+      "name": "Balgowlah",
+      "postcode": "2093",
+      "metaDescription": "Request a taxi in Balgowlah for a local ride or Sydney Airport transfer. Find pickup advice for Stockland Balgowlah and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Balgowlah. Find pickup advice for Stockland Balgowlah, Sydney Road village and nearby addresses.",
+      "intro": [
+        "The Sydney Road shops, Stockland and North Harbour foreshore serve different parts of Balgowlah.",
+        "If a walk takes you towards Forty Baskets Beach, check which suburb and street you will finish on."
+      ],
+      "pickups": [
+        {
+          "name": "Stockland Balgowlah",
+          "note": "Name your shopping exit and confirm with staff where a car can meet."
+        },
+        {
+          "name": "Sydney Road village",
+          "note": "Identify the café or side street where you will be ready."
+        },
+        {
+          "name": "North Harbour Reserve",
+          "note": "Walk to the agreed vehicle access and name the uphill street or driveway."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I add a pickup in Manly?",
+          "answer": "Enter the Manly street address and tell dispatch which passengers to collect there."
+        },
+        {
+          "question": "Which suburb should I enter for Forty Baskets Beach?",
+          "answer": "Use the actual Balgowlah Heights road access if your walk finishes there."
+        }
+      ],
+      "nearby": [
+        "Seaforth",
+        "Manly",
+        "Fairlight"
+      ]
+    },
+    {
+      "slug": "seaforth",
+      "name": "Seaforth",
+      "postcode": "2092",
+      "metaDescription": "Request a taxi in Seaforth for a local ride or Sydney Airport transfer. Find pickup advice for Seaforth village and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Seaforth. Find pickup advice for Seaforth village, Seaforth Oval and nearby addresses.",
+      "intro": [
+        "Seaforth sits above the Spit Bridge approach. The Sydney Road village and streets heading down towards Middle Harbour use different access.",
+        "At homes on a slope, tell dispatch where passengers and luggage can reach the car."
+      ],
+      "pickups": [
+        {
+          "name": "Seaforth village",
+          "note": "Give the Sydney Road business or adjoining street."
+        },
+        {
+          "name": "Seaforth Oval",
+          "note": "Name the ground and the public access from Wakehurst Parkway."
+        },
+        {
+          "name": "Middle Harbour side",
+          "note": "Include driveway level or shared-lane instructions for home collection."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I be picked up after crossing the Spit Bridge?",
+          "answer": "Leave the bridge and give the suburb and street of a legal meeting point on the side you reach."
+        },
+        {
+          "question": "How should I time a flight departure from Seaforth?",
+          "answer": "Allow for Spit and Military Road traffic and the check-in deadline for your terminal."
+        }
+      ],
+      "nearby": [
+        "Balgowlah",
+        "Manly",
+        "Mosman"
+      ]
+    },
+    {
+      "slug": "avalon-beach",
+      "name": "Avalon Beach",
+      "postcode": "2107",
+      "metaDescription": "Request a taxi in Avalon Beach for a local ride or Sydney Airport transfer. Find pickup advice for Avalon Beach and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Avalon Beach. Find pickup advice for Avalon Beach, Avalon village and nearby addresses.",
+      "intro": [
+        "Avalon village centres on Avalon Parade, with the beach and surf club across the Pittwater Road corridor.",
+        "Holiday rentals on a slope are easier to find with a signed driveway or street-number landmark."
+      ],
+      "pickups": [
+        {
+          "name": "Avalon Beach",
+          "note": "Name the surf club or the side of the beach car park you can reach."
+        },
+        {
+          "name": "Avalon village",
+          "note": "Give the Avalon Parade shop or your nearest lane."
+        },
+        {
+          "name": "Avalon Recreation Centre",
+          "note": "Use the centre's entrance when the trip begins after an event."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I bring longboard bags?",
+          "answer": "Give dispatch their length when you request your ride so they can check the available space."
+        },
+        {
+          "question": "How do I request a late pickup after dinner?",
+          "answer": "Agree a public meeting place and a time when the entire group will be ready."
+        }
+      ],
+      "nearby": [
+        "Newport",
+        "Palm Beach",
+        "Mona Vale"
+      ]
+    },
+    {
+      "slug": "newport",
+      "name": "Newport",
+      "postcode": "2106",
+      "metaDescription": "Request a taxi in Newport for a local ride or Sydney Airport transfer. Find pickup advice for Newport Beach and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Newport. Find pickup advice for Newport Beach, Newport village and nearby addresses.",
+      "intro": [
+        "Newport's ocean beach and Pittwater marinas are on opposite sides of the village.",
+        "Ask a waterfront venue which driveway it uses for taxis, especially on function days."
+      ],
+      "pickups": [
+        {
+          "name": "Newport Beach",
+          "note": "Use the signed beach or surf-club entrance for collection on the ocean side."
+        },
+        {
+          "name": "Newport village",
+          "note": "Name the Pittwater Road business and adjoining street."
+        },
+        {
+          "name": "The Newport",
+          "note": "Give the Queens Parade venue entrance for a pickup after a meal."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do I identify my Newport marina?",
+          "answer": "Use the marina name and street address and meet at its public vehicle entrance."
+        },
+        {
+          "question": "Can I organise both legs before a function?",
+          "answer": "Give dispatch the outward trip and the return address and time together."
+        }
+      ],
+      "nearby": [
+        "Avalon Beach",
+        "Mona Vale",
+        "Warriewood"
+      ]
+    },
+    {
+      "slug": "palm-beach",
+      "name": "Palm Beach",
+      "postcode": "2108",
+      "metaDescription": "Request a taxi in Palm Beach for a local ride or Sydney Airport transfer. Find pickup advice for Palm Beach Wharf and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Palm Beach. Find pickup advice for Palm Beach Wharf, Palm Beach oceanfront and nearby addresses.",
+      "intro": [
+        "Palm Beach has a surf beach on the ocean side and a ferry wharf facing Pittwater. Governor Phillip Park serves the Barrenjoey walk.",
+        "Choose the pickup based on where your ferry or walk finishes, with time to reach the road."
+      ],
+      "pickups": [
+        {
+          "name": "Palm Beach Wharf",
+          "note": "Use the Barrenjoey Road wharf side for a ferry connection."
+        },
+        {
+          "name": "Palm Beach oceanfront",
+          "note": "Name the surf club or access on the ocean side."
+        },
+        {
+          "name": "Governor Phillip Park",
+          "note": "Agree on a road-accessible point near the track start."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a car collect me at Barrenjoey Lighthouse?",
+          "answer": "Meet at the agreed park vehicle access after walking down from the lighthouse."
+        },
+        {
+          "question": "Can I arrange a pickup after a Central Coast ferry?",
+          "answer": "Use Palm Beach Wharf and allow time for ferry delays, disembarking and bags."
+        }
+      ],
+      "nearby": [
+        "Avalon Beach",
+        "Newport",
+        "Mona Vale"
+      ]
+    },
+    {
+      "slug": "belrose",
+      "name": "Belrose",
+      "postcode": "2085",
+      "metaDescription": "Request a taxi in Belrose for a local ride or Sydney Airport transfer. Find pickup advice for Glenrose Village and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Belrose. Find pickup advice for Glenrose Village, Glen Street Theatre and nearby addresses.",
+      "intro": [
+        "Belrose's Glenrose Village and Forest Way residential streets are separate from the commercial sites off Mona Vale Road.",
+        "Warehouse freight gates and reception entrances may be on different streets. Give the public entrance."
+      ],
+      "pickups": [
+        {
+          "name": "Glenrose Village",
+          "note": "Name the side of the centre and the exit nearest you."
+        },
+        {
+          "name": "Glen Street Theatre",
+          "note": "Ask where to meet a car after the audience leaves."
+        },
+        {
+          "name": "Belrose Super Centre",
+          "note": "Give the shop or level and the centre entrance you can reach."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I request a ride after a Garigal walk?",
+          "answer": "Choose a road or car park where you will finish and check current access before setting out."
+        },
+        {
+          "question": "Are Glenrose Village and Belrose Super Centre different stops?",
+          "answer": "Yes. Include the centre name and its street or shop entrance."
+        }
+      ],
+      "nearby": [
+        "Frenchs Forest",
+        "Beacon Hill",
+        "Allambie Heights"
+      ]
+    },
+    {
+      "slug": "beacon-hill",
+      "name": "Beacon Hill",
+      "postcode": "2100",
+      "metaDescription": "Request a taxi in Beacon Hill for a local ride or Sydney Airport transfer. Find pickup advice for Beacon Hill Oval and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Beacon Hill. Find pickup advice for Beacon Hill Oval, Governor Phillip Lookout and nearby addresses.",
+      "intro": [
+        "Beacon Hill's hillside streets sit above Brookvale, with Warringah Road serving the southern side.",
+        "For a school or playing-field pickup, the public gate and an adjacent street are better than a grounds pin."
+      ],
+      "pickups": [
+        {
+          "name": "Beacon Hill Oval",
+          "note": "Name the ground and the public street access."
+        },
+        {
+          "name": "Governor Phillip Lookout",
+          "note": "Use the car park or nearby road you can walk to."
+        },
+        {
+          "name": "Beacon Hill Public School area",
+          "note": "Specify the frontage and stay outside signed school queues."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I add Northern Beaches Hospital to the booking?",
+          "answer": "Enter the Frenchs Forest hospital building and public entrance as a separate stop."
+        },
+        {
+          "question": "Where should I meet at a house with a steep drive?",
+          "answer": "Give the street number and say whether you can bring luggage to street level."
+        }
+      ],
+      "nearby": [
+        "Brookvale",
+        "Allambie Heights",
+        "Frenchs Forest"
+      ]
+    },
+    {
+      "slug": "allambie-heights",
+      "name": "Allambie Heights",
+      "postcode": "2100",
+      "metaDescription": "Request a taxi in Allambie Heights for a local ride or Sydney Airport transfer. Find pickup advice for Allambie Heights village and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Allambie Heights. Find pickup advice for Allambie Heights village, Manly Dam trail access and nearby addresses.",
+      "intro": [
+        "Allambie Road links the village with surrounding residential streets and the Brookvale side of the district.",
+        "For pickups after a Manly Dam walk, name the trail exit that takes you back to a public road."
+      ],
+      "pickups": [
+        {
+          "name": "Allambie Heights village",
+          "note": "Give the shop frontage or adjoining street by the village."
+        },
+        {
+          "name": "Manly Dam trail access",
+          "note": "Provide your exact exit and confirm the road can be reached by car."
+        },
+        {
+          "name": "Allambie Heights Oval",
+          "note": "Name the sports entry and include any bulky equipment."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a taxi reach every Manly Dam path?",
+          "answer": "Choose the signed road entry you will walk to and give its street as pickup."
+        },
+        {
+          "question": "Can I book from Warringah Mall to Allambie Heights?",
+          "answer": "Use the mall exit for pickup and the full home or venue address for drop-off."
+        }
+      ],
+      "nearby": [
+        "Beacon Hill",
+        "Brookvale",
+        "Frenchs Forest"
+      ]
+    }
+  ],
+  "Fairfield and Liverpool": [
+    {
+      "slug": "fairfield",
+      "name": "Fairfield",
+      "postcode": "2165",
+      "metaDescription": "Request a taxi in Fairfield for a local ride or Sydney Airport transfer. Find pickup advice for Fairfield Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Fairfield. Find pickup advice for Fairfield Station, Fairfield Forum and nearby addresses.",
+      "intro": [
+        "Fairfield station and the Spencer Street shopping area sit near the town centre. The showground is a separate trip in the wider council area.",
+        "For events, use the facility and suburb from your ticket before sending a request."
+      ],
+      "pickups": [
+        {
+          "name": "Fairfield Station",
+          "note": "Give your exit and meet clear of the bus interchange."
+        },
+        {
+          "name": "Fairfield Forum",
+          "note": "Name the street exit nearest your shops."
+        },
+        {
+          "name": "Fairfield Leisure Centre",
+          "note": "Use the public entrance after a lesson or swim."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Which address do I use for Fairfield Showground?",
+          "answer": "Use the showground on Smithfield Road in Prairiewood and give the event gate."
+        },
+        {
+          "question": "Can I book a car to meet my train?",
+          "answer": "Allow time to leave the platform and walk to the agreed station-side street."
+        }
+      ],
+      "nearby": [
+        "Cabramatta",
+        "Canley Vale",
+        "Smithfield"
+      ]
+    },
+    {
+      "slug": "cabramatta",
+      "name": "Cabramatta",
+      "postcode": "2166",
+      "metaDescription": "Request a taxi in Cabramatta for a local ride or Sydney Airport transfer. Find pickup advice for Cabramatta Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Cabramatta. Find pickup advice for Cabramatta Station, Freedom Plaza and nearby addresses.",
+      "intro": [
+        "Cabramatta's dining and grocery streets cluster near the railway around John Street and Freedom Plaza.",
+        "Choose a street-side gathering point for busy meal and festival pickups, and check event access before choosing a time."
+      ],
+      "pickups": [
+        {
+          "name": "Cabramatta Station",
+          "note": "Name the side of the tracks you will leave from."
+        },
+        {
+          "name": "Freedom Plaza",
+          "note": "Walk out to an agreed road pickup and give the nearest cross street."
+        },
+        {
+          "name": "Cabramatta Plaza",
+          "note": "Name the nearest entrance and include your bag count."
+        },
+        {
+          "name": "Cabravale Leisure Centre",
+          "note": "Use the public entrance at 30 Broomfield Street when leaving a gym or swim session."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I book outside a restaurant in Freedom Plaza?",
+          "answer": "Use the restaurant as a landmark and give the road where you can actually wait."
+        },
+        {
+          "question": "What if John Street is closed for an event?",
+          "answer": "Choose a permitted point beyond the closure and share it with the whole group."
+        }
+      ],
+      "nearby": [
+        "Canley Vale",
+        "Canley Heights",
+        "Fairfield"
+      ]
+    },
+    {
+      "slug": "canley-vale",
+      "name": "Canley Vale",
+      "postcode": "2166",
+      "metaDescription": "Request a taxi in Canley Vale for a local ride or Sydney Airport transfer. Find pickup advice for Canley Vale Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Canley Vale. Find pickup advice for Canley Vale Station, Canley Vale Road shops and nearby addresses.",
+      "intro": [
+        "Canley Vale's railway, shops and Westacott Cottage sit near the centre. The Prospect Creek paths extend away from the station.",
+        "Give the suburb explicitly if the event or restaurant also mentions Cabramatta or Canley Heights."
+      ],
+      "pickups": [
+        {
+          "name": "Canley Vale Station",
+          "note": "Name the exit and street on your side of the tracks."
+        },
+        {
+          "name": "Canley Vale Road shops",
+          "note": "State the business and agree a nearby roadside meeting point."
+        },
+        {
+          "name": "Westacott Cottage",
+          "note": "Use Railway Parade and agree on a roadside point near the arts and crafts centre."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do I arrange a pickup after dinner?",
+          "answer": "Use the restaurant address and the street meeting point the group can reach after paying."
+        },
+        {
+          "question": "Should I use the station to book from Canley Heights shops?",
+          "answer": "Use the actual Canley Heights shop unless you plan to walk to the station."
+        }
+      ],
+      "nearby": [
+        "Canley Heights",
+        "Cabramatta",
+        "Fairfield"
+      ],
+      "sources": [
+        {
+          "href": "https://www.fairfieldcity.nsw.gov.au/Business/Town-Centres/Canley-Vale",
+          "label": "Fairfield City Council’s Canley Vale guide"
+        }
+      ]
+    },
+    {
+      "slug": "canley-heights",
+      "name": "Canley Heights",
+      "postcode": "2166",
+      "metaDescription": "Request a taxi in Canley Heights for a local ride or Sydney Airport transfer. Find pickup advice for Canley Vale Road dining and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Canley Heights. Find pickup advice for Canley Vale Road dining, Canley Heights town centre and nearby addresses.",
+      "intro": [
+        "Canley Heights has a dining strip around Canley Vale Road and residential streets behind the shops.",
+        "Gather the whole group at one storefront or side street before arranging collection from the restaurant area."
+      ],
+      "pickups": [
+        {
+          "name": "Canley Vale Road dining",
+          "note": "Include the restaurant and Canley Heights address."
+        },
+        {
+          "name": "Canley Heights town centre",
+          "note": "Name the particular shop or a legal stop on the side street."
+        },
+        {
+          "name": "Canley Heights Public School area",
+          "note": "Identify the frontage and stay clear of signed school zones."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I book a shared ride with several drop-offs?",
+          "answer": "List the stops in order and provide the number of people leaving the restaurant."
+        },
+        {
+          "question": "Where do I book a taxi after dinner on a busy night?",
+          "answer": "Name the venue and agree on one nearby place where passenger vehicles can stop."
+        }
+      ],
+      "nearby": [
+        "Canley Vale",
+        "Cabramatta",
+        "Bonnyrigg"
+      ]
+    },
+    {
+      "slug": "wetherill-park",
+      "name": "Wetherill Park",
+      "postcode": "2164",
+      "metaDescription": "Request a taxi in Wetherill Park for a local ride or Sydney Airport transfer. Find pickup advice for Greenway Plaza and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Wetherill Park. Find pickup advice for Greenway Plaza, Wetherill Park industrial estate and nearby addresses.",
+      "intro": [
+        "Wetherill Park spans large industrial estates and suburban shopping areas near Western Sydney Parklands.",
+        "Factory gates often differ from office reception. Confirm the visitor road and unit number before a work pickup."
+      ],
+      "pickups": [
+        {
+          "name": "Greenway Plaza",
+          "note": "Name the shop entrance or car-park approach you can reach."
+        },
+        {
+          "name": "Wetherill Park industrial estate",
+          "note": "Give the street number and unit, especially on long streets such as Victoria Street."
+        },
+        {
+          "name": "The Horsley Drive businesses",
+          "note": "Name the marked visitor driveway for your actual premises."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is Stockland Wetherill Park in Wetherill Park?",
+          "answer": "The centre lists its address in Prairiewood. Select its named entrance and correct address."
+        },
+        {
+          "question": "How can I book at the end of my shift?",
+          "answer": "Provide the time you can leave and a gate clear of truck movements."
+        }
+      ],
+      "nearby": [
+        "Smithfield",
+        "Bossley Park",
+        "Fairfield"
+      ]
+    },
+    {
+      "slug": "smithfield",
+      "name": "Smithfield",
+      "postcode": "2164",
+      "metaDescription": "Request a taxi in Smithfield for a local ride or Sydney Airport transfer. Find pickup advice for Smithfield town centre and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Smithfield. Find pickup advice for Smithfield town centre, Brenan Park and nearby addresses.",
+      "intro": [
+        "Smithfield's Cumberland Highway corridor has large industrial sites as well as town-centre and residential addresses.",
+        "Use the street number with the business name, as a tenant may have more than one gate or warehouse."
+      ],
+      "pickups": [
+        {
+          "name": "Smithfield town centre",
+          "note": "Name the business and whether you are on a side street or the highway frontage."
+        },
+        {
+          "name": "Brenan Park",
+          "note": "Give the sports field or playground exit you plan to use."
+        },
+        {
+          "name": "Smithfield industrial estate",
+          "note": "Provide a unit or gate and say which access is for visitors."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I book to a site office?",
+          "answer": "Ask the office for its public visitor address and tell dispatch about controlled entry."
+        },
+        {
+          "question": "Where should a night shift pickup meet?",
+          "answer": "Choose a gate that will remain open after your shift and meet clear of freight traffic."
+        }
+      ],
+      "nearby": [
+        "Wetherill Park",
+        "Fairfield",
+        "Bossley Park"
+      ]
+    },
+    {
+      "slug": "bossley-park",
+      "name": "Bossley Park",
+      "postcode": "2176",
+      "metaDescription": "Request a taxi in Bossley Park for a local ride or Sydney Airport transfer. Find pickup advice for Club Marconi and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Bossley Park. Find pickup advice for Club Marconi, Prairiewood shopping precinct and nearby addresses.",
+      "intro": [
+        "Bossley Park's clubs and neighbourhood shops lie west of the Prairiewood shopping and hospital precinct.",
+        "For a function or sports pickup, the club name and car entry are more precise than a pin on the field."
+      ],
+      "pickups": [
+        {
+          "name": "Club Marconi",
+          "note": "Confirm the public entrance for your event with venue staff."
+        },
+        {
+          "name": "Prairiewood shopping precinct",
+          "note": "If walking east, specify the centre and exit where you will stop."
+        },
+        {
+          "name": "Bossley Park High School area",
+          "note": "Give the gate or adjoining street and check stopping signs."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I request a taxi after a Club Marconi function?",
+          "answer": "Agree with the venue where the group will gather and choose a time after the function."
+        },
+        {
+          "question": "How do I request a pickup near Fairfield Hospital?",
+          "answer": "Select its Prairiewood public entrance if you will meet there. Use the Bossley Park address for door pickup."
+        }
+      ],
+      "nearby": [
+        "Wetherill Park",
+        "Bonnyrigg",
+        "Smithfield"
+      ]
+    },
+    {
+      "slug": "bonnyrigg",
+      "name": "Bonnyrigg",
+      "postcode": "2177",
+      "metaDescription": "Request a taxi in Bonnyrigg for a local ride or Sydney Airport transfer. Find pickup advice for Bonnyrigg Plaza and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Bonnyrigg. Find pickup advice for Bonnyrigg Plaza, Bonnyrigg interchange and nearby addresses.",
+      "intro": [
+        "Bonnyrigg Plaza and the interchange form a local centre. Religious and sporting venues have separate access along surrounding streets.",
+        "After a gathering, choose a gate outside temporary crowd-control areas and allow time to walk out."
+      ],
+      "pickups": [
+        {
+          "name": "Bonnyrigg Plaza",
+          "note": "Name the shop closest to your way out and the entrance you will reach."
+        },
+        {
+          "name": "Bonnyrigg interchange",
+          "note": "Agree a point away from the bus bays and share your arrival side."
+        },
+        {
+          "name": "Bonnyrigg sports venues",
+          "note": "Identify the club or field and adjacent car entrance."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do I plan a pickup after a temple event?",
+          "answer": "Give the venue and exit from event directions, with time to walk there after the service."
+        },
+        {
+          "question": "Is Bonnyrigg Heights a separate address?",
+          "answer": "Enter Bonnyrigg Heights if that is on the street address and check the map pin before sending."
+        }
+      ],
+      "nearby": [
+        "Bossley Park",
+        "Canley Heights",
+        "Liverpool"
+      ]
+    },
+    {
+      "slug": "warwick-farm",
+      "name": "Warwick Farm",
+      "postcode": "2170",
+      "metaDescription": "Request a taxi in Warwick Farm for a local ride or Sydney Airport transfer. Find pickup advice for Warwick Farm Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Warwick Farm. Find pickup advice for Warwick Farm Station, Warwick Farm Racecourse and nearby addresses.",
+      "intro": [
+        "Warwick Farm's station, racecourse and Inglis precinct are distinct pickup destinations.",
+        "On race or sale days, check which gate is open to passenger traffic before choosing your return point."
+      ],
+      "pickups": [
+        {
+          "name": "Warwick Farm Station",
+          "note": "Give your exit street and a pickup time after you reach it."
+        },
+        {
+          "name": "Warwick Farm Racecourse",
+          "note": "Use the gate on your ticket and read the event pickup instructions."
+        },
+        {
+          "name": "Riverside Stables and The William Inglis Hotel",
+          "note": "Identify the sales or hotel entrance on your confirmation."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I book back to Sydney after the races?",
+          "answer": "Choose an event-approved street pickup and allow time for the crowd to leave."
+        },
+        {
+          "question": "Which address do I give if I am leaving the Inglis hotel?",
+          "answer": "Select the hotel and reception entrance, even if you arrived through the sales complex."
+        }
+      ],
+      "nearby": [
+        "Liverpool",
+        "Cabramatta",
+        "Moorebank"
+      ]
+    },
+    {
+      "slug": "casula",
+      "name": "Casula",
+      "postcode": "2170",
+      "metaDescription": "Request a taxi in Casula for a local ride or Sydney Airport transfer. Find pickup advice for Casula Powerhouse Arts Centre and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Casula. Find pickup advice for Casula Powerhouse Arts Centre, Casula Station and nearby addresses.",
+      "intro": [
+        "Casula's railway and arts centre sit by the Georges River, below the main shopping area near the Hume Highway.",
+        "For a theatre or riverside pickup, choose the vehicle entrance where your party can reach the road."
+      ],
+      "pickups": [
+        {
+          "name": "Casula Powerhouse Arts Centre",
+          "note": "Use Powerhouse Road and check event-specific access."
+        },
+        {
+          "name": "Casula Station",
+          "note": "Give the public access point and allow time to leave the platform."
+        },
+        {
+          "name": "Casula Mall",
+          "note": "Name the shop exit where you will be ready with bags."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where can I meet after a Powerhouse performance?",
+          "answer": "Check which entry the venue keeps open after the show and walk there before collection."
+        },
+        {
+          "question": "Should I enter the mall for a train connection?",
+          "answer": "Enter the station exit for a rail trip. Use the mall only when waiting at its own address."
+        }
+      ],
+      "nearby": [
+        "Liverpool",
+        "Prestons",
+        "Glenfield"
+      ]
+    },
+    {
+      "slug": "prestons",
+      "name": "Prestons",
+      "postcode": "2170",
+      "metaDescription": "Request a taxi in Prestons for a local ride or Sydney Airport transfer. Find pickup advice for Prestons industrial estate and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Prestons. Find pickup advice for Prestons industrial estate, Prestons Shopping Village and nearby addresses.",
+      "intro": [
+        "Prestons combines housing with logistics sites around the M5 and M7 approaches.",
+        "Give the unit and visitor driveway when a company has several warehouses or a private internal road."
+      ],
+      "pickups": [
+        {
+          "name": "Prestons industrial estate",
+          "note": "Name the warehouse and gate for your shift or visit."
+        },
+        {
+          "name": "Prestons Shopping Village",
+          "note": "Tell dispatch the shop closest to your car-park exit."
+        },
+        {
+          "name": "Ash Road residential area",
+          "note": "Include the house number and clear driveway instructions."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I meet at a loading dock after work?",
+          "answer": "Confirm where passenger vehicles are allowed and choose the visitor-accessible entry."
+        },
+        {
+          "question": "What if my estate is new?",
+          "answer": "Check the selected pin and give a signed cross street if the house entrance is hard to find."
+        }
+      ],
+      "nearby": [
+        "Casula",
+        "Edmondson Park",
+        "Liverpool"
+      ]
+    },
+    {
+      "slug": "moorebank",
+      "name": "Moorebank",
+      "postcode": "2170",
+      "metaDescription": "Request a taxi in Moorebank for a local ride or Sydney Airport transfer. Find pickup advice for Moorebank Shopping Village and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Moorebank. Find pickup advice for Moorebank Shopping Village, Moorebank Logistics Park and nearby addresses.",
+      "intro": [
+        "Moorebank's shops, river recreation areas and logistics precinct have separate approaches.",
+        "Request an industrial pickup using the tenant name and a gate your passenger can reach."
+      ],
+      "pickups": [
+        {
+          "name": "Moorebank Shopping Village",
+          "note": "Use the Stockton Avenue frontage or the entrance you can reach."
+        },
+        {
+          "name": "Moorebank Logistics Park",
+          "note": "Confirm the visitor address with site staff and mention any gate restrictions."
+        },
+        {
+          "name": "Georges River reserves",
+          "note": "Use the specific facility or signed reserve road entry."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I meet outside the logistics park?",
+          "answer": "Agree on a publicly accessible point with site staff and dispatch before the shift ends."
+        },
+        {
+          "question": "What do I enter for Liverpool Hospital?",
+          "answer": "Use your Moorebank street as pickup and the intended hospital building or clinic as drop-off."
+        }
+      ],
+      "nearby": [
+        "Liverpool",
+        "Warwick Farm",
+        "Casula"
+      ]
+    },
+    {
+      "slug": "glenfield",
+      "name": "Glenfield",
+      "postcode": "2167",
+      "metaDescription": "Request a taxi in Glenfield for a local ride or Sydney Airport transfer. Find pickup advice for Glenfield Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Glenfield. Find pickup advice for Glenfield Station, Glenfield Road shops and nearby addresses.",
+      "intro": [
+        "Glenfield is a rail junction with local shops and housing beyond the station interchange.",
+        "Agree on an exit and street address before meeting a passenger arriving by train."
+      ],
+      "pickups": [
+        {
+          "name": "Glenfield Station",
+          "note": "Name the exit side and a place clear of bus operations."
+        },
+        {
+          "name": "Railway Parade shops",
+          "note": "Give the business or cross street if meeting away from the interchange."
+        },
+        {
+          "name": "Glenfield Public School area",
+          "note": "State the frontage or gate and check the street's stopping signs."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Will a general Glenfield pin work for station pickup?",
+          "answer": "Enter the station by name and give the actual exit, as a suburb pin may sit away from the tracks."
+        },
+        {
+          "question": "Can I go from Glenfield station to a flight with luggage?",
+          "answer": "Give the terminal, your train arrival and time to walk out with your bags."
+        }
+      ],
+      "nearby": [
+        "Casula",
+        "Macquarie Fields",
+        "Edmondson Park"
+      ]
+    }
+  ],
+  "Blacktown and surrounds": [
+    {
+      "slug": "mount-druitt",
+      "name": "Mount Druitt",
+      "postcode": "2770",
+      "metaDescription": "Request a taxi in Mount Druitt for a local ride or Sydney Airport transfer. Find pickup advice for Mount Druitt Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Mount Druitt. Find pickup advice for Mount Druitt Station, Westfield Mt Druitt and nearby addresses.",
+      "intro": [
+        "Mount Druitt's station, Westfield and hospital serve different parts of the centre.",
+        "Hospital passengers should follow the appointment or discharge paperwork for the correct building and public door."
+      ],
+      "pickups": [
+        {
+          "name": "Mount Druitt Station",
+          "note": "Identify the interchange exit and meet away from the bus bays."
+        },
+        {
+          "name": "Westfield Mt Druitt",
+          "note": "Give the shopping entrance nearest you."
+        },
+        {
+          "name": "Mount Druitt Hospital",
+          "note": "Use your specific building or public door."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I choose the station or Westfield when leaving the shops?",
+          "answer": "Use the place where you will wait. If you walk to the station, give the exit there."
+        },
+        {
+          "question": "Can I arrange a hospital discharge pickup?",
+          "answer": "Confirm the ready time with staff and tell dispatch about the door and mobility needs."
+        }
+      ],
+      "nearby": [
+        "Rooty Hill",
+        "Minchinbury",
+        "St Marys"
+      ]
+    },
+    {
+      "slug": "rooty-hill",
+      "name": "Rooty Hill",
+      "postcode": "2766",
+      "metaDescription": "Request a taxi in Rooty Hill for a local ride or Sydney Airport transfer. Find pickup advice for Rooty Hill Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Rooty Hill. Find pickup advice for Rooty Hill Station, West HQ and nearby addresses.",
+      "intro": [
+        "The station is distinct from West HQ, where the Sydney Coliseum Theatre, hotel and club operate in one precinct.",
+        "When more than one event finishes, share the venue name and set one meeting point for your party."
+      ],
+      "pickups": [
+        {
+          "name": "Rooty Hill Station",
+          "note": "Give the street-side exit on your side of the line."
+        },
+        {
+          "name": "West HQ",
+          "note": "Name the actual hotel, club or theatre entrance you will reach."
+        },
+        {
+          "name": "Rooty Hill sports grounds",
+          "note": "Give the field or facility and visitor driveway from the public road."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where should I meet after a Sydney Coliseum show?",
+          "answer": "Check the venue's current directions and agree on the exit your group will take."
+        },
+        {
+          "question": "Is Novotel Sydney West HQ a station pickup?",
+          "answer": "Book its Railway Street hotel entrance if you will be waiting there."
+        }
+      ],
+      "nearby": [
+        "Mount Druitt",
+        "Doonside",
+        "Minchinbury"
+      ]
+    },
+    {
+      "slug": "doonside",
+      "name": "Doonside",
+      "postcode": "2767",
+      "metaDescription": "Request a taxi in Doonside for a local ride or Sydney Airport transfer. Find pickup advice for Doonside Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Doonside. Find pickup advice for Doonside Station, Featherdale Sydney Wildlife Park and nearby addresses.",
+      "intro": [
+        "Doonside's station and Featherdale Sydney Wildlife Park are separate destinations. Nurragingy Reserve has its own gates and access hours.",
+        "Book the return from the attraction where the family will finish if visiting several in one day."
+      ],
+      "pickups": [
+        {
+          "name": "Doonside Station",
+          "note": "Name the exit street from your platform."
+        },
+        {
+          "name": "Featherdale Sydney Wildlife Park",
+          "note": "Use the Kildare Road entrance or the address on your ticket."
+        },
+        {
+          "name": "Nurragingy Reserve",
+          "note": "Check gate hours and give the visitor car park or public gate."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I request child seats for a Featherdale outing?",
+          "answer": "Give dispatch the children's ages, group size and any pram before it checks vehicle availability."
+        },
+        {
+          "question": "Where should I book after a Doonside picnic?",
+          "answer": "Choose the gate or nearby road you can walk to with your gear."
+        }
+      ],
+      "nearby": [
+        "Rooty Hill",
+        "Blacktown",
+        "Mount Druitt"
+      ]
+    },
+    {
+      "slug": "st-marys",
+      "name": "St Marys",
+      "postcode": "2760",
+      "metaDescription": "Request a taxi in St Marys for a local ride or Sydney Airport transfer. Find pickup advice for St Marys Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from St Marys. Find pickup advice for St Marys Station, Queen Street shops and nearby addresses.",
+      "intro": [
+        "The St Marys town centre runs along Queen Street south of the rail interchange. Mamre Road industrial sites have their own entrances.",
+        "Check the current station notices and follow the exit that matches your agreed meeting point during works."
+      ],
+      "pickups": [
+        {
+          "name": "St Marys Station",
+          "note": "Name the signed exit and meet off the bus access road where stopping is allowed."
+        },
+        {
+          "name": "Queen Street shops",
+          "note": "Give a shop name and intersecting street, especially after hours."
+        },
+        {
+          "name": "St Marys industrial area",
+          "note": "Name the visitor gate or office at the physical address."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do I request a Western Sydney International Airport trip?",
+          "answer": "Select Western Sydney International Airport by name and give your departure terminal and timing."
+        },
+        {
+          "question": "Where can I book during station works?",
+          "answer": "Use the current exit and agree a permitted roadside pickup after checking Transport for NSW directions."
+        }
+      ],
+      "nearby": [
+        "Mount Druitt",
+        "Penrith",
+        "Minchinbury"
+      ]
+    },
+    {
+      "slug": "minchinbury",
+      "name": "Minchinbury",
+      "postcode": "2770",
+      "metaDescription": "Request a taxi in Minchinbury for a local ride or Sydney Airport transfer. Find pickup advice for Minchinbury Shopping Centre and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Minchinbury. Find pickup advice for Minchinbury Shopping Centre, Highway businesses and nearby addresses.",
+      "intro": [
+        "Minchinbury combines Great Western Highway retail and industrial premises with quieter streets in its residential area.",
+        "For depot trips, ask for the public driveway on the correct side of the estate instead of using the main road pin."
+      ],
+      "pickups": [
+        {
+          "name": "Minchinbury Shopping Centre",
+          "note": "Name the shop or entrance you will be near."
+        },
+        {
+          "name": "Highway businesses",
+          "note": "Use the business address and safe driveway approach."
+        },
+        {
+          "name": "Minchinbury industrial estate",
+          "note": "Name the tenant and gate that can admit passenger cars."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I book from a workplace near the M4?",
+          "answer": "Give the actual road entrance reached from the local street network."
+        },
+        {
+          "question": "Can dispatch plan two industrial estate stops?",
+          "answer": "Provide each street address, unit and pickup order so the sites are clear."
+        }
+      ],
+      "nearby": [
+        "Mount Druitt",
+        "Rooty Hill",
+        "St Marys"
+      ]
+    },
+    {
+      "slug": "marsden-park",
+      "name": "Marsden Park",
+      "postcode": "2765",
+      "metaDescription": "Request a taxi in Marsden Park for a local ride or Sydney Airport transfer. Find pickup advice for Sydney Business Park and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Marsden Park. Find pickup advice for Sydney Business Park, Elara Village and nearby addresses.",
+      "intro": [
+        "The major retail sites run along the Richmond Road corridor. The Elara estate has its own shops, sport facilities and housing.",
+        "Check the nominated driveway for a new address rather than using the main estate entrance as your destination."
+      ],
+      "pickups": [
+        {
+          "name": "Sydney Business Park",
+          "note": "Choose the store and public exit instead of the precinct pin."
+        },
+        {
+          "name": "Elara Village",
+          "note": "Name the retail entrance where you will meet."
+        },
+        {
+          "name": "Marsden Park playing fields",
+          "note": "Give your club, field and gate where the driver can reach you."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I bring a large purchase back from a store?",
+          "answer": "Send the item's dimensions and passenger count when asking for an available vehicle."
+        },
+        {
+          "question": "What if my street is missing from the map?",
+          "answer": "Give the nearest recognised intersection and the signed accessible entrance in your notes."
+        }
+      ],
+      "nearby": [
+        "Riverstone",
+        "Schofields",
+        "Quakers Hill"
+      ],
+      "photoKey": "riverstone"
+    },
+    {
+      "slug": "riverstone",
+      "name": "Riverstone",
+      "postcode": "2765",
+      "metaDescription": "Request a taxi in Riverstone for a local ride or Sydney Airport transfer. Find pickup advice for Riverstone Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Riverstone. Find pickup advice for Riverstone Station, Garfield Road shops and nearby addresses.",
+      "intro": [
+        "The railway and Garfield Road shops meet near Riverstone's centre. Industrial and new residential sites extend beyond it.",
+        "Give the signed street and correct suburb near the Vineyard or Schofields boundary, with the relevant side of the rail line."
+      ],
+      "pickups": [
+        {
+          "name": "Riverstone Station",
+          "note": "Name the exit and meeting street clear of the rail crossing."
+        },
+        {
+          "name": "Garfield Road shops",
+          "note": "Use the business address and frontage you can reach."
+        },
+        {
+          "name": "Riverstone industrial estate",
+          "note": "Give the unit and publicly accessible gate."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Which side of Riverstone station is best for a pickup?",
+          "answer": "Choose one exit and adjacent road before you book so the driver knows which side to approach."
+        },
+        {
+          "question": "How should I give an address near Vineyard?",
+          "answer": "Use the actual suburb on your street address and add the closest named intersection."
+        }
+      ],
+      "nearby": [
+        "Schofields",
+        "Marsden Park",
+        "Quakers Hill"
+      ]
+    },
+    {
+      "slug": "quakers-hill",
+      "name": "Quakers Hill",
+      "postcode": "2763",
+      "metaDescription": "Request a taxi in Quakers Hill for a local ride or Sydney Airport transfer. Find pickup advice for Quakers Hill Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Quakers Hill. Find pickup advice for Quakers Hill Station, Quakers Court and nearby addresses.",
+      "intro": [
+        "Quakers Hill station has streets on both sides of the railway. Housing and shops extend towards Schofields and Acacia Gardens.",
+        "For school or sports collection, allow time to reach a named public gate rather than entering the property pin."
+      ],
+      "pickups": [
+        {
+          "name": "Quakers Hill Station",
+          "note": "Name the exit and the street where you will wait."
+        },
+        {
+          "name": "Quakers Court",
+          "note": "Specify the centre entrance and check the suburb on its address."
+        },
+        {
+          "name": "Quakers Hill High School area",
+          "note": "Choose a legal roadside spot clear of school traffic."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I book before my train arrives?",
+          "answer": "Set a collection time that includes your walk from the platform to the agreed street."
+        },
+        {
+          "question": "How do I arrange a pickup at a townhouse near the station?",
+          "answer": "Give the house number and any visitor-driveway details."
+        }
+      ],
+      "nearby": [
+        "Schofields",
+        "Marayong",
+        "Riverstone"
+      ]
+    }
+  ],
+  "South-west Sydney": [
+    {
+      "slug": "leppington",
+      "name": "Leppington",
+      "postcode": "2179",
+      "metaDescription": "Request a taxi in Leppington for a local ride or Sydney Airport transfer. Find pickup advice for Leppington Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Leppington. Find pickup advice for Leppington Station, Leppington Village and nearby addresses.",
+      "intro": [
+        "Leppington's railway and the growing Camden Valley Way corridor serve different parts of the suburb.",
+        "New estates near Austral can have similar street names. Check your selected pin and include the nearest signed intersection if needed."
+      ],
+      "pickups": [
+        {
+          "name": "Leppington Station",
+          "note": "Name the exit and meet clear of the bus bays."
+        },
+        {
+          "name": "Leppington Village",
+          "note": "Give the shopping entrance and allow time for purchases."
+        },
+        {
+          "name": "Camden Valley Way",
+          "note": "Name the clinic or business and confirm its driveway approach."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I book from a new estate with roadworks?",
+          "answer": "Provide an accessible route from the nearest signed intersection in your notes."
+        },
+        {
+          "question": "Should I select Leppington station for an Austral pickup?",
+          "answer": "Use the station if waiting there. For door pickup use the full Austral address."
+        }
+      ],
+      "nearby": [
+        "Austral",
+        "Edmondson Park",
+        "Oran Park"
+      ]
+    },
+    {
+      "slug": "edmondson-park",
+      "name": "Edmondson Park",
+      "postcode": "2174",
+      "metaDescription": "Request a taxi in Edmondson Park for a local ride or Sydney Airport transfer. Find pickup advice for Edmondson Park Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Edmondson Park. Find pickup advice for Edmondson Park Station, Ed.Square and nearby addresses.",
+      "intro": [
+        "The station sits by Ed.Square, where shops, dining and apartments share a busy precinct.",
+        "For a tower pickup, use the building address and lobby rather than the centre retail pin."
+      ],
+      "pickups": [
+        {
+          "name": "Edmondson Park Station",
+          "note": "State the exit and a point that keeps clear of bus stands."
+        },
+        {
+          "name": "Ed.Square",
+          "note": "Give the retail or dining door where your group will wait."
+        },
+        {
+          "name": "Residential towers",
+          "note": "Use the correct lobby street and include building access instructions."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I meet at Ed.Square after a train trip?",
+          "answer": "Set the centre entrance as your pickup if you will walk there before the car arrives."
+        },
+        {
+          "question": "Can I collect a fellow passenger in Prestons on the way to the airport?",
+          "answer": "Give the Prestons street and desired stop order along with your airline terminal."
+        }
+      ],
+      "nearby": [
+        "Prestons",
+        "Leppington",
+        "Glenfield"
+      ]
+    },
+    {
+      "slug": "austral",
+      "name": "Austral",
+      "postcode": "2179",
+      "metaDescription": "Request a taxi in Austral for a local ride or Sydney Airport transfer. Find pickup advice for Austral shops and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Austral. Find pickup advice for Austral shops, Fifteenth Avenue and nearby addresses.",
+      "intro": [
+        "Austral has new housing and older lots around Fifteenth Avenue and Edmondson Avenue.",
+        "On developing streets, give a signed entrance or cross street to help the driver reach the correct property."
+      ],
+      "pickups": [
+        {
+          "name": "Austral shops",
+          "note": "Name the business and the roadside or car-park entry you can reach."
+        },
+        {
+          "name": "Fifteenth Avenue",
+          "note": "Give the street number and driveway or estate entry."
+        },
+        {
+          "name": "Austral Public School area",
+          "note": "Choose a legal stop outside the busiest school traffic."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What if the booking map shows a different address?",
+          "answer": "Verify the pin and add the nearest completed intersection or entrance before sending."
+        },
+        {
+          "question": "Can I request a trip from Austral to a rail station?",
+          "answer": "Enter the station by name and say whether you need a particular exit or car-park side."
+        }
+      ],
+      "nearby": [
+        "Leppington",
+        "Edmondson Park",
+        "Prestons"
+      ]
+    },
+    {
+      "slug": "oran-park",
+      "name": "Oran Park",
+      "postcode": "2570",
+      "metaDescription": "Request a taxi in Oran Park for a local ride or Sydney Airport transfer. Find pickup advice for Oran Park Podium and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Oran Park. Find pickup advice for Oran Park Podium, Oran Park Library and nearby addresses.",
+      "intro": [
+        "The shopping centre, civic buildings and housing estates cluster around Oran Park's town centre.",
+        "Use the building or apartment entry and leave time to reach the road from the internal pedestrian paths."
+      ],
+      "pickups": [
+        {
+          "name": "Oran Park Podium",
+          "note": "Name the shopping exit and mention bulky purchases."
+        },
+        {
+          "name": "Oran Park Library",
+          "note": "Choose the civic precinct and its public entry."
+        },
+        {
+          "name": "Oran Park Leisure Centre",
+          "note": "Give the facility entrance you will reach after the session."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I book after an evening event in Oran Park?",
+          "answer": "Set a time and meeting point that will remain open until your group leaves."
+        },
+        {
+          "question": "How do I request a ride from a new house on the outskirts?",
+          "answer": "Give the postcode and the signed cross street if the map route is incomplete."
+        }
+      ],
+      "nearby": [
+        "Gregory Hills",
+        "Narellan",
+        "Leppington"
+      ]
+    },
+    {
+      "slug": "narellan",
+      "name": "Narellan",
+      "postcode": "2567",
+      "metaDescription": "Request a taxi in Narellan for a local ride or Sydney Airport transfer. Find pickup advice for Narellan Town Centre and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Narellan. Find pickup advice for Narellan Town Centre, Narellan Sports Hub and nearby addresses.",
+      "intro": [
+        "Narellan Town Centre spans a large shopping area. The Sports Hub and medical practices are separate trips.",
+        "Allow time to get to the agreed side of the centre after shopping or going to the cinema."
+      ],
+      "pickups": [
+        {
+          "name": "Narellan Town Centre",
+          "note": "Give the side, level or designated passenger pickup."
+        },
+        {
+          "name": "Narellan Sports Hub",
+          "note": "Name the sport, field and car park shown in the fixture directions."
+        },
+        {
+          "name": "Narellan medical visits",
+          "note": "Use the clinic's specific business name and public door."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Which side of the shopping centre should I choose?",
+          "answer": "Use the actual street and entrance where you will have your bags ready."
+        },
+        {
+          "question": "Can I book from Narellan to Camden Hospital?",
+          "answer": "Provide your own address and the hospital building or clinic on the appointment letter."
+        }
+      ],
+      "nearby": [
+        "Camden",
+        "Oran Park",
+        "Gregory Hills"
+      ]
+    },
+    {
+      "slug": "camden",
+      "name": "Camden",
+      "postcode": "2570",
+      "metaDescription": "Request a taxi in Camden for a local ride or Sydney Airport transfer. Find pickup advice for Argyle Street and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Camden. Find pickup advice for Argyle Street, Camden Hospital and nearby addresses.",
+      "intro": [
+        "Camden's historic Argyle Street shops sit above the Nepean River flats. The hospital and showground have separate access.",
+        "An event described as Camden may be outside the town centre. Use the address on your invitation before arranging your return."
+      ],
+      "pickups": [
+        {
+          "name": "Argyle Street",
+          "note": "Name the shop or side street where a car may legally stop."
+        },
+        {
+          "name": "Camden Hospital",
+          "note": "Use the building and door from appointment or discharge directions."
+        },
+        {
+          "name": "Camden Showground",
+          "note": "Name the event gate and check access on the day."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I arrange a ride after a Nepean River walk?",
+          "answer": "Select the road access you will reach after finishing the path and allow for walking time."
+        },
+        {
+          "question": "How should I book for a wedding outside Camden?",
+          "answer": "Use the venue's full street address and find out which gate remains open after the event."
+        }
+      ],
+      "nearby": [
+        "Narellan",
+        "Oran Park",
+        "Gregory Hills"
+      ]
+    },
+    {
+      "slug": "gregory-hills",
+      "name": "Gregory Hills",
+      "postcode": "2557",
+      "metaDescription": "Request a taxi in Gregory Hills for a local ride or Sydney Airport transfer. Find pickup advice for Gregory Hills Town Centre and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Gregory Hills. Find pickup advice for Gregory Hills Town Centre, Gregory Hills medical precinct and nearby addresses.",
+      "intro": [
+        "Gregory Hills has a shopping and dining centre and medical facilities around The Hermitage Way.",
+        "For an appointment, use the precise suite or reception rather than the precinct pin."
+      ],
+      "pickups": [
+        {
+          "name": "Gregory Hills Town Centre",
+          "note": "Specify the retail entrance closest to you."
+        },
+        {
+          "name": "Gregory Hills medical precinct",
+          "note": "Give the clinic suite, building street and passenger door."
+        },
+        {
+          "name": "Gregory Hills Hotel",
+          "note": "Use the venue entry for guests leaving a meal or function."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What should I include for a medical pickup?",
+          "answer": "Give the specialist building and set a time once you know when you can reach the public door."
+        },
+        {
+          "question": "Can a taxi stop at a nearby housing estate too?",
+          "answer": "Send the second address and preferred pickup order when making the request."
+        }
+      ],
+      "nearby": [
+        "Oran Park",
+        "Narellan",
+        "Campbelltown"
+      ]
+    },
+    {
+      "slug": "ingleburn",
+      "name": "Ingleburn",
+      "postcode": "2565",
+      "metaDescription": "Request a taxi in Ingleburn for a local ride or Sydney Airport transfer. Find pickup advice for Ingleburn Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Ingleburn. Find pickup advice for Ingleburn Station, Oxford Road and nearby addresses.",
+      "intro": [
+        "Ingleburn station and Oxford Road's shops serve the town centre, while the industrial estate has larger gated properties.",
+        "Use the entry where staff or visitors can leave at the end of a shift, as separate freight gates may close at night."
+      ],
+      "pickups": [
+        {
+          "name": "Ingleburn Station",
+          "note": "Name the adjacent street for the side you will exit to."
+        },
+        {
+          "name": "Oxford Road",
+          "note": "Give a shopfront or cross street where the car can stop."
+        },
+        {
+          "name": "Ingleburn industrial estate",
+          "note": "Name the company, unit and public gate."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I arrange collection after my site closes?",
+          "answer": "Confirm which gate remains open and give a time you can reach it."
+        },
+        {
+          "question": "How do I request a train connection from Ingleburn?",
+          "answer": "Book the exact origin and station drop-off and leave time to get to your platform."
+        }
+      ],
+      "nearby": [
+        "Macquarie Fields",
+        "Minto",
+        "Glenfield"
+      ]
+    },
+    {
+      "slug": "minto",
+      "name": "Minto",
+      "postcode": "2566",
+      "metaDescription": "Request a taxi in Minto for a local ride or Sydney Airport transfer. Find pickup advice for Minto Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Minto. Find pickup advice for Minto Station, Minto Mall and nearby addresses.",
+      "intro": [
+        "Rail, shopping and industrial trips in Minto begin on different streets.",
+        "The name of a warehouse company can return a head office or freight gate. Use its visitor address."
+      ],
+      "pickups": [
+        {
+          "name": "Minto Station",
+          "note": "State which side of the tracks you can reach."
+        },
+        {
+          "name": "Minto Mall",
+          "note": "Give the entrance nearest your shop or bag collection point."
+        },
+        {
+          "name": "Minto industrial precinct",
+          "note": "Include the unit and entry gate where the passenger will wait."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How should I book an early morning shift pickup?",
+          "answer": "Share the time you can walk out and the visitor gate that is open then."
+        },
+        {
+          "question": "Should I use Minto Mall to meet by the train?",
+          "answer": "Give the station and its exit for a rail pickup. Use the mall entry when waiting at the shops."
+        }
+      ],
+      "nearby": [
+        "Ingleburn",
+        "Raby",
+        "Campbelltown"
+      ]
+    },
+    {
+      "slug": "raby",
+      "name": "Raby",
+      "postcode": "2566",
+      "metaDescription": "Request a taxi in Raby for a local ride or Sydney Airport transfer. Find pickup advice for Raby Shopping Centre and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Raby. Find pickup advice for Raby Shopping Centre, Raby Sports Complex and nearby addresses.",
+      "intro": [
+        "Raby is a residential part of the Campbelltown area, with local shops and sports grounds near the Hume Motorway.",
+        "Use the field name and signed car park rather than a map pin at the centre of the sporting complex."
+      ],
+      "pickups": [
+        {
+          "name": "Raby Shopping Centre",
+          "note": "Name the store or public entrance where you will be ready."
+        },
+        {
+          "name": "Raby Sports Complex",
+          "note": "Give the field and its car-park entry."
+        },
+        {
+          "name": "Raby Road residential access",
+          "note": "Check the address, especially for plans on different sides of the motorway."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I book after a game in Raby?",
+          "answer": "Tell dispatch when the passengers and equipment will reach the pickup side of the car park."
+        },
+        {
+          "question": "How should I set a pickup time before a flight?",
+          "answer": "Allow for road traffic, your booked terminal and airline check-in when choosing a time."
+        }
+      ],
+      "nearby": [
+        "Minto",
+        "Ingleburn",
+        "Campbelltown"
+      ]
+    },
+    {
+      "slug": "macquarie-fields",
+      "name": "Macquarie Fields",
+      "postcode": "2564",
+      "metaDescription": "Request a taxi in Macquarie Fields for a local ride or Sydney Airport transfer. Find pickup advice for Macquarie Fields Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Macquarie Fields. Find pickup advice for Macquarie Fields Station, Glenquarie Town Centre and nearby addresses.",
+      "intro": [
+        "Macquarie Fields' station, Glenquarie shops and leisure centre each use a different street pickup.",
+        "After a swim, leave time to pack up and walk to the named entrance with the whole family."
+      ],
+      "pickups": [
+        {
+          "name": "Macquarie Fields Station",
+          "note": "Name the exit and the adjoining pickup street."
+        },
+        {
+          "name": "Glenquarie Town Centre",
+          "note": "Give the shop exit and include the centre name."
+        },
+        {
+          "name": "Macquarie Fields Leisure Centre",
+          "note": "Select the public facility entry after a lesson or swim."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where can I meet after a clinic visit near Glenquarie?",
+          "answer": "Give the clinic's name and entrance if you will wait there. Use the centre exit if you are walking over."
+        },
+        {
+          "question": "Can I ask for child seats after a swim?",
+          "answer": "Include ages, passenger count and any pram or swimming gear so dispatch can check your request."
+        }
+      ],
+      "nearby": [
+        "Glenfield",
+        "Ingleburn",
+        "Minto"
+      ]
+    }
+  ],
+  "Sydney CBD and surrounds": [
+    {
+      "slug": "pyrmont",
+      "name": "Pyrmont",
+      "postcode": "2009",
+      "metaDescription": "Request a taxi in Pyrmont for a local ride or Sydney Airport transfer. Find pickup advice for The Star and Sydney Lyric and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Pyrmont. Find pickup advice for The Star and Sydney Lyric, Australian National Maritime Museum and nearby addresses.",
+      "intro": [
+        "Wharves, hotels and performance venues line Pyrmont's waterfront. Harris Street and the village sit inland.",
+        "The Star, Sydney Lyric and the maritime museum are close on foot and have separate road approaches."
+      ],
+      "pickups": [
+        {
+          "name": "The Star and Sydney Lyric",
+          "note": "Give the venue on your ticket and the driveway you will walk out to."
+        },
+        {
+          "name": "Australian National Maritime Museum",
+          "note": "Use the visitor approach on Murray Street."
+        },
+        {
+          "name": "Pyrmont village",
+          "note": "Give the Harris Street business, hotel or connecting side street."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do I book from a Pyrmont wharf?",
+          "answer": "Use the wharf as a landmark and confirm the nearest vehicle entrance with your operator."
+        },
+        {
+          "question": "Is a Darling Harbour pin enough for Pyrmont?",
+          "answer": "Use the full street address in Pyrmont, as Darling Harbour covers both sides of the water."
+        }
+      ],
+      "nearby": [
+        "Glebe",
+        "Ultimo",
+        "Sydney CBD"
+      ]
+    },
+    {
+      "slug": "glebe",
+      "name": "Glebe",
+      "postcode": "2037",
+      "metaDescription": "Request a taxi in Glebe for a local ride or Sydney Airport transfer. Find pickup advice for Sydney Fish Market and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Glebe. Find pickup advice for Sydney Fish Market, Glebe Point Road and nearby addresses.",
+      "intro": [
+        "Glebe Point Road climbs away from Blackwattle Bay, and the neighbourhood stretches from Broadway to the foreshore.",
+        "For markets and waterfront trips, choose the entrance that serves your side of the bay and allow time to reach the road."
+      ],
+      "pickups": [
+        {
+          "name": "Sydney Fish Market",
+          "note": "Use the designated Bridge Road passenger pickup outside the market."
+        },
+        {
+          "name": "Glebe Point Road",
+          "note": "Name the actual shop, restaurant or cross street."
+        },
+        {
+          "name": "Glebe Foreshore",
+          "note": "Use a park entrance or road rather than a pin in the middle of the walking path."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where is the new Fish Market taxi pickup?",
+          "answer": "The market lists the dedicated taxi area outside 1 Bridge Road, Glebe."
+        },
+        {
+          "question": "Can I book a taxi after Glebe Markets?",
+          "answer": "Choose which exit you will leave from and agree on a street pickup outside the pedestrian crowd."
+        }
+      ],
+      "nearby": [
+        "Pyrmont",
+        "Ultimo",
+        "Chippendale"
+      ]
+    },
+    {
+      "slug": "surry-hills",
+      "name": "Surry Hills",
+      "postcode": "2010",
+      "metaDescription": "Request a taxi in Surry Hills for a local ride or Sydney Airport transfer. Find pickup advice for Crown Street dining and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Surry Hills. Find pickup advice for Crown Street dining, Belvoir St Theatre and nearby addresses.",
+      "intro": [
+        "Surry Hills rises from Central Station towards Crown Street and Moore Park.",
+        "For dining and theatre pickups, name the exit or side street your group will reach after leaving the venue."
+      ],
+      "pickups": [
+        {
+          "name": "Crown Street dining",
+          "note": "Give your restaurant and cross street if waiting away from the door."
+        },
+        {
+          "name": "Belvoir St Theatre",
+          "note": "Use the address on the ticket and agree on the after-show meeting point."
+        },
+        {
+          "name": "Central Station edge",
+          "note": "Specify the Chalmers Street or Devonshire Street side when meeting near the station."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Which pickup should I use near Surry Hills light rail?",
+          "answer": "Use a reachable nearby street outside tram and bus operations and name the closest stop."
+        },
+        {
+          "question": "Can I book a restaurant pickup and a second stop at a hotel?",
+          "answer": "Give each entrance and say which passengers and bags will board at each stop."
+        }
+      ],
+      "nearby": [
+        "Redfern",
+        "Haymarket",
+        "Darlinghurst"
+      ]
+    },
+    {
+      "slug": "darlinghurst",
+      "name": "Darlinghurst",
+      "postcode": "2010",
+      "metaDescription": "Request a taxi in Darlinghurst for a local ride or Sydney Airport transfer. Find pickup advice for Oxford Street venues and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Darlinghurst. Find pickup advice for Oxford Street venues, St Vincent's precinct and nearby addresses.",
+      "intro": [
+        "Darlinghurst ranges from Oxford Street venues to St Vincent's Hospital and the edge of Kings Cross.",
+        "Use the building address on the appointment letter for a medical journey, especially if visiting a specialist separate from the hospital."
+      ],
+      "pickups": [
+        {
+          "name": "Oxford Street venues",
+          "note": "Name your venue and use an accessible side street if the frontage has stopping restrictions."
+        },
+        {
+          "name": "St Vincent's precinct",
+          "note": "Give the hospital or clinic building and its public door."
+        },
+        {
+          "name": "Taylor Square",
+          "note": "Name the corner or business near your legal passenger pickup."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Should I enter Kings Cross or Darlinghurst?",
+          "answer": "Use the suburb on the exact pickup address. Specify the station exit if walking to Kings Cross station."
+        },
+        {
+          "question": "How do I plan a ride after a parade?",
+          "answer": "Check the organiser's closures and choose a meeting place on a road that remains open."
+        }
+      ],
+      "nearby": [
+        "Surry Hills",
+        "Potts Point",
+        "Woolloomooloo"
+      ]
+    },
+    {
+      "slug": "haymarket",
+      "name": "Haymarket",
+      "postcode": "2000",
+      "metaDescription": "Request a taxi in Haymarket for a local ride or Sydney Airport transfer. Find pickup advice for Chinatown and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Haymarket. Find pickup advice for Chinatown, Paddy's Markets and Market City and nearby addresses.",
+      "intro": [
+        "Haymarket covers Chinatown, Paddy's Markets and the northern end of Central Station.",
+        "On the pedestrian section of Dixon Street, choose an accessible side street and agree when your group will get there."
+      ],
+      "pickups": [
+        {
+          "name": "Chinatown",
+          "note": "Use a cross street such as Hay or Sussex Street where vehicles may stop."
+        },
+        {
+          "name": "Paddy's Markets and Market City",
+          "note": "Name your street exit and allow time to come down with bags."
+        },
+        {
+          "name": "Capitol Theatre",
+          "note": "Check the Haymarket venue on your ticket and agree your meeting point after the show."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where can I meet near Dixon Street?",
+          "answer": "Give a road pickup outside the pedestrian mall and say which end you are closest to."
+        },
+        {
+          "question": "Can I book from Haymarket to my cruise?",
+          "answer": "Use the terminal name on the itinerary to distinguish the Overseas Passenger Terminal from White Bay."
+        }
+      ],
+      "nearby": [
+        "Ultimo",
+        "Surry Hills",
+        "Chippendale"
+      ]
+    },
+    {
+      "slug": "ultimo",
+      "name": "Ultimo",
+      "postcode": "2007",
+      "metaDescription": "Request a taxi in Ultimo for a local ride or Sydney Airport transfer. Find pickup advice for UTS Broadway campus and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Ultimo. Find pickup advice for UTS Broadway campus, Ultimo TAFE and nearby addresses.",
+      "intro": [
+        "Ultimo's university and TAFE buildings sit around Broadway, Harris Street and the Goods Line.",
+        "Use the street that serves your actual building after a class or campus event, as campuses have several public doors."
+      ],
+      "pickups": [
+        {
+          "name": "UTS Broadway campus",
+          "note": "Give your building number and the door or cross street you can reach."
+        },
+        {
+          "name": "Ultimo TAFE",
+          "note": "Name the street entrance for your part of the campus."
+        },
+        {
+          "name": "The Goods Line",
+          "note": "Walk to an agreed road access from the pedestrian route."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where should I meet my taxi after class?",
+          "answer": "Send the street at your building's exit and leave time to walk there."
+        },
+        {
+          "question": "Can I visit Powerhouse Ultimo by taxi?",
+          "answer": "Check current visitor advice first. If your event is at another Powerhouse site, use the address on your ticket."
+        }
+      ],
+      "nearby": [
+        "Haymarket",
+        "Pyrmont",
+        "Chippendale"
+      ]
+    },
+    {
+      "slug": "chippendale",
+      "name": "Chippendale",
+      "postcode": "2008",
+      "metaDescription": "Request a taxi in Chippendale for a local ride or Sydney Airport transfer. Find pickup advice for Central Park Mall and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Chippendale. Find pickup advice for Central Park Mall, Kensington Street dining and nearby addresses.",
+      "intro": [
+        "Central Park, Kensington Street dining and neighbourhood galleries occupy streets near Broadway.",
+        "Around Kensington Street, agree on a reachable street point before leaving the restaurants and lanes."
+      ],
+      "pickups": [
+        {
+          "name": "Central Park Mall",
+          "note": "Name the way out to the street you will use."
+        },
+        {
+          "name": "Kensington Street dining",
+          "note": "Give the venue and the end of the lane nearest your group."
+        },
+        {
+          "name": "White Rabbit Gallery",
+          "note": "Identify the Balfour Street venue and a suitable meeting place nearby."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do I book from The Old Clare Hotel?",
+          "answer": "Use the hotel's address and check with reception where a vehicle should meet you."
+        },
+        {
+          "question": "Can I be collected near Central without walking to the station?",
+          "answer": "Use your actual Chippendale building or shop if you will wait there with bags."
+        }
+      ],
+      "nearby": [
+        "Ultimo",
+        "Haymarket",
+        "Darlington"
+      ]
+    },
+    {
+      "slug": "redfern",
+      "name": "Redfern",
+      "postcode": "2016",
+      "metaDescription": "Request a taxi in Redfern for a local ride or Sydney Airport transfer. Find pickup advice for Redfern Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Redfern. Find pickup advice for Redfern Station, Redfern Street shops and nearby addresses.",
+      "intro": [
+        "Redfern station uses Lawson Street and the southern concourse. Redfern Street shops and nearby Carriageworks require different pickup addresses.",
+        "After an event, use the public door for your specific venue and leave time to reach the street."
+      ],
+      "pickups": [
+        {
+          "name": "Redfern Station",
+          "note": "Choose the exit and say where you will reach the road."
+        },
+        {
+          "name": "Redfern Street shops",
+          "note": "Give the shop or cross street accessible to the vehicle."
+        },
+        {
+          "name": "Redfern Park",
+          "note": "Specify the path exit and surrounding street after a game or gathering."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is Carriageworks a Redfern station pickup?",
+          "answer": "Give its Eveleigh venue entrance for collection there. Book from Redfern station if you walk to it first."
+        },
+        {
+          "question": "Can I meet near the accessible station entrance?",
+          "answer": "Name the exit you can reach and agree a legal roadside point with dispatch."
+        }
+      ],
+      "nearby": [
+        "Darlington",
+        "Waterloo",
+        "Surry Hills"
+      ]
+    },
+    {
+      "slug": "waterloo",
+      "name": "Waterloo",
+      "postcode": "2017",
+      "metaDescription": "Request a taxi in Waterloo for a local ride or Sydney Airport transfer. Find pickup advice for Waterloo Metro and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Waterloo. Find pickup advice for Waterloo Metro, Danks Street and nearby addresses.",
+      "intro": [
+        "Waterloo's apartment areas stretch from the Metro to Danks Street, with Green Square farther south.",
+        "Use the lobby street for a building pickup. Towers facing the same courtyard may have doors on different roads."
+      ],
+      "pickups": [
+        {
+          "name": "Waterloo Metro",
+          "note": "Name the station and identify the nearby street you can reach."
+        },
+        {
+          "name": "Danks Street",
+          "note": "Give the gallery, shop or apartment lobby nearest your group."
+        },
+        {
+          "name": "Waterloo Oval",
+          "note": "Use the gate and street by the part of the grounds you are visiting."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Should I select Waterloo Metro or Green Square?",
+          "answer": "Choose your actual station and give the agreed vehicle access from there."
+        },
+        {
+          "question": "Can I meet in an apartment loading area?",
+          "answer": "Check with building staff where passenger loading is permitted and enter that address."
+        }
+      ],
+      "nearby": [
+        "Redfern",
+        "Alexandria",
+        "Surry Hills"
+      ]
+    },
+    {
+      "slug": "alexandria",
+      "name": "Alexandria",
+      "postcode": "2015",
+      "metaDescription": "Request a taxi in Alexandria for a local ride or Sydney Airport transfer. Find pickup advice for The Grounds of Alexandria and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Alexandria. Find pickup advice for The Grounds of Alexandria, Sydney Park edge and nearby addresses.",
+      "intro": [
+        "Alexandria combines warehouse studios, offices and housing. Sydney Park and Huntley Street venues draw visitors to the southern side.",
+        "For an office in a converted warehouse, give the suite and the street it faces."
+      ],
+      "pickups": [
+        {
+          "name": "The Grounds of Alexandria",
+          "note": "Name the Huntley Street venue and confirm the public door."
+        },
+        {
+          "name": "Sydney Park edge",
+          "note": "Choose a signed parking or road access point near your walking route."
+        },
+        {
+          "name": "Alexandria warehouses",
+          "note": "Identify the visitor reception, unit and driveway."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Should I select Green Square for an Alexandria office pickup?",
+          "answer": "Use the office door unless the passenger will be waiting near the station instead."
+        },
+        {
+          "question": "Where should I book after a Sydney Park walk?",
+          "answer": "Choose an exit that reaches a road and give a time after you expect to finish."
+        }
+      ],
+      "nearby": [
+        "Waterloo",
+        "Erskineville",
+        "St Peters"
+      ]
+    },
+    {
+      "slug": "erskineville",
+      "name": "Erskineville",
+      "postcode": "2043",
+      "metaDescription": "Request a taxi in Erskineville for a local ride or Sydney Airport transfer. Find pickup advice for Erskineville Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Erskineville. Find pickup advice for Erskineville Station, Erskineville Road village and nearby addresses.",
+      "intro": [
+        "Erskineville Road links pubs and shops to the railway. Residential streets continue towards Sydney Park and Alexandria.",
+        "Include the suburb and full street number on short terrace rows, and let dispatch know if you are outside a pub after an event."
+      ],
+      "pickups": [
+        {
+          "name": "Erskineville Station",
+          "note": "Name your exit and road frontage."
+        },
+        {
+          "name": "Erskineville Road village",
+          "note": "Give your pub or shop and a meeting spot outside the busiest foot traffic."
+        },
+        {
+          "name": "Erskineville Oval",
+          "note": "Select the public gate or adjacent street after a fixture."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do I arrange a ride after a match at the oval?",
+          "answer": "Give the gate and leave time to gather your group and kit before collection."
+        },
+        {
+          "question": "Is Erskineville the same station as Macdonaldtown?",
+          "answer": "Use the station on your itinerary and give the exact exit you will use."
+        }
+      ],
+      "nearby": [
+        "Alexandria",
+        "Newtown",
+        "St Peters"
+      ]
+    },
+    {
+      "slug": "st-peters",
+      "name": "St Peters",
+      "postcode": "2044",
+      "metaDescription": "Request a taxi in St Peters for a local ride or Sydney Airport transfer. Find pickup advice for St Peters Station and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from St Peters. Find pickup advice for St Peters Station, Sydney Park and nearby addresses.",
+      "intro": [
+        "St Peters station, the southern King Street strip and the edge of Sydney Park are common starting points. Industrial venues lie towards the Princes Highway and Canal Road.",
+        "For a warehouse visit or park walk, select the public entrance facing the street you can reach."
+      ],
+      "pickups": [
+        {
+          "name": "St Peters Station",
+          "note": "Name the signed exit and nearby street."
+        },
+        {
+          "name": "Sydney Park",
+          "note": "Use a specific gate and public road rather than a pin on the park path."
+        },
+        {
+          "name": "Precinct 75",
+          "note": "Confirm the tenant, building and public visitor entrance."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I meet by the Sydney Park brick chimneys?",
+          "answer": "Give the chimneys as a landmark and specify the nearby road exit you will stand at."
+        },
+        {
+          "question": "Can I also collect someone on King Street in Newtown?",
+          "answer": "Provide the business address and add it as a separate stop."
+        }
+      ],
+      "nearby": [
+        "Erskineville",
+        "Alexandria",
+        "Newtown"
+      ]
+    },
+    {
+      "slug": "woolloomooloo",
+      "name": "Woolloomooloo",
+      "postcode": "2011",
+      "metaDescription": "Request a taxi in Woolloomooloo for a local ride or Sydney Airport transfer. Find pickup advice for Finger Wharf and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Woolloomooloo. Find pickup advice for Finger Wharf, Woolloomooloo Bay dining and nearby addresses.",
+      "intro": [
+        "Finger Wharf sits on Woolloomooloo Bay below the Domain and Potts Point. Trips to those nearby areas can take different road approaches.",
+        "For a pickup after dinner, allow enough time to reach the street from the wharf restaurant."
+      ],
+      "pickups": [
+        {
+          "name": "Finger Wharf",
+          "note": "Confirm the roadside meeting point with the restaurant or hotel."
+        },
+        {
+          "name": "Woolloomooloo Bay dining",
+          "note": "Name the venue and public entrance on the waterfront."
+        },
+        {
+          "name": "The Domain side",
+          "note": "Give the road access you can reach after leaving the gardens or Domain."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a taxi collect me at a restaurant along the wharf?",
+          "answer": "Use the restaurant as a landmark and agree on a passenger collection point by the road."
+        },
+        {
+          "question": "What should I enter for a wharf hotel pickup?",
+          "answer": "Give the hotel name and confirm the entry reception recommends for guests with luggage."
+        }
+      ],
+      "nearby": [
+        "Darlinghurst",
+        "Potts Point",
+        "Sydney CBD"
+      ]
+    },
+    {
+      "slug": "barangaroo",
+      "name": "Barangaroo",
+      "postcode": "2000",
+      "metaDescription": "Request a taxi in Barangaroo for a local ride or Sydney Airport transfer. Find pickup advice for Barangaroo Reserve and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Barangaroo. Find pickup advice for Barangaroo Reserve, Barangaroo South and nearby addresses.",
+      "intro": [
+        "The reserve is at the northern end of Barangaroo. Offices, hotels and waterfront dining are farther south near the Metro and Wynyard.",
+        "Waterfront promenades are pedestrian routes. Choose the street that serves your actual tower, venue or reserve exit."
+      ],
+      "pickups": [
+        {
+          "name": "Barangaroo Reserve",
+          "note": "Give the entrance you will use at the end of your walk."
+        },
+        {
+          "name": "Barangaroo South",
+          "note": "Name the restaurant, hotel or office and its street entrance."
+        },
+        {
+          "name": "Barangaroo Metro",
+          "note": "Use the station as a landmark and name the permissible roadside stop."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is Barangaroo Reserve the same pickup as Crown Sydney?",
+          "answer": "They are in different parts of Barangaroo. Give the actual reserve entrance or hotel address."
+        },
+        {
+          "question": "How do I arrange a pickup after waterfront dinner?",
+          "answer": "Ask the venue which street it uses and arrange to meet the driver there after walking up from the promenade."
+        }
+      ],
+      "nearby": [
+        "The Rocks",
+        "Sydney CBD",
+        "Pyrmont"
+      ]
+    },
+    {
+      "slug": "the-rocks",
+      "name": "The Rocks",
+      "postcode": "2000",
+      "metaDescription": "Request a taxi in The Rocks for a local ride or Sydney Airport transfer. Find pickup advice for Cumberland Street and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from The Rocks. Find pickup advice for Cumberland Street, Overseas Passenger Terminal and nearby addresses.",
+      "intro": [
+        "The Rocks rises from Circular Quay towards Cumberland Street and the Harbour Bridge. The cruise terminal and hillside hotels have different road access.",
+        "Use the street where you will wait with bags, particularly if a market or event affects the usual hotel approach."
+      ],
+      "pickups": [
+        {
+          "name": "Cumberland Street",
+          "note": "Name your hotel, BridgeClimb or other entrance on the upper street."
+        },
+        {
+          "name": "Overseas Passenger Terminal",
+          "note": "Use the terminal name and check it against your cruise itinerary."
+        },
+        {
+          "name": "The Rocks Markets",
+          "note": "Choose an accessible adjacent street after checking the day's traffic controls."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I use White Bay for a cruise from The Rocks?",
+          "answer": "Use the terminal your cruise line gives you. White Bay and the Overseas Passenger Terminal have different road routes."
+        },
+        {
+          "question": "Where should I book from a Rocks hotel during the markets?",
+          "answer": "Confirm the current vehicle entrance with the concierge and pass it to dispatch."
+        }
+      ],
+      "nearby": [
+        "Barangaroo",
+        "Sydney CBD",
+        "Woolloomooloo"
+      ]
+    },
+    {
+      "slug": "darlington",
+      "name": "Darlington",
+      "postcode": "2008",
+      "metaDescription": "Request a taxi in Darlington for a local ride or Sydney Airport transfer. Find pickup advice for University of Sydney Darlington campus and nearby streets.",
+      "heroDescription": "Request a local taxi or a Sydney Airport transfer from Darlington. Find pickup advice for University of Sydney Darlington campus, Seymour Centre and nearby addresses.",
+      "intro": [
+        "Darlington sits between the University of Sydney and the Redfern railway. Buildings near City Road and Broadway use different street approaches.",
+        "For a campus event or class, give the building and the nearest public-road exit."
+      ],
+      "pickups": [
+        {
+          "name": "University of Sydney Darlington campus",
+          "note": "Use the building number and road address from your directions."
+        },
+        {
+          "name": "Seymour Centre",
+          "note": "Name the theatre and use the City Road-side meeting point recommended by the venue."
+        },
+        {
+          "name": "Abercrombie Street",
+          "note": "Give the restaurant, house or building number and cross street."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I meet at Redfern Station after leaving campus?",
+          "answer": "Choose the station exit and allow walking time from your building before setting collection."
+        },
+        {
+          "question": "Will a general University of Sydney pin help the driver?",
+          "answer": "Use the precise Darlington building or theatre address so the car takes the correct street."
+        }
+      ],
+      "nearby": [
+        "Chippendale",
+        "Redfern",
+        "Newtown"
+      ]
+    }
+  ]
+}

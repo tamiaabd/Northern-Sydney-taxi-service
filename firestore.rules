@@ -61,6 +61,15 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    match /privateFareSettings/{docId} {
+      allow get: if isAdmin();
+      allow list, write: if false;
+    }
+
+    match /veloraBookingAttempts/{attemptId} {
+      allow read, write: if false;
+    }
+
     match /settings/{docId} {
       allow read: if true;
       // Fare settings are written through the authenticated updateFareSettings

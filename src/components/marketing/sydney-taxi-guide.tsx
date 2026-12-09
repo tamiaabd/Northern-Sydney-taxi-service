@@ -50,7 +50,7 @@ export function SydneyTaxiGuide() {
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-5">
             <dt className="font-semibold text-navy">How much will my Sydney taxi trip cost?</dt>
-            <dd className="mt-2 text-sm leading-6 text-slate-600">The confirmation page shows an estimated fare range after you send the request. The route, vehicle and requested extras affect the estimate; road tolls, airport parking and waiting may be additional. Read <Link href="/fares" className="font-semibold text-navy underline">how Sydney taxi fare estimates work</Link>, or call to discuss your trip.</dd>
+            <dd className="mt-2 text-sm leading-6 text-slate-600">Dispatch can send your fare after reviewing your request. The route, vehicle and requested extras affect the calculation. Road tolls, airport parking and waiting may be additional. Read <Link href="/fares" className="font-semibold text-navy underline">how Sydney taxi fare estimates work</Link>, or call to discuss your trip.</dd>
           </div>
         </dl>
       </section>

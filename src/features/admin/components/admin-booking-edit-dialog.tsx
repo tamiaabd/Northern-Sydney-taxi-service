@@ -545,6 +545,11 @@ export function AdminBookingEditDialog({ booking, onClose, onSaved }: AdminBooki
 
           <fieldset className="rounded-md border border-slate-200 p-4">
             <legend className="px-1 text-sm font-bold text-navy">Send update after saving</legend>
+            {!fareLocked && booking.tripLeg !== "return" && (
+              <p className="mb-3 text-sm text-slate-600">
+                To send a fare change, select Customer SMS or Customer email before saving.
+              </p>
+            )}
             <div className="space-y-3">
               <label className="flex cursor-pointer items-center gap-3">
                 <Checkbox checked={notifySms && hasPhone} disabled={!hasPhone} onCheckedChange={(checked) => setNotifySms(checked === true)} />

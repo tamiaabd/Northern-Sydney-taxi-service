@@ -1,0 +1,743 @@
+[
+  {
+    "slug": "rydges-australia-square",
+    "name": "Rydges Australia Square",
+    "searchName": "Rydges Australia Square",
+    "area": "cbd-harbour",
+    "street": "97–99 Pitt Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.rydges.com/accommodation/sydney-nsw/australia-square/",
+    "photoKey": "wynyard",
+    "context": "The Pitt and Hunter Street corner is close to Australia Square and Wynyard. Older confirmations may refer to the Tank Stream Hotel.",
+    "pickupNote": "Use the Pitt Street hotel address and check with reception where a car can stop near the Hunter Street corner.",
+    "arrivalQuestion": "Is this the Rydges near World Square?",
+    "arrivalAnswer": "For this hotel choose 97–99 Pitt Street near Australia Square. Rydges World Square is a separate property farther south.",
+    "landmarks": [
+      "Australia Square",
+      "Wynyard",
+      "Hunter Street"
+    ],
+    "formerNames": [
+      "The Tank Stream Hotel"
+    ]
+  },
+  {
+    "slug": "kimpton-margot-sydney",
+    "name": "Kimpton Margot Sydney",
+    "searchName": "Kimpton Margot Sydney",
+    "area": "central-inner-city",
+    "street": "339 Pitt Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.kimptonmargotsydney.com/contact/",
+    "photoKey": "kimpton",
+    "context": "The Art Deco hotel occupies a Pitt Street address close to Town Hall and Bathurst Street.",
+    "pickupNote": "Use 339 Pitt Street and agree on a legal meeting spot close to the hotel lobby. The hotel publishes nearby parking separately.",
+    "arrivalQuestion": "Can a taxi collect us after visiting the rooftop bar?",
+    "arrivalAnswer": "Leave time to reach the Pitt Street lobby from the rooftop, then use the reception instructions for your scheduled collection.",
+    "landmarks": [
+      "Town Hall",
+      "Bathurst Street",
+      "Hyde Park"
+    ]
+  },
+  {
+    "slug": "novotel-sydney-city-centre",
+    "name": "Novotel Sydney City Centre",
+    "searchName": "Novotel Sydney City Centre",
+    "area": "cbd-harbour",
+    "street": "7–9 York Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.novotelsydneycitycentre.com.au/hotel/",
+    "photoKey": "wynyard",
+    "context": "This Novotel sits near Wynyard at the northern end of York Street.",
+    "pickupNote": "Give the full hotel name and York Street number, and meet where reception directs vehicle passengers.",
+    "arrivalQuestion": "Is this the former Novotel at Central Station?",
+    "arrivalAnswer": "Use York Street for Novotel Sydney City Centre. The former Novotel Sydney Central is now Sydney Central Hotel on Thomas Street.",
+    "landmarks": [
+      "Wynyard",
+      "Barangaroo",
+      "York Street"
+    ]
+  },
+  {
+    "slug": "vibe-hotel-sydney",
+    "name": "Vibe Hotel Sydney",
+    "searchName": "Vibe Hotel Sydney",
+    "area": "central-inner-city",
+    "street": "111 Goulburn Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.tfehotels.com/en/hotels/vibe-hotels/sydney/",
+    "photoKey": "surry-hills",
+    "context": "The Goulburn Street property sits at the southern end of the city near Wentworth Avenue and World Square.",
+    "pickupNote": "Give 111 Goulburn Street and confirm the vehicle meeting point at reception. Include the street number because Sydney has several Vibe properties.",
+    "arrivalQuestion": "Which Vibe address should I use for a CBD pickup near World Square?",
+    "arrivalAnswer": "Choose Vibe Hotel Sydney on Goulburn Street. Check your reservation if it says North Sydney or Darling Harbour.",
+    "landmarks": [
+      "Goulburn Street",
+      "World Square",
+      "Hyde Park"
+    ]
+  },
+  {
+    "slug": "paradox-sydney",
+    "name": "Paradox Sydney",
+    "searchName": "Paradox Sydney",
+    "area": "cbd-harbour",
+    "street": "27 O’Connell Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.paradoxhotels.com/sydney/",
+    "photoKey": "paradox-sydney",
+    "context": "Paradox Sydney occupies the former Radisson Blu Plaza building at the triangular corner of Pitt, Hunter and O’Connell streets.",
+    "pickupNote": "The operator lists 27 O’Connell Street. Use that address and ask reception about the street-side meeting point if your party is leaving via another door.",
+    "arrivalQuestion": "Can I book with an itinerary that says Radisson Blu Plaza?",
+    "arrivalAnswer": "Use Paradox Sydney, 27 O’Connell Street, for the former Radisson Blu Plaza Hotel Sydney building.",
+    "landmarks": [
+      "O’Connell Street",
+      "Martin Place",
+      "Australia Square"
+    ],
+    "formerNames": [
+      "Radisson Blu Plaza Hotel Sydney"
+    ]
+  },
+  {
+    "slug": "the-sydney-boulevard-hotel",
+    "name": "The Sydney Boulevard Hotel",
+    "searchName": "Sydney Boulevard Hotel",
+    "area": "central-inner-city",
+    "street": "90 William Street",
+    "suburb": "Sydney",
+    "postcode": "2011",
+    "sourceUrl": "https://sydneyboulevard.com.au/location/",
+    "photoKey": "woolloomooloo",
+    "context": "The hotel is on William Street near the lower side of Darlinghurst and Woolloomooloo. Its own arrival guide identifies several vehicle approaches.",
+    "pickupNote": "The hotel identifies a William Street drop-off bay out front. Ask reception which bay or driveway it recommends for a booked pickup.",
+    "arrivalQuestion": "Should I use Robinson Street for every taxi pickup?",
+    "arrivalAnswer": "Give the William Street hotel address first and add whichever vehicle meeting point the hotel confirms for your trip.",
+    "landmarks": [
+      "William Street",
+      "Hyde Park",
+      "Woolloomooloo"
+    ]
+  },
+  {
+    "slug": "a-by-adina-sydney",
+    "name": "A by Adina Sydney",
+    "searchName": "A by Adina Sydney",
+    "area": "cbd-harbour",
+    "street": "2 Hunter Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/accommodation/adina-sydney",
+    "photoKey": "wynyard",
+    "context": "A by Adina Sydney sits where Hunter Street meets the George Street light rail corridor, near Australia Square.",
+    "pickupNote": "Use 2 Hunter Street and agree on a legal street-side point. Pass the hotel name and address together to dispatch.",
+    "arrivalQuestion": "Can a taxi collect us at the George Street corner?",
+    "arrivalAnswer": "Use the Hunter Street address and confirm where vehicles may stop, especially when trams are running.",
+    "landmarks": [
+      "Australia Square",
+      "George Street",
+      "Wynyard"
+    ]
+  },
+  {
+    "slug": "ibis-sydney-barangaroo",
+    "name": "ibis Sydney Barangaroo",
+    "searchName": "ibis Sydney Barangaroo",
+    "area": "darling-harbour",
+    "street": "22 Shelley Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://all.accor.com/hotel/6412/index.en.shtml",
+    "photoKey": "barangaroo",
+    "context": "This ibis sits near the King Street Wharf side of Barangaroo at Shelley and Erskine streets.",
+    "pickupNote": "Meet at the Shelley Street hotel entrance or an agreed roadside point. Allow time to walk up from the wharf.",
+    "arrivalQuestion": "How do I tell this ibis apart from ibis Sydney Darling Harbour?",
+    "arrivalAnswer": "Choose 22 Shelley Street for Barangaroo. The other hotel uses Murray Street on the Pyrmont side.",
+    "landmarks": [
+      "King Street Wharf",
+      "Shelley Street",
+      "Barangaroo"
+    ]
+  },
+  {
+    "slug": "song-hotel-sydney",
+    "name": "Song Hotel Sydney",
+    "searchName": "Song Hotel Sydney",
+    "area": "central-inner-city",
+    "street": "5–11 Wentworth Avenue",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://songhotels.com.au/",
+    "photoKey": "anzac-memorial",
+    "context": "Song Hotel is on Wentworth Avenue at the southern end of Hyde Park, close to Museum station.",
+    "pickupNote": "Give the hotel address and agree a legal stopping point with reception. Allow time to return to the lobby if coming from the park.",
+    "arrivalQuestion": "Should I select Museum station for a Song Hotel trip?",
+    "arrivalAnswer": "Use the Wentworth Avenue hotel entrance if you will wait there. Give a road meeting point at Museum station only if you are leaving the station.",
+    "landmarks": [
+      "Museum Station",
+      "Hyde Park",
+      "Oxford Street"
+    ]
+  },
+  {
+    "slug": "napoleon-on-kent",
+    "name": "Napoleon On Kent",
+    "searchName": "Napoleon On Kent",
+    "area": "cbd-harbour",
+    "street": "219 Kent Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.napoleononkent.com.au/",
+    "photoKey": "wynyard",
+    "context": "These serviced apartments are towards the Wynyard end of Kent Street, behind the Barangaroo waterfront.",
+    "pickupNote": "Use the Kent Street number and tell dispatch if the group is coming from the street lobby or walking back from Wynyard Walk.",
+    "arrivalQuestion": "Is Napoleon On Kent the same building as Mantra on Kent?",
+    "arrivalAnswer": "Choose 219 Kent Street for Napoleon On Kent. Use the Mantra address if the accommodation confirmation names that property.",
+    "landmarks": [
+      "Kent Street",
+      "Wynyard Walk",
+      "Barangaroo"
+    ]
+  },
+  {
+    "slug": "meriton-suites-world-tower",
+    "name": "Meriton Suites World Tower",
+    "searchName": "Meriton Suites World Tower",
+    "area": "central-inner-city",
+    "street": "95 Liverpool Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.sydney.com/destinations/sydney/sydney-city/city-centre/accommodation/meriton-suites-world-tower-sydney",
+    "photoKey": "world-tower",
+    "context": "World Tower rises above the World Square shopping complex. The suites use their own Liverpool Street address.",
+    "pickupNote": "Request pickup at 95 Liverpool Street and confirm the lobby collection details. Allow time to come down with suitcases.",
+    "arrivalQuestion": "Where should we wait after checking out of World Tower?",
+    "arrivalAnswer": "Go to the agreed street-level meeting point from reception. Share Liverpool Street so dispatch can distinguish the property from other Meriton hotels.",
+    "landmarks": [
+      "World Square",
+      "Liverpool Street",
+      "Town Hall"
+    ]
+  },
+  {
+    "slug": "meriton-suites-sussex-street",
+    "name": "Meriton Suites Sussex Street",
+    "searchName": "Meriton Suites Sussex Street",
+    "area": "darling-harbour",
+    "street": "234 Sussex Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.meritonsuites.com.au/our-hotels/nsw/sydney-cbd/sussex-street/",
+    "photoKey": "darling-harbour",
+    "context": "This Meriton Suites is on the CBD side of Darling Harbour between the waterfront and Town Hall.",
+    "pickupNote": "Give 234 Sussex Street and use the hotel entrance after walking up from Cockle Bay or the Darling Harbour pedestrian routes.",
+    "arrivalQuestion": "Do I need to cross Pyrmont Bridge to meet the car?",
+    "arrivalAnswer": "Use the hotel's Sussex Street side if leaving the hotel. If your party is already across the bridge, give the street of the new meeting point.",
+    "landmarks": [
+      "Cockle Bay",
+      "Town Hall",
+      "Sussex Street"
+    ]
+  },
+  {
+    "slug": "novotel-sydney-darling-square",
+    "name": "Novotel Sydney Darling Square",
+    "searchName": "Novotel Sydney Darling Square",
+    "area": "darling-harbour",
+    "street": "17 Little Pier Street",
+    "suburb": "Haymarket",
+    "postcode": "2000",
+    "sourceUrl": "https://all.accor.com/hotel/3021/index.en.shtml",
+    "photoKey": "haymarket",
+    "context": "Novotel Sydney Darling Square is on the Haymarket side of Darling Harbour by the Chinese Garden and exhibition precinct.",
+    "pickupNote": "Use 17 Little Pier Street and ask reception where the driver should meet you when nearby events manage vehicle access.",
+    "arrivalQuestion": "Which Novotel should I book from after leaving the Chinese Garden?",
+    "arrivalAnswer": "For Novotel Sydney Darling Square, use Little Pier Street. Novotel Sydney on Darling Harbour is across the waterfront in Murray Street.",
+    "landmarks": [
+      "Chinese Garden of Friendship",
+      "Darling Square",
+      "ICC Sydney"
+    ]
+  },
+  {
+    "slug": "rydges-sydney-central",
+    "name": "Rydges Sydney Central",
+    "searchName": "Rydges Sydney Central",
+    "area": "central-inner-city",
+    "street": "28 Albion Street",
+    "suburb": "Surry Hills",
+    "postcode": "2010",
+    "sourceUrl": "https://www.rydges.com/accommodation/sydney-nsw/sydney-central/",
+    "photoKey": "surry-hills",
+    "context": "Rydges Sydney Central is uphill from Central Station in Surry Hills, near the Albion Street junction with Elizabeth Street.",
+    "pickupNote": "Use 28 Albion Street for the hotel and give the vehicle entrance reception recommends after functions or events.",
+    "arrivalQuestion": "Can I be dropped at the hotel instead of Central Station?",
+    "arrivalAnswer": "Choose the Albion Street hotel address if that is where you are checking in. Central Station has its own vehicle approaches.",
+    "landmarks": [
+      "Albion Street",
+      "Central Station",
+      "Surry Hills"
+    ]
+  },
+  {
+    "slug": "the-old-clare-hotel",
+    "name": "The Old Clare Hotel",
+    "searchName": "Old Clare Hotel",
+    "area": "central-inner-city",
+    "street": "1 Kensington Street",
+    "suburb": "Chippendale",
+    "postcode": "2008",
+    "sourceUrl": "https://www.odehotels.com/the-old-clare-hotel/",
+    "photoKey": "old-clare",
+    "context": "The Old Clare Hotel sits at the Broadway end of Kensington Street beside Central Park in Chippendale.",
+    "pickupNote": "Give the hotel address and ask reception which street-side collection point it uses when the dining lane is busy.",
+    "arrivalQuestion": "Can I meet directly outside a Kensington Street restaurant after checkout?",
+    "arrivalAnswer": "Coordinate with the hotel and restaurant and share a road-accessible meeting point before changing the pickup.",
+    "landmarks": [
+      "Kensington Street",
+      "Central Park",
+      "Broadway"
+    ]
+  },
+  {
+    "slug": "fraser-suites-sydney",
+    "name": "Fraser Suites Sydney",
+    "searchName": "Fraser Suites Sydney",
+    "area": "central-inner-city",
+    "street": "488 Kent Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.frasershospitality.com/en/australia/sydney/fraser-suites-sydney/",
+    "photoKey": "sydney-cbd",
+    "context": "Fraser Suites uses a Kent Street address behind the Town Hall and Regent Place area.",
+    "pickupNote": "Use 488 Kent Street and gather at the road-level reception meeting point before the vehicle arrives.",
+    "arrivalQuestion": "Can I put Town Hall as my Fraser Suites pickup?",
+    "arrivalAnswer": "Give the hotel's Kent Street address unless your group will walk to and wait at an agreed street location by Town Hall.",
+    "landmarks": [
+      "Kent Street",
+      "Town Hall",
+      "Regent Place"
+    ]
+  },
+  {
+    "slug": "sydney-central-hotel",
+    "name": "Sydney Central Hotel",
+    "searchName": "Sydney Central Hotel",
+    "area": "central-inner-city",
+    "street": "169–179 Thomas Street",
+    "suburb": "Haymarket",
+    "postcode": "2000",
+    "sourceUrl": "https://www.discoverasr.com/en/others/australia/sydney-central-hotel",
+    "photoKey": "central-station",
+    "context": "The Thomas Street property close to Central and Chinatown is operated as Sydney Central Hotel. Older travel documents can still say Novotel Sydney Central.",
+    "pickupNote": "Use the Thomas Street address and confirm the vehicle meeting point with the hotel, especially during Haymarket events.",
+    "arrivalQuestion": "Which name should I enter if my itinerary says Novotel Sydney Central?",
+    "arrivalAnswer": "Choose Sydney Central Hotel at 169–179 Thomas Street. Novotel Sydney City Centre is on York Street.",
+    "landmarks": [
+      "Thomas Street",
+      "Central Station",
+      "Paddy’s Markets"
+    ],
+    "formerNames": [
+      "Novotel Sydney Central"
+    ]
+  },
+  {
+    "slug": "furama-darling-harbour",
+    "name": "Furama Darling Harbour",
+    "searchName": "Furama Darling Harbour",
+    "area": "darling-harbour",
+    "street": "68 Harbour Street",
+    "suburb": "Haymarket",
+    "postcode": "2000",
+    "sourceUrl": "https://www.darlingharbour.com/stay/furama-darling-harbour",
+    "photoKey": "furama",
+    "context": "Furama Darling Harbour occupies the former Holiday Inn Darling Harbour property near Chinatown and Darling Square.",
+    "pickupNote": "Give 68 Harbour Street and have reception confirm the vehicle approach before bringing luggage out.",
+    "arrivalQuestion": "Does an old Holiday Inn Darling Harbour reservation use the same taxi address?",
+    "arrivalAnswer": "The former Holiday Inn property traded at 68 Harbour Street. Select Furama Darling Harbour at that address and check against your confirmation.",
+    "landmarks": [
+      "Darling Square",
+      "Chinatown",
+      "Market City"
+    ],
+    "formerNames": [
+      "Holiday Inn Sydney Darling Harbour"
+    ]
+  },
+  {
+    "slug": "holiday-inn-express-sydney-airport",
+    "name": "Holiday Inn Express Sydney Airport",
+    "searchName": "Holiday Inn Express Sydney Airport",
+    "area": "airport",
+    "street": "2–12 Sarah Street",
+    "suburb": "Mascot",
+    "postcode": "2020",
+    "sourceUrl": "https://www.ihg.com/holidayinnexpress/hotels/us/en/mascot/sydap/hoteldetail/directions",
+    "photoKey": "sydney-airport",
+    "context": "The Express property is near the domestic airport approaches off O’Riordan Street. International passengers come from a different terminal precinct.",
+    "pickupNote": "Use Sarah Street for the hotel and choose your specific terminal for the other end. Confirm whether reception wants you to wait outside or inside the lobby.",
+    "arrivalQuestion": "Is the Sarah Street hotel the former Holiday Inn Sydney Airport?",
+    "arrivalAnswer": "The Express property is on Sarah Street. The former Holiday Inn Sydney Airport is now Crowne Plaza Sydney Airport at a different Mascot address.",
+    "landmarks": [
+      "Sarah Street",
+      "O’Riordan Street",
+      "Sydney Domestic Airport"
+    ]
+  },
+  {
+    "slug": "mantra-on-sydney-airport",
+    "name": "Mantra on Sydney Airport",
+    "searchName": "Mantra on Sydney Airport",
+    "area": "airport",
+    "street": "3 Ross Smith Avenue",
+    "suburb": "Mascot",
+    "postcode": "2020",
+    "sourceUrl": "https://all.accor.com/hotel/B3R2/index.en.shtml",
+    "photoKey": "sydney-airport",
+    "context": "The Mantra is on Ross Smith Avenue near the domestic airport side, in an area with several similarly named airport hotels.",
+    "pickupNote": "Give 3 Ross Smith Avenue and the full hotel name. Tell dispatch which terminal you need and whether the group has oversized bags.",
+    "arrivalQuestion": "Does Mantra Sydney Airport mean the terminal hotel at T1?",
+    "arrivalAnswer": "Choose Ross Smith Avenue in Mascot for the Mantra. T1 International is a separate address and has different pickup instructions.",
+    "landmarks": [
+      "Ross Smith Avenue",
+      "Domestic terminals",
+      "Mascot"
+    ]
+  },
+  {
+    "slug": "mantra-parramatta",
+    "name": "Mantra Parramatta",
+    "searchName": "Mantra Parramatta",
+    "area": "parramatta",
+    "street": "Corner Parkes Street and Valentine Avenue",
+    "suburb": "Parramatta",
+    "postcode": "2150",
+    "sourceUrl": "https://www.mantrahotels.com/mantra-parramatta/",
+    "photoKey": "parramatta",
+    "context": "Mantra Parramatta sits near the station and the southern end of the CBD, at the Parkes Street and Valentine Avenue corner.",
+    "pickupNote": "Tell dispatch that you are at the hotel and give reception's preferred collection frontage, particularly if walking over from the rail interchange.",
+    "arrivalQuestion": "Can I meet the car near Parramatta station after checking out?",
+    "arrivalAnswer": "Set the station-side location only if you will wait there. For collection with luggage at the Mantra, use the hotel corner and agreed entry.",
+    "landmarks": [
+      "Parramatta Station",
+      "Valentine Avenue",
+      "Westfield Parramatta"
+    ]
+  },
+  {
+    "slug": "mercure-sydney-parramatta",
+    "name": "Mercure Sydney Parramatta",
+    "searchName": "Mercure Sydney Parramatta",
+    "area": "parramatta",
+    "street": "106 Hassall Street",
+    "suburb": "Rosehill",
+    "postcode": "2142",
+    "sourceUrl": "https://all.accor.com/hotel/2123/index.en.shtml",
+    "photoKey": "rosehill",
+    "context": "Despite its name, the hotel is in Rosehill, near the racecourse and east of Parramatta's central shopping area.",
+    "pickupNote": "Use 106 Hassall Street and the hotel driveway rather than a Parramatta CBD pin. Check local event access with reception on race days.",
+    "arrivalQuestion": "Do I enter the racecourse for a Mercure pickup?",
+    "arrivalAnswer": "Use the Hassall Street hotel if you will meet there. If you are staying at the racecourse after an event, use the venue's public pickup point.",
+    "landmarks": [
+      "Rosehill Gardens",
+      "Hassall Street",
+      "James Ruse Drive"
+    ]
+  },
+  {
+    "slug": "ibis-sydney-olympic-park",
+    "name": "ibis Sydney Olympic Park",
+    "searchName": "ibis Sydney Olympic Park",
+    "area": "olympic-park",
+    "street": "11B Olympic Boulevard",
+    "suburb": "Sydney Olympic Park",
+    "postcode": "2127",
+    "sourceUrl": "https://all.accor.com/hotel/2734/index.en.shtml",
+    "photoKey": "sydney-olympic-park",
+    "context": "The ibis has its own address on Olympic Boulevard beside the Novotel. Several venues empty into this precinct after large events.",
+    "pickupNote": "Use the ibis name and 11B Olympic Boulevard, then check with the hotel about temporary vehicle approaches on major event days.",
+    "arrivalQuestion": "Is the ibis at the same street number as Novotel?",
+    "arrivalAnswer": "Use 11B for ibis Sydney Olympic Park. Novotel's address is 11A Olympic Boulevard.",
+    "landmarks": [
+      "Olympic Boulevard",
+      "Accor Stadium",
+      "Sydney Olympic Park Station"
+    ]
+  },
+  {
+    "slug": "meriton-suites-chatswood",
+    "name": "Meriton Suites Chatswood",
+    "searchName": "Meriton Suites Chatswood",
+    "area": "north-shore",
+    "street": "79 Albert Avenue",
+    "suburb": "Chatswood",
+    "postcode": "2067",
+    "sourceUrl": "https://www.meritonsuites.com.au/our-hotels/nsw/northern-sydney/chatswood/",
+    "photoKey": "chatswood",
+    "context": "The Albert Avenue tower is near Chatswood's rail and shopping district. Westfield and Chatswood Chase have separate road entrances.",
+    "pickupNote": "Use the Albert Avenue hotel number for collection with bags and agree where to meet near the lobby.",
+    "arrivalQuestion": "Can I change the pickup to Chatswood Interchange after checkout?",
+    "arrivalAnswer": "Update dispatch with the exact station meeting point if you move. Use the hotel address if staying by the lobby.",
+    "landmarks": [
+      "Albert Avenue",
+      "Chatswood Interchange",
+      "Westfield Chatswood"
+    ]
+  },
+  {
+    "slug": "meriton-suites-north-sydney",
+    "name": "Meriton Suites North Sydney",
+    "searchName": "Meriton Suites North Sydney",
+    "area": "north-shore",
+    "street": "80 Arthur Street",
+    "suburb": "North Sydney",
+    "postcode": "2060",
+    "sourceUrl": "https://www.meritonsuites.com.au/our-hotels/nsw/northern-sydney/north-sydney/",
+    "photoKey": "north-sydney",
+    "context": "The Arthur Street property sits in North Sydney's business district near the harbour approach.",
+    "pickupNote": "Confirm the Arthur Street hotel driveway or other legal stopping location with reception. The hotel's car park and passenger driveway have separate functions.",
+    "arrivalQuestion": "Can I use the same pickup as Meriton Suites Chatswood?",
+    "arrivalAnswer": "Choose the Arthur Street address for North Sydney. The Chatswood property is on Albert Avenue.",
+    "landmarks": [
+      "Arthur Street",
+      "North Sydney Station",
+      "Greenwood Plaza"
+    ]
+  },
+  {
+    "slug": "meriton-suites-north-ryde",
+    "name": "Meriton Suites North Ryde",
+    "searchName": "Meriton Suites North Ryde",
+    "area": "north-shore",
+    "street": "88 Talavera Road",
+    "suburb": "North Ryde",
+    "postcode": "2113",
+    "sourceUrl": "https://meritonsuites.com.au/our-hotels/nsw/northern-sydney/north-ryde/",
+    "photoKey": "macquarie-park",
+    "context": "The hotel is on Talavera Road opposite Macquarie Centre, close to the university and Macquarie Park business district.",
+    "pickupNote": "Use the operator's North Ryde address if waiting at the hotel. If crossing to the shopping centre, use its actual exit and tell dispatch.",
+    "arrivalQuestion": "Is Macquarie Centre the right location for a hotel pickup?",
+    "arrivalAnswer": "Give 88 Talavera Road for a ride from the hotel and the mall's vehicle stop only if you walk there first.",
+    "landmarks": [
+      "Macquarie Centre",
+      "Macquarie University",
+      "Talavera Road"
+    ]
+  },
+  {
+    "slug": "meriton-suites-bondi-junction",
+    "name": "Meriton Suites Bondi Junction",
+    "searchName": "Meriton Suites Bondi Junction",
+    "area": "beaches-east",
+    "street": "97 Grafton Street",
+    "suburb": "Bondi Junction",
+    "postcode": "2022",
+    "sourceUrl": "https://www.meritonsuites.com.au/our-hotels/nsw/eastern-sydney/bondi-junction/",
+    "photoKey": "bondi-junction",
+    "context": "Meriton's Grafton Street property is near the Bondi Junction rail interchange and retail precinct.",
+    "pickupNote": "Use the hotel name and its Grafton Street entry. If approaching with luggage from the station, confirm the hotel entrance before setting the collection time.",
+    "arrivalQuestion": "Should I select a beachfront pickup for this Meriton?",
+    "arrivalAnswer": "Use 97 Grafton Street in Bondi Junction for the hotel. Use a separate beach address for trips from the sand or promenade.",
+    "landmarks": [
+      "Grafton Street",
+      "Bondi Junction Station",
+      "Westfield Bondi Junction"
+    ]
+  },
+  {
+    "slug": "adina-apartment-hotel-bondi-beach",
+    "name": "Adina Apartment Hotel Bondi Beach Sydney",
+    "searchName": "Adina Bondi Beach",
+    "area": "beaches-east",
+    "street": "69–73 Hall Street",
+    "suburb": "Bondi Beach",
+    "postcode": "2026",
+    "sourceUrl": "https://www.tfehotels.com/en/hotels/adina-apartment-hotels/bondi-beach-sydney/",
+    "photoKey": "bondi-beach",
+    "context": "The apartments are on Hall Street near the village shops, uphill from Bondi Beach and Campbell Parade.",
+    "pickupNote": "Use the Hall Street number and ask reception where to wait with bags. If you are already on the waterfront, agree a new pickup with dispatch.",
+    "arrivalQuestion": "Is Bondi Pavilion the pickup for Adina guests?",
+    "arrivalAnswer": "Use Hall Street if leaving the hotel. Give the pavilion only as a landmark for an agreed roadside pickup on the beachfront.",
+    "landmarks": [
+      "Hall Street",
+      "Bondi Beach",
+      "Gould Street"
+    ]
+  },
+  {
+    "slug": "adina-apartment-hotel-coogee",
+    "name": "Adina Apartment Hotel Coogee Sydney",
+    "searchName": "Adina Coogee",
+    "area": "beaches-east",
+    "street": "183 Coogee Bay Road",
+    "suburb": "Coogee",
+    "postcode": "2034",
+    "sourceUrl": "https://www.tfehotels.com/en/hotels/adina-apartment-hotels/coogee-sydney/",
+    "photoKey": "coogee",
+    "context": "The apartments are along Coogee Bay Road between the neighbourhood's shops and the ocean beachfront.",
+    "pickupNote": "Use 183 Coogee Bay Road and confirm the road pickup point with the hotel. The Arden Street waterfront hotels have different entrances.",
+    "arrivalQuestion": "Where do I meet a taxi after walking from Bondi to Coogee?",
+    "arrivalAnswer": "Use your road-accessible location at the end of the walk unless you are returning to the Adina reception first.",
+    "landmarks": [
+      "Coogee Bay Road",
+      "Coogee Beach",
+      "Arden Street"
+    ]
+  },
+  {
+    "slug": "mercure-sydney-manly-warringah",
+    "name": "Mercure Sydney Manly Warringah",
+    "searchName": "Mercure Manly Warringah",
+    "area": "northern-beaches",
+    "street": "4 Victor Road",
+    "suburb": "Brookvale",
+    "postcode": "2100",
+    "sourceUrl": "https://all.accor.com/hotel/B977/index.en.shtml",
+    "photoKey": "brookvale",
+    "context": "The hotel is in Brookvale near the stadium and commercial streets, several streets inland from the beaches.",
+    "pickupNote": "Enter Victor Road in Brookvale and check any changes during games at 4 Pines Park. Give the hotel driveway or a permitted alternative chosen with reception.",
+    "arrivalQuestion": "Is this a pickup at Manly Wharf?",
+    "arrivalAnswer": "Use the Brookvale hotel address while at the Mercure. Manly Wharf is a separate pickup for passengers arriving by ferry.",
+    "landmarks": [
+      "Victor Road",
+      "4 Pines Park",
+      "Warringah Mall"
+    ]
+  },
+  {
+    "slug": "kith-hotel-darling-harbour",
+    "name": "Kith Hotel Darling Harbour",
+    "searchName": "Kith Hotel Darling Harbour",
+    "area": "darling-harbour",
+    "street": "131–133 Murray Street",
+    "suburb": "Pyrmont",
+    "postcode": "2009",
+    "sourceUrl": "https://kithhotel.com/get-in-touch",
+    "photoKey": "pyrmont",
+    "context": "Kith is on Murray Street on the Pyrmont side of Darling Harbour, close to the conference precinct.",
+    "pickupNote": "Provide 131–133 Murray Street and leave time to walk up from the waterfront before meeting a car by the hotel.",
+    "arrivalQuestion": "Should I enter Metro Apartments for this booking?",
+    "arrivalAnswer": "Choose Kith Hotel on Murray Street. The old MetroResidences branding refers to this Pyrmont address, while Metro Apartments uses Sussex Street.",
+    "landmarks": [
+      "Murray Street",
+      "ICC Sydney",
+      "Pyrmont Bridge"
+    ],
+    "formerNames": [
+      "MetroResidences Darling Harbour"
+    ]
+  },
+  {
+    "slug": "metro-apartments-on-darling-harbour",
+    "name": "Metro Apartments on Darling Harbour",
+    "searchName": "Metro Apartments Darling Harbour",
+    "area": "darling-harbour",
+    "street": "132–136 Sussex Street",
+    "suburb": "Sydney",
+    "postcode": "2000",
+    "sourceUrl": "https://www.darlingharbour.com/stay/metro-apartments",
+    "photoKey": "darling-harbour",
+    "context": "Metro Apartments are on the city side of Darling Harbour near King Street and the waterfront walkways.",
+    "pickupNote": "Check the address on your room confirmation and use the Sussex Street reception entrance for your pickup. Allow time to come up from the harbour.",
+    "arrivalQuestion": "Where should I wait when collecting from the apartments?",
+    "arrivalAnswer": "Meet where reception directs vehicles near the Sussex Street entrance, and tell dispatch if your group is waiting elsewhere.",
+    "landmarks": [
+      "Sussex Street",
+      "King Street Wharf",
+      "Pyrmont Bridge"
+    ]
+  },
+  {
+    "slug": "mercure-sydney-rouse-hill",
+    "name": "Mercure Sydney Rouse Hill",
+    "searchName": "Mercure Sydney Rouse Hill",
+    "area": "hills",
+    "street": "Corner Windsor Road and Commercial Road",
+    "suburb": "Rouse Hill",
+    "postcode": "2155",
+    "sourceUrl": "https://all.accor.com/hotel/B326/index.en.shtml",
+    "photoKey": "rouse-hill",
+    "context": "The Mercure sits near the Fiddler complex at the Windsor and Commercial Road junction, away from the main Metro and shopping entrances.",
+    "pickupNote": "Specify the hotel and its vehicle entrance instead of a general Rouse Hill or Fiddler venue pin. If leaving after a function, confirm your meeting point with staff.",
+    "arrivalQuestion": "Can I be picked up from the Rouse Hill Metro instead?",
+    "arrivalAnswer": "Choose the street meeting point at the Metro only if you will wait there. Leave enough time to walk from the hotel.",
+    "landmarks": [
+      "The Fiddler",
+      "Windsor Road",
+      "Rouse Hill Town Centre"
+    ]
+  },
+  {
+    "slug": "mercure-sydney-st-leonards",
+    "name": "Mercure Sydney St Leonards",
+    "searchName": "Mercure Sydney St Leonards",
+    "area": "north-shore",
+    "street": "194 Pacific Highway",
+    "suburb": "Greenwich",
+    "postcode": "2065",
+    "sourceUrl": "https://all.accor.com/hotel/C584/index.en.shtml",
+    "photoKey": "greenwich",
+    "context": "This property uses a St Leonards hotel name and a Greenwich street address on the Pacific Highway corridor.",
+    "pickupNote": "Give the complete highway address and check which driveway the hotel wants passengers to use. Confirm the locality if your booking app suggests a spot near the station.",
+    "arrivalQuestion": "Should I use St Leonards railway station as pickup?",
+    "arrivalAnswer": "Enter 194 Pacific Highway in Greenwich when meeting at the hotel, and choose a separate station-side stop only when waiting there.",
+    "landmarks": [
+      "Pacific Highway",
+      "Greenwich",
+      "St Leonards"
+    ],
+    "formerNames": [
+      "Hotel Urban St Leonards"
+    ]
+  },
+  {
+    "slug": "the-sebel-sydney-manly-beach",
+    "name": "The Sebel Sydney Manly Beach",
+    "searchName": "The Sebel Sydney Manly Beach",
+    "area": "northern-beaches",
+    "street": "13 South Steyne",
+    "suburb": "Manly",
+    "postcode": "2095",
+    "sourceUrl": "https://all.accor.com/hotel/8803/index.en.shtml",
+    "photoKey": "manly",
+    "context": "The Sebel sits by the southern end of Manly Beach. The ferry wharf is on the harbour side of the Corso.",
+    "pickupNote": "Use 13 South Steyne, and confirm the entry with reception if carrying suitcases from another part of the property.",
+    "arrivalQuestion": "Which side of Manly do I enter after a ferry trip?",
+    "arrivalAnswer": "Use the ferry wharf for an immediate collection or the South Steyne hotel address if you will walk to the hotel first.",
+    "landmarks": [
+      "South Steyne",
+      "Manly Beach",
+      "The Corso"
+    ]
+  },
+  {
+    "slug": "the-brighton-hotel-sydney",
+    "name": "The Brighton Hotel Sydney – MGallery Collection",
+    "searchName": "The Brighton Hotel Sydney",
+    "area": "bayside",
+    "street": "Corner Grand Parade and Princess Street",
+    "suburb": "Brighton-Le-Sands",
+    "postcode": "2216",
+    "sourceUrl": "https://all.accor.com/hotel/1656/index.en.shtml",
+    "photoKey": "brighton-le-sands",
+    "context": "This Botany Bay hotel is the former Novotel Sydney Brighton Beach. Its corner address is by the beachfront in Brighton-Le-Sands.",
+    "pickupNote": "Use the full hotel name and corner address. Ask reception which driveway to meet at after a beachfront event or wedding.",
+    "arrivalQuestion": "What address do I use if the invitation still says Novotel Sydney Brighton Beach?",
+    "arrivalAnswer": "Select The Brighton Hotel Sydney at the corner of Grand Parade and Princess Street and confirm with your event organiser.",
+    "landmarks": [
+      "Botany Bay",
+      "The Grand Parade",
+      "Brighton-Le-Sands Beach"
+    ],
+    "formerNames": [
+      "Novotel Sydney Brighton Beach"
+    ]
+  }
+]

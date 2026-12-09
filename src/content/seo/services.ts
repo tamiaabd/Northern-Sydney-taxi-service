@@ -90,7 +90,7 @@ export const airportTaxi: ServicePageContent = {
   heroPoints: [
     "T1 International, T2 and T3 Domestic",
     "Flight number captured on the booking",
-    "Fare estimate on confirmation",
+    "Fare details from dispatch",
   ],
   preset: { airportDirection: "pickup" },
   sections: [
@@ -144,7 +144,7 @@ export const airportTaxi: ServicePageContent = {
       eyebrow: "Airport fares",
       title: "What is included in an airport fare estimate",
       body: [
-        "Airport trips use their own minimum fares, which are higher than the standard Sydney minimum, and an airport pickup toll is added when the airport is where you are collected. The estimate shown on confirmation includes both. The same rules apply to Western Sydney Airport trips.",
+        "Airport trips use their own minimum fares, which are higher than the standard Sydney minimum, and an airport pickup toll is added when the airport is where you are collected. The fare calculation includes both. The same rules apply to Western Sydney Airport trips.",
         "The estimate does not cover road tolls, airport or car park access charges, waiting time, or cleaning fees. Those may be charged by the driver or operator.",
       ],
       image: "nst-fares-airport-toll-gate",
@@ -166,7 +166,7 @@ export const airportTaxi: ServicePageContent = {
     { question: "How do I book a taxi from Sydney Airport?", answer: "Choose airport pickup, Sydney Airport and your arrival terminal: T1 International, T2 Domestic or T3 Domestic. Add your flight number, pickup time, passenger count and luggage. Dispatch confirms the booking and pickup arrangements subject to availability." },
     { question: "Can I book a maxi taxi for Sydney Airport?", answer: "Yes. Request Maxi for up to seven passengers, or an 11 seater for a larger group. Record the luggage count and any oversized items. Seats alone do not guarantee bag capacity; dispatch confirms the suitable vehicle." },
     { question: "Is a pre-booked airport pickup the same as joining the taxi rank?", answer: "No. A pre-booked trip needs the meeting arrangements confirmed with dispatch. Follow current airport signs and the agreed collection instructions. Do not assume the terminal address is permission for a driver to stop at any kerb." },
-    { question: "When do I see the airport taxi fare estimate?", answer: "An estimated fare range appears on the confirmation page after you submit the request. The estimate includes the configured airport minimum fare and pickup toll when applicable. Road tolls, parking access and waiting may be additional; call to discuss pricing before sending if needed." },
+    { question: "When do I receive the airport taxi fare?", answer: "Dispatch can send the fare by SMS or email after reviewing your request. The calculation includes the airport minimum fare and pickup toll when applicable. Road tolls, parking access and waiting may be additional. You can call to discuss pricing before booking." },
   ],
 };
 
@@ -282,7 +282,7 @@ export const westernSydneyAirportTaxi: ServicePageContent = {
       eyebrow: "Airport fares",
       title: "Western Sydney Airport fares work like Sydney Airport fares",
       body: [
-        "Trips to and from Western Sydney Airport use the same airport minimum fares as Sydney Airport, and the same airport pickup toll is added when the airport is where you are collected. The estimate you see before sending the request already includes both.",
+        "Trips to and from Western Sydney Airport use the same airport minimum fares as Sydney Airport, and the same airport pickup toll is added when the airport is where you are collected. The fare calculation includes both.",
         "The estimate does not cover road tolls, airport or car park access charges, waiting time, or cleaning fees. Those may be charged by the driver or operator.",
       ],
       image: "nst-fares-airport-toll-gate",
@@ -422,7 +422,7 @@ export const maxiTaxi: ServicePageContent = {
       title: "Maxi taxis for Sydney Airport",
       body: [
         "For a group airport transfer, plan for passengers and luggage together. Use the airport panel to set your terminal and flight number, then choose Maxi or 11 seater as the vehicle.",
-        "Airport minimum fares and the airport pickup toll apply to maxi bookings in the same way as any other vehicle, and are included in the estimate shown on confirmation.",
+        "Airport minimum fares and the airport pickup toll apply to maxi bookings in the same way as any other vehicle and are included in the fare calculation.",
       ],
       image: "nst-airport-boot-loading",
     },
@@ -442,7 +442,7 @@ export const maxiTaxi: ServicePageContent = {
     { question: "How many seats are in a maxi taxi?", answer: "Our Maxi booking option accommodates up to seven passengers. For eight to eleven passengers, request an 11 seater. Include children and every travelling companion in the passenger count. Dispatch confirms vehicle availability after submission." },
     { question: "Can I book a maxi taxi to or from Sydney Airport?", answer: "Yes. Select Sydney Airport and T1, T2 or T3, then choose Maxi or 11 seater. Add the flight number for an arrival and provide the number of bags. A terminal pickup still requires agreed meeting arrangements with dispatch." },
     { question: "Can nine passengers travel in one taxi?", answer: "For nine passengers, choose the 11 seater rather than the seven-passenger Maxi. Enter nine as the passenger count and list all luggage and oversized equipment so dispatch can confirm a suitable vehicle." },
-    { question: "How much does a maxi taxi in Sydney cost?", answer: "The route, vehicle, pickup time and requested extras affect the price. A fare estimate range is shown after the request is sent. Tolls, airport parking and waiting may be charged separately. Call to discuss your group and route before booking if needed." },
+    { question: "How much does a maxi taxi in Sydney cost?", answer: "The route, vehicle, pickup time and requested extras affect the price. Dispatch can send your fare after reviewing your request. Tolls, airport parking and waiting may be charged separately. Call to discuss your group and route before booking if needed." },
   ],
 };
 
@@ -543,7 +543,7 @@ export const babySeatTaxi: ServicePageContent = {
       title: "Request the baby seat as part of the booking",
       body: [
         "Baby seat is a switch on the booking form, next to the passenger count, and there is a shortcut on the home page that turns it on for you. Turning it on flags the requirement with the job so it reaches dispatch and the driver.",
-        "A baby seat surcharge is added to the fare estimate when the option is selected, so the figure you see on confirmation already reflects it.",
+        "The fare calculation includes the baby seat surcharge when you select that option.",
       ],
       bullets: [
         "Switch on the booking form and a home page shortcut",
@@ -619,7 +619,7 @@ export const localTaxi: ServicePageContent = {
       bullets: [
         "Address search, map pin, or current location",
         "Book for now or schedule for later",
-        "Fare estimate shown once the request is sent",
+        "Fare details from dispatch after review",
       ],
       image: "nst-local-night-city-pickup",
     },
@@ -806,7 +806,7 @@ export const serviceCards: ServiceCardEntry[] = [
     title: "Local taxi",
     eyebrow: "Point to point",
     description:
-      "Everyday Sydney trips with a clear fare estimate on confirmation, and up to five points on a single multi-stop booking.",
+      "Everyday Sydney trips with fare details from dispatch and up to five points on a single multi-stop booking.",
     metric: "Across Sydney metro",
     image: "nst-service-local-street-pickup",
   },

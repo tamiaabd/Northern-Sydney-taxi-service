@@ -21,7 +21,7 @@ import {
 export const metadata: Metadata = pageMetadata(
   "/fares",
   "Sydney Taxi Fare Estimates | Northern Silver Taxi Sydney",
-  "How Sydney taxi fare estimates are worked out — distance, minimum fares, night pricing, airport tolls and extras. Every booking request comes with an estimated fare.",
+  "How Sydney taxi fare estimates are worked out — distance, minimum fares, night pricing, airport tolls and extras. Request a fare for your trip.",
 );
 
 // Sourced from the live pricing engine so this page cannot drift from the form.
@@ -61,16 +61,17 @@ export default function FaresPage() {
           image="nst-fares-hero-route-ahead"
           eyebrow="Fare estimates"
           title="Sydney Taxi Fare Estimates — How Your Fare Is Calculated"
-          description="Every booking request comes with an estimated fare, shown once the request is sent. This page explains what goes into that number, and what sits outside it."
-          points={["Estimate with every request", "Distance-based", "One simple booking form"]}
+          description="Dispatch can send your fare after reviewing your request. See what goes into the fare and which charges may apply separately."
+          points={["Fare details from dispatch", "Distance-based", "One simple booking form"]}
           actions={<LandingCtaRow tone="onDark" />}
         />
       }
       trail={[{ label: "Home", href: "/" }, { label: "Fares" }]}
+      path="/fares"
       cta={
         <CtaBand
           title="Want a figure for your own trip?"
-          description="Send a booking request and the estimated fare for your route appears on the confirmation page."
+          description="Send a booking request so dispatch can review your trip and send your fare."
         />
       }
     >
@@ -127,14 +128,13 @@ export default function FaresPage() {
       <FeatureRow
         id="fare-range"
         image="nst-why-fare-clarity"
-        eyebrow="Why a range"
-        title="The fare is shown as a range, not a single number"
+        eyebrow="Receiving your fare"
+        title="How dispatch sends your fare"
         body={[
-          "Routes, traffic and conditions vary, so the confirmation page shows an estimated range centred on the calculated fare rather than pretending to a precision it does not have. Under $50 the range is rounded to the nearest dollar; above that, to the nearest five dollars.",
+          "Dispatch can send your fare by SMS or email after reviewing your route, pickup time and booking options.",
           "If you pay online by card, the exact amount to the cent, including the website card surcharge, is shown on the secure payment page before anything is authorised.",
         ]}
         bullets={[
-          "Estimates are display figures, not a quote assigned to a distance band",
           "Changing the route or options may produce a new fare",
           "The exact card amount is always confirmed before authorisation",
         ]}
@@ -144,7 +144,7 @@ export default function FaresPage() {
         <SectionHeading
           eyebrow="Current settings"
           title="Minimum fares, night pricing and the airport toll"
-          description="These are the settings currently applied. They are configurable and can change — the estimate shown when you send your booking request is always the authoritative figure for your trip."
+          description="Dispatch can update these settings. The fare for your trip depends on the details of your booking."
         />
         <div className="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white">
           <dl className="divide-y divide-slate-200">
@@ -236,7 +236,7 @@ export default function FaresPage() {
 
       <BookingWidgetSection
         heading="Get a fare estimate for your trip"
-        description="Enter your pickup and destination to see the estimated range for your route and vehicle."
+        description="Enter your pickup and destination to request a fare for your route and vehicle."
       />
     </LandingLayout>
   );

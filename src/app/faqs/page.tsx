@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { BookingWidgetSection } from "@/components/marketing/booking-widget-section";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { ImageHero } from "@/components/marketing/image-hero";
+import { faqPageJsonLd, JsonLd } from "@/components/marketing/json-ld";
 import { LandingCtaRow } from "@/components/marketing/landing-cta-row";
 import { LandingLayout } from "@/components/marketing/landing-layout";
 import { SectionHeading } from "@/components/marketing/section-heading";
@@ -29,6 +30,7 @@ export default function FaqsPage() {
         />
       }
       trail={[{ label: "Home", href: "/" }, { label: "FAQs" }]}
+      path="/faqs"
       cta={
         <CtaBand
           title="Still have a question?"
@@ -36,6 +38,11 @@ export default function FaqsPage() {
         />
       }
     >
+      <JsonLd
+        data={faqPageJsonLd(
+          faqGroups.flatMap((group) => group.items.map((item) => ({ question: item.question, answer: item.answer.join(" ") }))),
+        )}
+      />
       {faqGroups.map((group, index) => (
         <section key={group.id} id={group.id} className="scroll-mt-24">
           <div className="grid gap-8 lg:grid-cols-[1fr_320px] lg:gap-12">
@@ -71,7 +78,7 @@ export default function FaqsPage() {
 
       <BookingWidgetSection
         heading="Ready to book?"
-        description="Enter your trip to see a fare estimate, then send the request or call us."
+        description="Send your trip details so dispatch can review your request, or call us for fare details."
       />
     </LandingLayout>
   );

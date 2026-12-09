@@ -1,0 +1,936 @@
+{
+  "alexandria": {
+    "alt": "The Parkview Hotel on Mitchell Road, Alexandria",
+    "author": "J Bar",
+    "fileTitle": "Alexandria_Parkview_Hotel.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexandria_Parkview_Hotel.JPG"
+  },
+  "allambie-heights": {
+    "alt": "Manly Dam near Allambie Heights",
+    "author": "Maurice van Creij",
+    "fileTitle": "Manly_Dam_-_panoramio_(4).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Manly_Dam_-_panoramio_(4).jpg"
+  },
+  "anzac-memorial": {
+    "alt": "Anzac Memorial and the Pool of Reflection in Hyde Park",
+    "author": "Robert Myers",
+    "fileTitle": "ANZAC_war_memorial_in_Hyde_Park_(cropped).jpg",
+    "license": "CC BY-SA 3.0 au",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:ANZAC_war_memorial_in_Hyde_Park_(cropped).jpg"
+  },
+  "artarmon": {
+    "alt": "Elizabeth Street near Artarmon Station",
+    "author": "Sardaka",
+    "height": 632,
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "mobileWidth": 640,
+    "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Street_Artarmon_001.jpg",
+    "width": 1200,
+    "fileTitle": "File:Elizabeth Street Artarmon 001.jpg"
+  },
+  "austral": {
+    "alt": "Austral Shopping Centre near Edmondson Avenue",
+    "author": "Chris.sherlock2",
+    "fileTitle": "Austral Shopping Centre 04.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Austral_Shopping_Centre_04.jpg"
+  },
+  "australian-national-maritime-museum": {
+    "alt": "The Australian National Maritime Museum from Darling Harbour",
+    "author": "MDRX",
+    "fileTitle": "Australian_National_Maritime_Museum_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Australian_National_Maritime_Museum_1.jpg"
+  },
+  "avalon-beach": {
+    "alt": "Avalon Beach and its southern headland",
+    "author": "Mike Funnell",
+    "fileTitle": "Avalon_beach-1w.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Avalon_beach-1w.jpg"
+  },
+  "bahai-house-of-worship": {
+    "alt": "Baha’i House of Worship in Ingleside",
+    "fileTitle": "Bahaitemplesydney.JPG",
+    "author": "DO’Neil, with edits by Jeff3000 and Kmarinas86",
+    "source": "https://commons.wikimedia.org/wiki/File:Bahaitemplesydney.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 800,
+    "height": 560
+  },
+  "balgowlah": {
+    "alt": "Boats moored in North Harbour, Balgowlah",
+    "author": "MD111",
+    "fileTitle": "North_Harbour,_Balgowlah_(2908869532).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:North_Harbour,_Balgowlah_(2908869532).jpg"
+  },
+  "balmoral-beach": {
+    "alt": "The southern end of Balmoral Beach in Mosman",
+    "author": "Anton Leddin",
+    "fileTitle": "Balmoral_South_V2.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Balmoral_South_V2.JPG"
+  },
+  "barangaroo": {
+    "alt": "Barangaroo waterfront and the International Towers",
+    "author": "芳蘭 徐芳蘭",
+    "fileTitle": "Barangaroo_waterfront,_May_2023_-_IMG_6066_(2).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barangaroo_waterfront,_May_2023_-_IMG_6066_(2).jpg"
+  },
+  "barangaroo-reserve": {
+    "alt": "The Wulugul Walk foreshore path at Barangaroo Reserve",
+    "author": "Wpcpey",
+    "fileTitle": "Barangaroo Reserve Wulugul Walk 201708.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barangaroo_Reserve_Wulugul_Walk_201708.jpg"
+  },
+  "beacon-hill": {
+    "alt": "View from the summit of Beacon Hill",
+    "author": "Nk7920",
+    "fileTitle": "Beacon_Hill_Summit.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beacon_Hill_Summit.JPG"
+  },
+  "belrose": {
+    "alt": "Austlink Business Park in Belrose",
+    "author": "Mike Funnell",
+    "fileTitle": "Austlink-1w.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Austlink-1w.jpg"
+  },
+  "bennelong": {
+    "alt": "Bennelong restaurant at the Sydney Opera House",
+    "fileTitle": "The Bennelong Restaurant - Sydney Opera House (16610143376).jpg",
+    "author": "Jorge Láscar",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Bennelong_Restaurant_-_Sydney_Opera_House_%2816610143376%29.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 1200,
+    "height": 797
+  },
+  "bondi-beach": {
+    "alt": "Aerial view over Bondi Beach and the ocean pool",
+    "author": "Nick Ang",
+    "fileTitle": "Bondi_from_above.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bondi_from_above.jpg"
+  },
+  "bondi-junction": {
+    "alt": "Westfield and the surrounding buildings in Bondi Junction",
+    "author": "Sardaka",
+    "fileTitle": "(1)Westfield_Bondi_Junction-987.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(1)Westfield_Bondi_Junction-987.jpg"
+  },
+  "bonnyrigg": {
+    "alt": "The entrance to a Buddhist temple in Bonnyrigg",
+    "author": "Alex Wolfson",
+    "fileTitle": "Bonnyrigg_Buddhist_temple.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bonnyrigg_Buddhist_temple.jpg"
+  },
+  "bossley-park": {
+    "alt": "Western Sydney Regional Park lookout near Bossley Park",
+    "author": "Crico",
+    "fileTitle": "SydneyViewFromWest.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SydneyViewFromWest.jpg"
+  },
+  "bradleys-head": {
+    "alt": "Aerial view of Bradleys Head – Booraghee in Sydney Harbour",
+    "author": "BeauGiles",
+    "fileTitle": "Bradleys_Head,_Mosman.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bradleys_Head,_Mosman.jpg"
+  },
+  "bridgeclimb-sydney": {
+    "alt": "BridgeClimb participants on the Sydney Harbour Bridge arch",
+    "author": "Bernard Spragg. NZ",
+    "fileTitle": "BridgeClimb_Sydney._(21273323798).jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:BridgeClimb_Sydney._(21273323798).jpg"
+  },
+  "brighton-le-sands": {
+    "alt": "The shops along Bay Street, Brighton-Le-Sands",
+    "author": "Vakrieger",
+    "fileTitle": "Brighton-Le-Sands_Bay_Street_SEP2019.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brighton-Le-Sands_Bay_Street_SEP2019.jpg"
+  },
+  "brookvale": {
+    "alt": "Aerial view over Brookvale and the Northern Beaches coastline",
+    "author": "Трансаэро",
+    "fileTitle": "Brookvale_NSW_Australia.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brookvale_NSW_Australia.jpg"
+  },
+  "cabramatta": {
+    "alt": "The Friendship Arch at Cabramatta’s Freedom Plaza",
+    "author": "J Bar",
+    "fileTitle": "Cabramatta_Freedom_Plaza_1.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cabramatta_Freedom_Plaza_1.JPG"
+  },
+  "camden": {
+    "alt": "Argyle Street in Camden",
+    "author": "Maksym Kozlenko",
+    "fileTitle": "Camden_NSW_2570,_Australia_-_panoramio_(12).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Camden_NSW_2570,_Australia_-_panoramio_(12).jpg"
+  },
+  "canley-heights": {
+    "alt": "Restaurant and shopfronts on Canley Vale Road in Canley Heights",
+    "author": "Yucalyptus",
+    "fileTitle": "Canley_Heights_main_street.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Canley_Heights_main_street.jpg"
+  },
+  "canley-vale": {
+    "alt": "Westacott Cottage in Canley Vale",
+    "author": "J Bar",
+    "fileTitle": "Canley_Vale_Westacott_Cottage.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Canley_Vale_Westacott_Cottage.JPG"
+  },
+  "casula": {
+    "alt": "The Casula Powerhouse Arts Centre",
+    "author": "Kookaburradreaming",
+    "fileTitle": "Powerhouse1.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Powerhouse1.JPG"
+  },
+  "central-station": {
+    "alt": "The clock tower and main building at Sydney Central Station",
+    "author": "Wpcpey",
+    "fileTitle": "Central_railway_station_Sydney_2017.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Central_railway_station_Sydney_2017.jpg"
+  },
+  "chatswood": {
+    "alt": "Aerial view over Chatswood towards the Sydney CBD",
+    "author": "Mark Merton",
+    "fileTitle": "Aerial_View_Chatswood_to_Sydney_CBD.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_View_Chatswood_to_Sydney_CBD.jpg"
+  },
+  "chippendale": {
+    "alt": "St Benedict’s Church near Broadway in Chippendale",
+    "author": "J Bar",
+    "fileTitle": "Chippendale_University_of_Notre_Dame.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chippendale_University_of_Notre_Dame.JPG"
+  },
+  "collaroy": {
+    "alt": "Collaroy Beach and the Northern Beaches coastline",
+    "author": "David Edwards",
+    "fileTitle": "Collaroy_Beach_(Northern_Suburb_of_Sydney)_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Collaroy_Beach_(Northern_Suburb_of_Sydney)_-_panoramio.jpg"
+  },
+  "coogee": {
+    "alt": "Coogee Beach and the beachfront promenade",
+    "author": "Sardaka",
+    "fileTitle": "(1)Coogee_Beach_001.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(1)Coogee_Beach_001.jpg"
+  },
+  "curl-curl": {
+    "alt": "Curl Curl Beach looking south towards Harbord",
+    "author": "Dave Elkan",
+    "fileTitle": "CurlCurl_Beach.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:CurlCurl_Beach.jpg"
+  },
+  "darling-harbour": {
+    "alt": "The Darling Harbour waterfront at sunset, viewed from Pyrmont",
+    "author": "Maksym Kozlenko",
+    "fileTitle": "2019-04-10_Sydney_CBD_view_from_Pyrmont_at_sunset.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019-04-10_Sydney_CBD_view_from_Pyrmont_at_sunset.jpg"
+  },
+  "darlinghurst": {
+    "alt": "Taylor Square in Darlinghurst",
+    "author": "Xyxyzyz",
+    "fileTitle": "Taylor Square, Darlinghurst, Sydney NSW - 2026.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Taylor_Square,_Darlinghurst,_Sydney_NSW_-_2026.jpg"
+  },
+  "darlington": {
+    "alt": "The Old Darlington School at the University of Sydney",
+    "author": "Muzzawb",
+    "fileTitle": "Old_Darlington_School_1878_Darlington_New_South_Wales.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Darlington_School_1878_Darlington_New_South_Wales.jpg"
+  },
+  "dee-why": {
+    "alt": "Dee Why Beach and its beachfront reserve",
+    "author": "Anton Leddin",
+    "fileTitle": "Dee_Why_Beach.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dee_Why_Beach.JPG"
+  },
+  "doonside": {
+    "alt": "Kildare Road in Doonside",
+    "author": "Sardaka",
+    "fileTitle": "(1)Kildare_Road_Doonside.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(1)Kildare_Road_Doonside.jpg"
+  },
+  "edmondson-park": {
+    "alt": "Outdoor dining on Eat Street at Ed.Square",
+    "author": "OGSupersour",
+    "fileTitle": "Eat Street, Ed Square.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eat_Street,_Ed_Square.jpg"
+  },
+  "erskineville": {
+    "alt": "Erskineville Town Hall",
+    "author": "J Bar",
+    "fileTitle": "Erskineville4.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Erskineville4.jpg"
+  },
+  "fairfield": {
+    "alt": "Aerial view over Fairfield town centre",
+    "author": "Zroota",
+    "fileTitle": "Fairfield,_New_South_Wales,_Australia.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fairfield,_New_South_Wales,_Australia.jpg"
+  },
+  "fort-denison": {
+    "alt": "Fort Denison – Muddawahnyuh viewed from Sydney Harbour",
+    "author": "Andy Mitchell ( Amitch )",
+    "fileTitle": "Fort Denison 10.JPG",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Fort_Denison_10.JPG"
+  },
+  "freshwater": {
+    "alt": "Freshwater Beach and the surrounding headland",
+    "author": "Adam.J.W.C.",
+    "fileTitle": "Freshwaterbeach_pittwater_council.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Freshwaterbeach_pittwater_council.jpg"
+  },
+  "furama": {
+    "alt": "The former John Bridge Woolstore, part of Furama Darling Harbour",
+    "author": "Collywolly",
+    "fileTitle": "John Bridge Woolstore 02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Bridge_Woolstore_02.jpg"
+  },
+  "glebe": {
+    "alt": "Shopfronts on Glebe Point Road",
+    "author": "Adam.J.W.C.",
+    "fileTitle": "Glebe_point_road,_sydney.jpg",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Glebe_point_road,_sydney.jpg"
+  },
+  "glenfield": {
+    "alt": "The railway platforms at Glenfield Station",
+    "author": "Wykymania",
+    "fileTitle": "Glenfield Railway Station Platforms.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Glenfield_Railway_Station_Platforms.JPG"
+  },
+  "government-house-sydney": {
+    "alt": "Government House Sydney seen from the garden",
+    "author": "Maksym Kozlenko",
+    "fileTitle": "Government_House,_Sydney,_Australia.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Government_House,_Sydney,_Australia.jpg"
+  },
+  "greenwich": {
+    "alt": "The waterfront from Shell Park in Greenwich",
+    "author": "Sshakey",
+    "fileTitle": "ShellPark.JPG",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:ShellPark.JPG"
+  },
+  "gregory-hills": {
+    "alt": "Australian Botanic Garden at nearby Mount Annan",
+    "author": "Mx. Granger",
+    "fileTitle": "Australian Botanic Garden Mount Annan.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Australian_Botanic_Garden_Mount_Annan.jpg"
+  },
+  "haymarket": {
+    "alt": "The Haymarket streetscape near Central",
+    "author": "FlyingKoala",
+    "fileTitle": "Haymarket,_Sydney.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haymarket,_Sydney.jpg"
+  },
+  "hyde-park-barracks": {
+    "alt": "The main building at Hyde Park Barracks",
+    "author": "J Bar",
+    "fileTitle": "HydeParkBarracks.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:HydeParkBarracks.JPG"
+  },
+  "ingleburn": {
+    "alt": "The town centre in Ingleburn",
+    "author": "Wykymania",
+    "fileTitle": "Ingleburn panorama.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ingleburn_panorama.jpg"
+  },
+  "kimpton": {
+    "alt": "The former Sydney Water Board building, now Kimpton Margot Sydney",
+    "author": "Castlemate",
+    "fileTitle": "MWS&DBBuilding..png",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:MWS%26DBBuilding..png"
+  },
+  "leppington": {
+    "alt": "The car park and station entrance at Leppington",
+    "author": "Uploader",
+    "fileTitle": "Leppington_Station_from_Carpark.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Leppington_Station_from_Carpark.JPG"
+  },
+  "macquarie-fields": {
+    "alt": "The entrance to Glenquarie Town Centre in Macquarie Fields",
+    "author": "Crico",
+    "fileTitle": "MacquarieFieldsNSWGlenquarie.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MacquarieFieldsNSWGlenquarie.jpg"
+  },
+  "macquarie-park": {
+    "alt": "Macquarie Centre in the North Ryde and Macquarie Park precinct",
+    "author": "MDRX",
+    "fileTitle": "Macquarie_Centre_2020_02_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Macquarie_Centre_2020_02_(cropped).jpg"
+  },
+  "manly": {
+    "alt": "The Manly beachfront at South Steyne",
+    "author": "Maksym Kozlenko and Georgfotoart",
+    "fileTitle": "2007-08-04_Manly,_New_South_Wales_b_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2007-08-04_Manly,_New_South_Wales_b_(cropped).jpg"
+  },
+  "minchinbury": {
+    "alt": "Archival view of the former Minchinbury vineyards",
+    "author": "Sam Hood",
+    "fileTitle": "SLNSW 24885 Minchinbury Vineyards.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:SLNSW_24885_Minchinbury_Vineyards.jpg"
+  },
+  "minto": {
+    "alt": "The Minto Mall entrance on the highway side",
+    "author": "Babylonian1963",
+    "fileTitle": "Minto_Mall,_Highway_Entrance,_2025.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Minto_Mall,_Highway_Entrance,_2025.jpg"
+  },
+  "moorebank": {
+    "alt": "Clinches Pond in Moorebank",
+    "author": "Chris.sherlock2",
+    "fileTitle": "Clinches_Pond,_Moorebank_07.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Clinches_Pond,_Moorebank_07.jpg"
+  },
+  "mount-druitt": {
+    "alt": "The former Mount Druitt court house building",
+    "author": "Hermione9753",
+    "fileTitle": "(1)_Mt_Druitt_Court_House.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(1)_Mt_Druitt_Court_House.JPG"
+  },
+  "museum-of-sydney": {
+    "alt": "The Museum of Sydney entrance at First Government House Place",
+    "author": "Elekhh",
+    "fileTitle": "Museum_of_Sydney_2010.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Museum_of_Sydney_2010.jpg"
+  },
+  "narellan": {
+    "alt": "St Thomas’ Anglican Church in Narellan",
+    "author": "Bengaliwolf",
+    "fileTitle": "St_thomas_anglican_church_narellan.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:St_thomas_anglican_church_narellan.jpg"
+  },
+  "narrabeen": {
+    "alt": "Aerial view from Narrabeen towards Collaroy and Long Reef",
+    "author": "Sydney Images",
+    "fileTitle": "Narrabeen_to_Long_Reef_Aerial.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Narrabeen_to_Long_Reef_Aerial.jpg"
+  },
+  "newport": {
+    "alt": "Boats and marinas on the Pittwater side of Newport",
+    "author": "Dietmar Rabich",
+    "fileTitle": "Sydney_(AU),_Newport_--_2019_--_2646.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Newport_--_2019_--_2646.jpg"
+  },
+  "nielsen-park": {
+    "alt": "The foreshore at Nielsen Park, Vaucluse",
+    "author": "Poyt448 Peter Woodard",
+    "fileTitle": "Nielsen_Park_Port_Jackson.JPG",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Nielsen_Park_Port_Jackson.JPG"
+  },
+  "north-sydney": {
+    "alt": "The North Sydney skyline across the harbour",
+    "author": "MDRX",
+    "fileTitle": "North_Sydney_Skyline.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:North_Sydney_Skyline.jpg"
+  },
+  "old-clare": {
+    "alt": "The Old Clare Hotel on the corner of Kensington Street, Chippendale",
+    "author": "Chris Olszewski",
+    "fileTitle": "The Old Clare Hotel, Chippendale.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Old_Clare_Hotel,_Chippendale.jpg"
+  },
+  "old-government-house": {
+    "alt": "Old Government House in Parramatta Park",
+    "author": "Sardaka",
+    "fileTitle": "(1)Old_Government_House_010.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(1)Old_Government_House_010.jpg"
+  },
+  "oran-park": {
+    "alt": "The Northern Road near the Oran Park and Cobbitty boundary",
+    "author": "Chris.sherlock2",
+    "fileTitle": "The_Northern_Road_-_border_of_Cobbitty_and_Oran_Park_in_New_South_Wales_11.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Northern_Road_-_border_of_Cobbitty_and_Oran_Park_in_New_South_Wales_11.jpg"
+  },
+  "palm-beach": {
+    "alt": "Palm Beach looking south from Barrenjoey Head",
+    "author": "Kapitan1999 and Georgfotoart",
+    "fileTitle": "Palm_Beach_from_the_Barrenjoey_Lighthouse_b_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Palm_Beach_from_the_Barrenjoey_Lighthouse_b_(cropped).jpg"
+  },
+  "paradox-sydney": {
+    "alt": "Wales House, home to Paradox Sydney",
+    "author": "Collywolly",
+    "fileTitle": "Wales House, 64-66 Pitt Street, Sydney 03.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wales_House,_64-66_Pitt_Street,_Sydney_03.jpg"
+  },
+  "parramatta": {
+    "alt": "The Parramatta skyline at dusk",
+    "author": "ImPrettyGood",
+    "fileTitle": "Parramatta_Skyline_2019.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Parramatta_Skyline_2019.jpg"
+  },
+  "parramatta-park": {
+    "alt": "The Parramatta River from the park",
+    "author": "Sardaka",
+    "fileTitle": "(1)Parramatta River.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(1)Parramatta_River.jpg"
+  },
+  "prestons": {
+    "alt": "Saint Catherine of Siena school frontage in Prestons",
+    "author": "Maksym Kozlenko",
+    "fileTitle": "Prestons_NSW_2170,_Australia_-_panoramio_(70).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Prestons_NSW_2170,_Australia_-_panoramio_(70).jpg"
+  },
+  "pyrmont": {
+    "alt": "Pirrama Park and the Pyrmont foreshore",
+    "author": "Derek Keats",
+    "fileTitle": "Appartment_buildings_near_Pirrama_Park,_Sydney,_Australia_-_looking_towards_ANZAC_Bridge_(35265182890)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Appartment_buildings_near_Pirrama_Park,_Sydney,_Australia_-_looking_towards_ANZAC_Bridge_(35265182890)_(cropped).jpg"
+  },
+  "quakers-hill": {
+    "alt": "Quakers Court shopping centre near the Marayong boundary",
+    "author": "Crico",
+    "fileTitle": "QuakersHillNSWqcourt.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:QuakersHillNSWqcourt.jpg"
+  },
+  "raby": {
+    "alt": "Burrendah Reservoir in Raby",
+    "author": "Crico",
+    "fileTitle": "RabyNSWburrendah.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RabyNSWburrendah.jpg"
+  },
+  "redfern": {
+    "alt": "Redfern Park with Redfern Oval in the background",
+    "author": "Willi5willi5",
+    "fileTitle": "Redfern_Park_with_Redfern_Oval_in_the_background_(October_2014).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Redfern_Park_with_Redfern_Oval_in_the_background_(October_2014).jpg"
+  },
+  "riverstone": {
+    "alt": "The Riverstone town centre near Marsden Park",
+    "author": "Winston M. Yang Wyp",
+    "fileTitle": "Riverstonensw.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Riverstonensw.JPG"
+  },
+  "rooty-hill": {
+    "alt": "A view over Rooty Hill and the railway precinct",
+    "author": "Alamo25",
+    "fileTitle": "Rooty_Hill,_New_South_Wales.JPG",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Rooty_Hill,_New_South_Wales.JPG"
+  },
+  "rosehill": {
+    "alt": "The track and grandstand at Rosehill Gardens",
+    "author": "J Bar",
+    "fileTitle": "Rosehill_Racecourse_1.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosehill_Racecourse_1.JPG"
+  },
+  "rouse-hill": {
+    "alt": "The Main Street shopping area at Rouse Hill Town Centre",
+    "author": "Sardaka",
+    "fileTitle": "(1)_Main_Street_Shopping_Centre.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(1)_Main_Street_Shopping_Centre.JPG"
+  },
+  "royal-national-park": {
+    "alt": "North and South Era beaches in the Royal National Park",
+    "author": "Jenny Mealing",
+    "fileTitle": "Late_Afternoon_at_North_&_South_Era.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Late_Afternoon_at_North_%26_South_Era.jpg"
+  },
+  "seaforth": {
+    "alt": "Middle Harbour from the Seaforth side",
+    "author": "Sardaka",
+    "fileTitle": "MiddleHarbour.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:MiddleHarbour.jpg"
+  },
+  "shark-beach": {
+    "alt": "Shark Beach and the Nielsen Park foreshore in Vaucluse",
+    "author": "Michael Wood",
+    "fileTitle": "Shark Beach, Nielsen Park, New South Wales, Australia.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shark_Beach,_Nielsen_Park,_New_South_Wales,_Australia.jpg"
+  },
+  "smithfield": {
+    "alt": "Aerial view of the Smithfield industrial and town-centre area",
+    "author": "Yucalyptus",
+    "fileTitle": "Smithfield_Town_Centre.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Smithfield_Town_Centre.jpg"
+  },
+  "st-ives": {
+    "alt": "Middle Harbour in Garigal National Park, upstream of Roseville Bridge",
+    "author": "No machine-readable author provided. Eug assumed (based on copyright claims).",
+    "height": 900,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "mobileWidth": 640,
+    "source": "https://commons.wikimedia.org/wiki/File:Garigal_National_Park.jpg",
+    "width": 1200,
+    "fileTitle": "File:Garigal National Park.jpg"
+  },
+  "st-marys": {
+    "alt": "St Mary Magdalene Church in St Marys",
+    "author": "Sardaka",
+    "fileTitle": "(1)St_Marys_Church_St_Marys_035a.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(1)St_Marys_Church_St_Marys_035a.jpg"
+  },
+  "st-peters": {
+    "alt": "The Princes Highway intersection and Sydney Park brick chimneys in St Peters",
+    "author": "Abesty",
+    "fileTitle": "St_Peters_Princes_Highway_Intersection.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:St_Peters_Princes_Highway_Intersection.jpg"
+  },
+  "state-library-of-new-south-wales": {
+    "alt": "The Mitchell and Dixson wings of the State Library of New South Wales",
+    "author": "Geoff Barker",
+    "fileTitle": "Mitchell and Dixson wings, State Library of New South Wales, 2023.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mitchell_and_Dixson_wings,_State_Library_of_New_South_Wales,_2023.jpg"
+  },
+  "surry-hills": {
+    "alt": "Shops and buildings along Devonshire Street, Surry Hills",
+    "author": "Sardaka",
+    "fileTitle": "Devonshire_Street_Surry_Hils_004aa.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Devonshire_Street_Surry_Hils_004aa.jpg"
+  },
+  "sydney-airport": {
+    "alt": "Aerial view of Sydney Airport at Mascot",
+    "author": "Andrew Harvey",
+    "fileTitle": "Sydney_Airport_(Kingsford_Smith)_-_aerial_view_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Airport_(Kingsford_Smith)_-_aerial_view_(cropped).jpg"
+  },
+  "sydney-cbd": {
+    "alt": "Aerial view of central Sydney and the harbour",
+    "author": "Arran Bee",
+    "fileTitle": "Sydney_CBD_aerial.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_CBD_aerial.jpg"
+  },
+  "sydney-fish-market": {
+    "alt": "The new Sydney Fish Market building on Blackwattle Bay",
+    "author": "ColonelLight",
+    "fileTitle": "SydneyFishMarket2026.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:SydneyFishMarket2026.jpg"
+  },
+  "sydney-harbour-bridge-pylon-lookout": {
+    "alt": "The Sydney CBD from the Harbour Bridge’s south-east pylon",
+    "author": "David Minty",
+    "fileTitle": "Sydney CBD from the top (gun) deck of the south east pylon of the Sydney Harbour Bridge.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_CBD_from_the_top_(gun)_deck_of_the_south_east_pylon_of_the_Sydney_Harbour_Bridge.jpg"
+  },
+  "sydney-industrial-district": {
+    "alt": "Port Botany freight facilities in Sydney",
+    "fileTitle": "Port Botany.JPG",
+    "author": "J Bar",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_Botany.JPG",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "width": 1147,
+    "height": 860
+  },
+  "sydney-observatory": {
+    "alt": "The Sydney Observatory buildings and domes on Observatory Hill",
+    "author": "Greg O'Beirne",
+    "fileTitle": "SydneyObservatory1 gobeirne.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:SydneyObservatory1_gobeirne.jpg"
+  },
+  "sydney-olympic-park": {
+    "alt": "Aerial view of the Sydney Olympic Park venues",
+    "author": "Simon_sees",
+    "fileTitle": "Sydney_Olympic_Park_(7373562696).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Olympic_Park_(7373562696).jpg"
+  },
+  "sydney-zoo": {
+    "alt": "A view inside Sydney Zoo in Bungarribee",
+    "author": "File:Internal view of Sydney Zoo, 2020.jpg : Ashishlohorung derivative work: Georgfotoart",
+    "height": 756,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mobileWidth": 640,
+    "source": "https://commons.wikimedia.org/wiki/File:Internal_view_of_Sydney_Zoo%2C_2020_b.jpg",
+    "width": 1008,
+    "fileTitle": "File:Internal view of Sydney Zoo, 2020 b.jpg"
+  },
+  "the-rocks": {
+    "alt": "The Rocks waterfront and the city skyline",
+    "author": "Dietmar Rabich",
+    "fileTitle": "Sydney_(AU),_The_Rocks_--_2019_--_2133.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_(AU),_The_Rocks_--_2019_--_2133.jpg"
+  },
+  "three-sisters-katoomba": {
+    "alt": "Three Sisters at Katoomba in the Blue Mountains",
+    "fileTitle": "Three Sisters, Katoomba, NSW.jpg",
+    "author": "Stu’s Images",
+    "source": "https://commons.wikimedia.org/wiki/File:Three_Sisters%2C_Katoomba%2C_NSW.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 1200,
+    "height": 800
+  },
+  "turramurra": {
+    "alt": "Turramurra Library on Ray Street",
+    "author": "Sardaka ( talk ) 07:55, 3 February 2015 (UTC)",
+    "height": 657,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mobileWidth": 640,
+    "source": "https://commons.wikimedia.org/wiki/File:%281%29Turramurra_Library-2.jpg",
+    "width": 1200,
+    "fileTitle": "File:(1)Turramurra Library-2.jpg"
+  },
+  "ultimo": {
+    "alt": "The Sydney Institute of TAFE building in Ultimo",
+    "author": "J Bar",
+    "fileTitle": "Ultimo_Sydney_Institute_2.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ultimo_Sydney_Institute_2.JPG"
+  },
+  "warriewood": {
+    "alt": "The surf and headland at Warriewood Beach",
+    "author": "Sardaka",
+    "fileTitle": "BeachSuburbs16.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BeachSuburbs16.JPG"
+  },
+  "warwick-farm": {
+    "alt": "The Sydney Harbour Bridge replica in Warwick Farm",
+    "author": "J Bar",
+    "fileTitle": "Warwick_Farm_Bridge_replica.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Warwick_Farm_Bridge_replica.JPG"
+  },
+  "waterloo": {
+    "alt": "Waterloo Town Hall",
+    "author": "J Bar",
+    "fileTitle": "Waterloo_Town_Hall.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Waterloo_Town_Hall.JPG"
+  },
+  "wendy-whiteleys-secret-garden": {
+    "alt": "A planted path in Wendy Whiteley’s Secret Garden",
+    "author": "Xyxyzyz",
+    "fileTitle": "Gardens in Sydney - 1 - 2023 December.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Gardens_in_Sydney_-_1_-_2023_December.jpg"
+  },
+  "wetherill-park": {
+    "alt": "Wetherill Park and surrounding bushland viewed from Pemulwuy",
+    "author": "Yucalyptus",
+    "fileTitle": "Wetherill_Park.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Wetherill_Park.jpg"
+  },
+  "woolloomooloo": {
+    "alt": "Finger Wharf from the south-east, Woolloomooloo",
+    "author": "DXR",
+    "fileTitle": "Finger Wharf, Sydney, southeast view 20230206 1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Finger_Wharf,_Sydney,_southeast_view_20230206_1.jpg"
+  },
+  "woolooware-shoreline": {
+    "alt": "Aerial view of Taren Point and the surrounding suburbs",
+    "fileTitle": "Aerial view of Taren Point.jpg",
+    "author": "Bidgee",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Taren_Point.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 960,
+    "height": 720
+  },
+  "world-tower": {
+    "alt": "The World Square complex in the Sydney CBD",
+    "author": "Vanbasten 23",
+    "fileTitle": "World Square.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:World_Square.jpg"
+  },
+  "wynyard": {
+    "alt": "The Wynyard Walk entrance to Wynyard Station",
+    "author": "Philip Terry Graham",
+    "fileTitle": "Wynyard_railway_station_entrance,_Wynyard_Walk,_April_2017.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wynyard_railway_station_entrance,_Wynyard_Walk,_April_2017.jpg"
+  }
+}

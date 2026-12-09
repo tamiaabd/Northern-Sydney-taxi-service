@@ -1,0 +1,3856 @@
+{
+  "checkedAtUtc": "2026-12-01T04:55:03.049046+00:00",
+  "domain": "https://northernsilvertaxisydney.com.au",
+  "sitemapCount": 438,
+  "existingPaths": 321,
+  "newPaths": 117,
+  "pages": [
+    {
+      "url": "https://northernsilvertaxisydney.com.au/",
+      "status": 200,
+      "bytes": 80391,
+      "sha256": "143ad24196b52c10bfa36d8f99e23a8a3b6e0c35fed31c83edfcb75eb873220b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/book",
+      "status": 200,
+      "bytes": 83611,
+      "sha256": "3c672306462b580c9683e5872e3618d37683cddb4abe3a419dac04311a622144",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/services",
+      "status": 200,
+      "bytes": 126325,
+      "sha256": "ea75ea88a0f4284d7a1edf81acb830f8fe3f331921ba5df3b6ae8a3fe6754419",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/services/airport-taxi-sydney",
+      "status": 200,
+      "bytes": 145694,
+      "sha256": "4b00c08c4628e8e95b977fd76549d7d8c20bceaeb15bc474ae25a6c9b7e9be07",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/services/western-sydney-airport-taxi",
+      "status": 200,
+      "bytes": 174651,
+      "sha256": "21fd36b7982c41c2e8aa4a9381678c6ceaf3ee1ff4bcb433eeba801a6b42790f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/services/maxi-taxi-sydney",
+      "status": 200,
+      "bytes": 133208,
+      "sha256": "daaec765afa82ee03a7906c63bd6bc303794be82688b46000463ba758c58e291",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/services/wheelchair-accessible-taxi-sydney",
+      "status": 200,
+      "bytes": 123524,
+      "sha256": "8cf75938fda0e49944ff6efb9602add5dc3f460048059aff18086080c16abe23",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/services/baby-seat-taxi-sydney",
+      "status": 200,
+      "bytes": 122309,
+      "sha256": "c9c7042ea9fd578d0a72e66c03c7d45729c5a95c7843ad1a49e49b45a947b9c8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/services/local-taxi-sydney",
+      "status": 200,
+      "bytes": 128118,
+      "sha256": "311340873e2242e40f26f09de2f9c0ea60bbb1a3f86dc64ab4c6d528ebfbc17b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/services/pre-booked-corporate-taxi-sydney",
+      "status": 200,
+      "bytes": 122743,
+      "sha256": "984e3e0a5bfe24f699833f66364e3b1f916e5f16f3b4e4efe2a1c13438544690",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/fares",
+      "status": 200,
+      "bytes": 130231,
+      "sha256": "06ab349b36e6255fa8683305a9c9085854ee31eeefe0ca794f365d5fc06f47d7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations",
+      "status": 200,
+      "bytes": 232328,
+      "sha256": "d9239bbac88eb8311541694bdff2186718c3b6a0bb20e53b28c0d1d9a05d2268",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels",
+      "status": 200,
+      "bytes": 315137,
+      "sha256": "e77f28252bdf17613269fad30dbf0af4beb8f44fe98ea96929dbc2d2dfbcf4ce",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations",
+      "status": 200,
+      "bytes": 44020,
+      "sha256": "c644b8ba2d9a68078edaa1893334b8738658e99ec091f2b3c35e3197a24fff55",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/fleet",
+      "status": 200,
+      "bytes": 122800,
+      "sha256": "072aea113a2ffaff9fa013484ecf94735134ecec49219d37986477035007804c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/how-it-works",
+      "status": 200,
+      "bytes": 122419,
+      "sha256": "6a854fdc2d7f9b86ddcf53bc690eefa6c9a45768fbc1410d8e76067d86bd82af",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/faqs",
+      "status": 200,
+      "bytes": 132534,
+      "sha256": "54c54ab28caa8884df973aa436d14101fcff04d4d722bc4cd32642282c4e7c00",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/about-us",
+      "status": 200,
+      "bytes": 26479,
+      "sha256": "83f7bef1f3fbae8cfc43f06406f7a773c768f723be8d9879baeb2c34e49be56e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/contact-us",
+      "status": 200,
+      "bytes": 39513,
+      "sha256": "32a051224c394c3345b2d9d6c2281ef36524fa87890255c645e24cf8189c028c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/fare-policy",
+      "status": 200,
+      "bytes": 28925,
+      "sha256": "543c11ef6cd79b33b8d1f45d06fccb19c68ab8031119b9c82f5873029dd78a3f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/payment-policy",
+      "status": 200,
+      "bytes": 27206,
+      "sha256": "6a46e26878b29a6dd0257d5964c6417c25effea1905b8d219586af0d42f639e0",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/cancellation-policy",
+      "status": 200,
+      "bytes": 24539,
+      "sha256": "f9a77301f836e189e9ef90a31efb5a5698736f9d37dbfa286ef081d10d72ce88",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/refund-policy",
+      "status": 200,
+      "bytes": 24835,
+      "sha256": "d0dcc9335967c27f7328c9fc42ab5a16f1df0145e6cb4340f722d68ca9091dc0",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/privacy-policy",
+      "status": 200,
+      "bytes": 36233,
+      "sha256": "2440d4b4c90d73985d7b530184d41a8abb61f26235c4c792467906b27dc55a83",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/cookie-policy",
+      "status": 200,
+      "bytes": 27813,
+      "sha256": "830c2dc6a379a6557681010265dbec46104ef74e9569843f4eb8b283dc789f9d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/terms-and-conditions",
+      "status": 200,
+      "bytes": 28970,
+      "sha256": "ce348c6a20c0cbc1d003f73486c4b7cc2885492d91333a3d69600a9b5366ac5c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/driver-behaviour-report",
+      "status": 200,
+      "bytes": 24696,
+      "sha256": "dd8b11e06c6bc8bba43e1db41a6e38c92c212b4789e9ab5e63ad27965310e247",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/parramatta-western-sydney",
+      "status": 200,
+      "bytes": 258394,
+      "sha256": "0f086d50eb371216765d1b4a06df87b602485b18f4f8ebbeac31b4c9e21fdf1e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/hills-district",
+      "status": 200,
+      "bytes": 177608,
+      "sha256": "2ea190fbfaaaeda2f8811aae31d8a2dd2aa31b8106e3468d50180e08b7a73c3d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/eastern-suburbs",
+      "status": 200,
+      "bytes": 199943,
+      "sha256": "e581eee895d97a51ee2040a99bfe13658115429d22e7443cba862b082d97d422",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/greater-sydney",
+      "status": 200,
+      "bytes": 236463,
+      "sha256": "0ea9c0d277afc5fb6574ea58ea469b9b617e39540d16ad158aba3a6166528a06",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/manly",
+      "status": 200,
+      "bytes": 137787,
+      "sha256": "841843fe255bce3dad21cab2c0d85ee814c08e37ff477790dc32d31aaafc2eb6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/mona-vale",
+      "status": 200,
+      "bytes": 137097,
+      "sha256": "233ca5a5d2b545370350169743f5131c24433f4876d6189476d196d4e410a994",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/parramatta",
+      "status": 200,
+      "bytes": 142184,
+      "sha256": "d2dcdcac12c4d083ad57ba72d470479f98d094c2ef0ea631f39c9227fa5a09b6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/westmead",
+      "status": 200,
+      "bytes": 136261,
+      "sha256": "2e3591b80f73a9b20400ba04e5ad75574eacba2679020923387cb61191cf2846",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/auburn",
+      "status": 200,
+      "bytes": 135572,
+      "sha256": "aef0dc5681d11ca73d216acb149636487339b837a0fa234738515a9b7a6ad9fd",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/north-parramatta",
+      "status": 200,
+      "bytes": 136091,
+      "sha256": "89c6ea734f06e094b801f87128d7a4c36858bfbf0daca663c92495c81bd73eaf",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/granville",
+      "status": 200,
+      "bytes": 136463,
+      "sha256": "ed0ca75f24608c63ebf52118ac2c627cf84d434dca53e23908a930df0cda41b8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/merrylands",
+      "status": 200,
+      "bytes": 135609,
+      "sha256": "fe44dbe564833b4079cfc44cb31d527bd083603a6a8ec3e8bb1c114bc2f9bb37",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/lidcombe",
+      "status": 200,
+      "bytes": 134170,
+      "sha256": "07686069691462e582a9a3b7280ef7de6935ac8bf1c1909a5647b0893e0567b1",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/carlingford",
+      "status": 200,
+      "bytes": 135326,
+      "sha256": "a02794354701d722f68a5f6b4c39691dd70340157043f5e426b2b45ba9cb7373",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/seven-hills",
+      "status": 200,
+      "bytes": 134006,
+      "sha256": "83a09a698d6b6d3a9495cd078313a37375d94435d4fbbb728a2c9fc6a643c21f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/wentworthville",
+      "status": 200,
+      "bytes": 135122,
+      "sha256": "5cfed3a91c5d568011a60cff0f859c0afd1b9d837f9c9847e387fd44c3494e03",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/harris-park",
+      "status": 200,
+      "bytes": 134061,
+      "sha256": "0beb782cf9ccea2393be07828b32016727f986d27044ecf96bff03188a5ec397",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/rosehill",
+      "status": 200,
+      "bytes": 134158,
+      "sha256": "93a62c1186232651877f76673f847f00d86c0de7be3b409a1b23b3161926e894",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/guildford",
+      "status": 200,
+      "bytes": 134254,
+      "sha256": "5c2551938b8888ba5afcdeec29dfa586e36e9295d222efd2c56c17acfc2d1cde",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/clyde",
+      "status": 200,
+      "bytes": 133986,
+      "sha256": "1181ea9e96194773b9e902669a1a7be389a4cfcc2674abdef851b65634cfa84c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/north-rocks",
+      "status": 200,
+      "bytes": 134753,
+      "sha256": "4005df370bad62c7bf1acf77cdb011fed3e7785f1c117cd56139823cf7557dc6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/dundas",
+      "status": 200,
+      "bytes": 134245,
+      "sha256": "67fa5f0cc32d02e6127d64768199e7ed2e886605f2ced457dfd96d5b585c4219",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/telopea",
+      "status": 200,
+      "bytes": 133727,
+      "sha256": "68d6a585b0f3332cba4c2dd713581a9590434b284f87007df59648753ae2db53",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/toongabbie",
+      "status": 200,
+      "bytes": 133821,
+      "sha256": "97a786124e6f695f8a9b6f9d9c22c6b37288fc6e226faa785db912a601f5f1ab",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/winston-hills",
+      "status": 200,
+      "bytes": 134345,
+      "sha256": "4e6d171e90a8bf145f857050c02c7d6242a6c7bc7a90e4846de23ccef4f5a2a1",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/northmead",
+      "status": 200,
+      "bytes": 134474,
+      "sha256": "34ac2cf1388a060c7a6b60d67d85875ae366f488e5f2632ca00271e3dc2d4581",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/oatlands",
+      "status": 200,
+      "bytes": 134170,
+      "sha256": "c18f6ee565f1b926597122c2c9e734a3074d8cfad0858b4163733d385a39d91e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/rydalmere",
+      "status": 200,
+      "bytes": 134721,
+      "sha256": "3c218a27fabf271cd68b6cfd01f591aaec6cee4a0de32605a3fcd2d59f322e46",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/ermington",
+      "status": 200,
+      "bytes": 133628,
+      "sha256": "f32b5acf33204eb3166b9a35b41e4640ad3c95aed8f2c7152e12f5be47cd14f0",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/silverwater",
+      "status": 200,
+      "bytes": 134090,
+      "sha256": "d85f4ddad9d1eb8c8d5e009e9dc3da655f158e6077759e6b56d68c0091ddd5e5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/castle-hill",
+      "status": 200,
+      "bytes": 136331,
+      "sha256": "2233c9c339d6f8c96d843fbda4ab28be39693ef640ee47e4057e3eb2f8111e74",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/baulkham-hills",
+      "status": 200,
+      "bytes": 135704,
+      "sha256": "5d8682d4ca548696e6c57a56114dd48549516978880184c8a923d7df5a3a0790",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/kellyville",
+      "status": 200,
+      "bytes": 135453,
+      "sha256": "1ef813bdb5eed40d05f4ec1fc35591d2d58fa7665ac1b8f093e525fab1d97f41",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/rouse-hill",
+      "status": 200,
+      "bytes": 135767,
+      "sha256": "8dce5d052a968c2d9ece857c1e31e320a3db9fe43baee718e5d33b48cb528042",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/bella-vista",
+      "status": 200,
+      "bytes": 135399,
+      "sha256": "3b462f01eda54a2dea29bda0f4a12d1713f203ae9c97710b06695567f17c38dc",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/norwest",
+      "status": 200,
+      "bytes": 135324,
+      "sha256": "68687aa8de605ce721c1660ec4b9a02ee49cda38abfbc677fa805379f112a589",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/cherrybrook",
+      "status": 200,
+      "bytes": 134581,
+      "sha256": "a11ae488021bbc36e50f89e73e2a28bbc028419646cf201d341104134f84e175",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/pennant-hills",
+      "status": 200,
+      "bytes": 134484,
+      "sha256": "efc4610a6c6604ad26147b6ca11ae142f2684f789d677ae4baab5556649f7c6d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/dural",
+      "status": 200,
+      "bytes": 134369,
+      "sha256": "165d7e9952c07f521aa2b5cdb22f927cf7a23c6731d500e691291bd26d7ccb6f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/schofields",
+      "status": 200,
+      "bytes": 135232,
+      "sha256": "ae2ddef0604b312e768fb74f75a9305b1558cb94c4d5149b729c81d70d573c5f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/glenwood",
+      "status": 200,
+      "bytes": 132955,
+      "sha256": "1b6ff221bbf29c14fb2c3bac8f519e44c3aa6f0813500a298b7900b1bd9af070",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/beaumont-hills",
+      "status": 200,
+      "bytes": 134759,
+      "sha256": "1546a6314216baceda3f2e0427352476ed13234121558d78d3f28dea885fed76",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/box-hill",
+      "status": 200,
+      "bytes": 133830,
+      "sha256": "6f8b86cc63fe1d85e0b13547d0f77b52156f26c6f67d6f08fe8adac413565afe",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/the-ponds",
+      "status": 200,
+      "bytes": 134406,
+      "sha256": "cdd610cd7c15c598b44124c085eb618344fec9c14b5bfc8aaf8456eb4c361c3e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/kellyville-ridge",
+      "status": 200,
+      "bytes": 134078,
+      "sha256": "2de136a7580e550da30034f1aefdc6313321a7189d98750bf2f0ab5c0eec07da",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/north-kellyville",
+      "status": 200,
+      "bytes": 134448,
+      "sha256": "c3c1029090cdff6b33b19129f34d3ad9f073c1c95a50cb0c94e5606cd343e6aa",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/glenhaven",
+      "status": 200,
+      "bytes": 134217,
+      "sha256": "c0e444cc0a067d64d88c90a99602cb6d3020f3ec55d6b8652661fd7a2ab90eba",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/kenthurst",
+      "status": 200,
+      "bytes": 133694,
+      "sha256": "bcc992959921ff76c53667fcbfb5e366174c2103a98f3fb1bbf9c754c4fe6934",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/annangrove",
+      "status": 200,
+      "bytes": 134071,
+      "sha256": "4a458a4ca92a698598411a47233844c0311107af21730f4cac7a3d8867a83005",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/arcadia",
+      "status": 200,
+      "bytes": 132580,
+      "sha256": "0bfd41dc032536cd5df80cb95fc6cc20cfabf23c1730503a35bc9c3792be011d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/west-pennant-hills",
+      "status": 200,
+      "bytes": 134606,
+      "sha256": "ec3c2de8ba8c9b76e536332a48016a949b3c64e3ed71674ee2cd568b90efd251",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/beecroft",
+      "status": 200,
+      "bytes": 133364,
+      "sha256": "34f0f62136603f96ced0ed5d9ccb029e8f6082b4fed51a1de856cb0d5acb7f6b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/bondi-beach",
+      "status": 200,
+      "bytes": 137484,
+      "sha256": "4d912acdbf5838198bed0cc53143cc109e8704448f87d1ae6d1fe61353e658ab",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/bondi-junction",
+      "status": 200,
+      "bytes": 137290,
+      "sha256": "65e84c850c5f4ce9d889358bf867df170664b81e6dad62b0cf03e2cf839357fd",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/randwick",
+      "status": 200,
+      "bytes": 134823,
+      "sha256": "c144fd6fac2f2e82a7e57f40a0de35aaf96258d61bb542193aeb4d299e4db732",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/mascot",
+      "status": 200,
+      "bytes": 135301,
+      "sha256": "bf232878f92ae8df957cbde3b47d259d9dc24f5838e6f7cea454698a45b6c421",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/coogee",
+      "status": 200,
+      "bytes": 134174,
+      "sha256": "4b1cf522a7aab6a0417540dc512de2f51521ffbef472d6b05144fe0cc24ddd65",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/maroubra",
+      "status": 200,
+      "bytes": 133213,
+      "sha256": "ab797963f758e714ad15b6cddcb1d68296f072e019bd40e147a3d4c1d335da0e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/paddington",
+      "status": 200,
+      "bytes": 134522,
+      "sha256": "53d7a2c7830daf76e4531306bf791fb2180a8892579f5cbcec2a2fbb62b2080f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/double-bay",
+      "status": 200,
+      "bytes": 135146,
+      "sha256": "5f3289a8c9742b09bb8e80898251585e9515794d3be575ad95daee6def6134f6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/kensington",
+      "status": 200,
+      "bytes": 133686,
+      "sha256": "3f6ed97880525aa250ca9e87e24e9a81670dcb0a82659071acf0ab3a46f1917d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/potts-point",
+      "status": 200,
+      "bytes": 134594,
+      "sha256": "b154b4ccd5fa4a0599777dfb230cf79dc91887edfb51333f6fe2d71393763d57",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/bondi",
+      "status": 200,
+      "bytes": 133082,
+      "sha256": "3dc689a9cf2561431771ba03fdf91e01f0391b222b6f0aecfc43ec0be4a27b4d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/bellevue-hill",
+      "status": 200,
+      "bytes": 133559,
+      "sha256": "7acc53402cdd98cc46a3bc6ece1384c40ee6156448aa14286bc966a0154d1df4",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/rose-bay",
+      "status": 200,
+      "bytes": 133688,
+      "sha256": "d8cbc84da16156baf0c924920b66a22323a7c0a0c23c04a9766ce555e2720fe6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/vaucluse",
+      "status": 200,
+      "bytes": 136808,
+      "sha256": "aa1a8074f2c2bc41af300f5eff9b7f34c9a88c8fbb862c52f001e0497f74c1e5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/watsons-bay",
+      "status": 200,
+      "bytes": 133042,
+      "sha256": "4d99b8efc569a4e2ed91736b08de34070b6a74a57a35868f99ef980c10c7a7e5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/point-piper",
+      "status": 200,
+      "bytes": 133515,
+      "sha256": "7aec7ce9f13b650fec843e9bca995c374dc3f5506b82267d41bb6d03bed0897f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/woollahra",
+      "status": 200,
+      "bytes": 133413,
+      "sha256": "074552bf1b6653df145e9f8335e18ddc155f71b2b3bb7ec29b9e5055c925fb0f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/edgecliff",
+      "status": 200,
+      "bytes": 133668,
+      "sha256": "a27f0db0b3e80de1677ce3e1fb4676b9185de08e974106ba69c16c4e7b9de3b8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/darling-point",
+      "status": 200,
+      "bytes": 133770,
+      "sha256": "7d1bc27f41caae056a9967aaa177444e4730c01bef4d3360a44e5101b4ce196b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/rushcutters-bay",
+      "status": 200,
+      "bytes": 133970,
+      "sha256": "54175c21491b39cb61e499d585b1ebc5b543febb15147d99902938560886b3ce",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/elizabeth-bay",
+      "status": 200,
+      "bytes": 133869,
+      "sha256": "1a6de6ea6abe206a30e2681240c39d7047f24bf93e94fa1e4a1ad1d66931b453",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/kings-cross",
+      "status": 200,
+      "bytes": 133734,
+      "sha256": "a2b7e08ea331da9a0492a01d1620fa88fa8290e1c457592cd9e4c3e1e1d077a1",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/clovelly",
+      "status": 200,
+      "bytes": 133397,
+      "sha256": "ea1e0105d932ce904b8c68b8815fb8aa37a45e9a4fb04ec84417af8222384d08",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/bronte",
+      "status": 200,
+      "bytes": 133183,
+      "sha256": "ef7ee38bdc0d200fcba24bd498ad71ca5d683c78b9032d5f477ba532c49192ac",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/tamarama",
+      "status": 200,
+      "bytes": 133520,
+      "sha256": "938bd16f3ad6dd393533b50504f81300ca5a81280757ed165eedb11624671b03",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/waverley",
+      "status": 200,
+      "bytes": 133574,
+      "sha256": "d6cab4fac110c1e1c4aced11226f99fa32f817638540cccf3d98f1bb846595db",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/queens-park",
+      "status": 200,
+      "bytes": 133578,
+      "sha256": "8566aa7343501968c8f2541fadc68895a90567105f58efb18628ddd42cb3761d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/kingsford",
+      "status": 200,
+      "bytes": 133108,
+      "sha256": "3163e66487b597f76c734421031500b8fa079550ca53bc4d35aa1131f0b6189b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/rosebery",
+      "status": 200,
+      "bytes": 132824,
+      "sha256": "a260ff935e281c55debc4b87b68cac358d0bfd3b99f08a47ff2af88e4f4c5aea",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/eastgardens",
+      "status": 200,
+      "bytes": 132975,
+      "sha256": "d4030992eec21977ecace6dfe1e845622c1861c11f5adde76d26a3eaafd70019",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/pagewood",
+      "status": 200,
+      "bytes": 132544,
+      "sha256": "70d8b5957a390655920baf2af2c42efb71d9f2115d2f1bef8bd17d50bdd54f4f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/matraville",
+      "status": 200,
+      "bytes": 132346,
+      "sha256": "6018390888bdaec1b117eddc056305d2bd95f2882b4c288cb300ab64bea19880",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/sydney-cbd",
+      "status": 200,
+      "bytes": 157151,
+      "sha256": "32e0961fc0c19802e9815a5c90e40aacae70601147dc479bbd9bbb03f7d7576e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/north-sydney",
+      "status": 200,
+      "bytes": 136832,
+      "sha256": "c4d0b496a2681ca4c169084ca5b22b5fc35a71b6276fbfeff149767f47eafc27",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/liverpool",
+      "status": 200,
+      "bytes": 135931,
+      "sha256": "4676e3a707c2ffdc6d5a8f2b01343a0704d085837e6f37ecc424dd42c793e6ae",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/blacktown",
+      "status": 200,
+      "bytes": 134984,
+      "sha256": "347e0fd8fa28becb42643ea92d8d5d043137df599665e33b43f6fcec2e1d4904",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/penrith",
+      "status": 200,
+      "bytes": 133503,
+      "sha256": "48187acaccdae261d1184c8cc89418cb3c986cc8c77d07d0a87b302f8eac76db",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/campbelltown",
+      "status": 200,
+      "bytes": 134248,
+      "sha256": "72e29b771ded10a43fb26a0c253f6af14c7af8e04bc180e83c215b20fb57dd03",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/bankstown",
+      "status": 200,
+      "bytes": 134004,
+      "sha256": "db87eab5ae7861d7e286782a7aeeef6a757c17e5c2e94ba7edcf4f71d26910e9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/inner-west",
+      "status": 200,
+      "bytes": 141144,
+      "sha256": "f71c778c2fc4ff8205db83b86bf0822c05d8eee46eea6350ff4197ddd81d7acb",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/northern-beaches",
+      "status": 200,
+      "bytes": 155426,
+      "sha256": "ca3c5435597bd0083a5c7804919317c15cb5625177159f4f32ecb115fc94b0d7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/lower-north-shore",
+      "status": 200,
+      "bytes": 142652,
+      "sha256": "a1eaaf5644d65b4cb351a03f0d3bee99e8ddd1eb577e410c4730df409e29435f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/upper-north-shore",
+      "status": 200,
+      "bytes": 140828,
+      "sha256": "24749f8213f988fe7b905f14ecad4da71ba7da78c6527cf3d998204d6c9796aa",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/south-sydney",
+      "status": 200,
+      "bytes": 138443,
+      "sha256": "99c7188c2d026c48963a93183c1dfcc026bbf52ce28cc1aae80550927260e2b6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/st-george",
+      "status": 200,
+      "bytes": 136955,
+      "sha256": "1aa3fc1b9a58152be183bbf97fdaa2338338ea27dde3c57f57864848759d2a37",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/sutherland-shire",
+      "status": 200,
+      "bytes": 139212,
+      "sha256": "5b9639c6009fe0e046aeccf328e15659ad5e6b0146a0df75cbf7d21ee03e209b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/dee-why",
+      "status": 200,
+      "bytes": 132385,
+      "sha256": "0744c48cee969c29790065bc5f8e6e71c769a35c9ec6f9f61c979f2db77f84ad",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/brookvale",
+      "status": 200,
+      "bytes": 132667,
+      "sha256": "70eefd5cc4c7b04aceadcde307f46ea89608a093c6fef329c3167fb42380648a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/narrabeen",
+      "status": 200,
+      "bytes": 132795,
+      "sha256": "5557284c1a9117b05bc9825282c2a8a6003cc1b9443028bdccaf71bb0c6f30fa",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/warriewood",
+      "status": 200,
+      "bytes": 132564,
+      "sha256": "4ab72e2b7823a6d3acd7e382f3ec867fcd89195b8da8f475f31ea1e76a413786",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/collaroy",
+      "status": 200,
+      "bytes": 132790,
+      "sha256": "53ca0e54e566630751575f2c9f203fee713a9f194ab27fdd03aea68dc5cb659c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/freshwater",
+      "status": 200,
+      "bytes": 132679,
+      "sha256": "58ad28372bb1c5e148350297b407744893118a442ff88f719e237d715700af5b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/curl-curl",
+      "status": 200,
+      "bytes": 132371,
+      "sha256": "7f66cab6d19f76fcc5a4a314f844e5057df9d74f6b4e24b8f126d02787569fb8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/balgowlah",
+      "status": 200,
+      "bytes": 132329,
+      "sha256": "cc687479e832eb8c75615a54ce1393955aeaf2708f405f16d632b00ad77c9ee3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/seaforth",
+      "status": 200,
+      "bytes": 132276,
+      "sha256": "e81ea6ebb13b092258dd89d0ac0560f97840ef1d3ef071fcc4a5d553c0bd1bdb",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/avalon-beach",
+      "status": 200,
+      "bytes": 132723,
+      "sha256": "f41247cf7e9785de6e5b26df827ad43ce1dd24b8eab4de7c37f9e56f981065b5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/newport",
+      "status": 200,
+      "bytes": 132455,
+      "sha256": "d5abf73800c1db4de62a23199ab44612d9b5566d3618efe5404f0be020f752b4",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/palm-beach",
+      "status": 200,
+      "bytes": 132965,
+      "sha256": "a73bde9def1e68c4a81d209551df299ac996e35e16b6826fb5b6c8f0782e45aa",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/belrose",
+      "status": 200,
+      "bytes": 132251,
+      "sha256": "d025e2017317ca6b59176c53df6b69f1c93058ac50ee7288c28d27c7e63ed8fc",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/beacon-hill",
+      "status": 200,
+      "bytes": 132475,
+      "sha256": "f36860636965f8f02a298d5caf7c29b00285a129fbe362df672015867477674d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/allambie-heights",
+      "status": 200,
+      "bytes": 132812,
+      "sha256": "5bf303526961b1d099b5db9755dc680a5320a1477a780138936f65f64b19a9eb",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/fairfield",
+      "status": 200,
+      "bytes": 133560,
+      "sha256": "fac39982bc8c647e4309c0b71eec8b85c53ea9dc28410c4eee3523a015b87a1e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/cabramatta",
+      "status": 200,
+      "bytes": 134386,
+      "sha256": "4ab1f5c2705db193a71c8a0f9aa07ac3791c1a225667d77ab8a93ca60a0809a5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/canley-vale",
+      "status": 200,
+      "bytes": 134576,
+      "sha256": "f68653cf8d09c34843d5c7621d2348cc07964b41d2011efd236e265c2be32af3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/canley-heights",
+      "status": 200,
+      "bytes": 134165,
+      "sha256": "8881590beac338bd8cadb12f145880d9866e9ebdf5b908e92c172ade5e544de6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/wetherill-park",
+      "status": 200,
+      "bytes": 134060,
+      "sha256": "6bea1c3e47eafcd4218cb2b2ffff1718d4bce27ed6056f22434ad37f3416d75e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/smithfield",
+      "status": 200,
+      "bytes": 133824,
+      "sha256": "e94aa663dd74c39883c1a795ffdc943a7319a28a987f59ce75de2ddad379d6ca",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/bossley-park",
+      "status": 200,
+      "bytes": 133949,
+      "sha256": "3c143449ec23e5639f4e7ff544096a0084f725d21d2e19b71ce113c942d994b5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/bonnyrigg",
+      "status": 200,
+      "bytes": 133785,
+      "sha256": "1d256fb225df3cffe2e2cff14992d5e8f748492c4cdf7ce1ffcb099ff6ffeded",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/warwick-farm",
+      "status": 200,
+      "bytes": 133923,
+      "sha256": "31df90da9282de2e9b8d7113fd89d403b9c6241570f972909f50877e8e14866b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/casula",
+      "status": 200,
+      "bytes": 133445,
+      "sha256": "a96e9ca46790eca907fb5c4242ebd4596cb0619abd83d80fd7ebd11c6f844117",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/prestons",
+      "status": 200,
+      "bytes": 133646,
+      "sha256": "36b70ba2281bb396e948210178b08d6f07c41f3dcc9e44bf4831e4feb6d6a10d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/moorebank",
+      "status": 200,
+      "bytes": 133617,
+      "sha256": "9c19240665a9c7581adeb4dc79f28e31b44c1382a55f0cfba1e537fa723dfff9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/glenfield",
+      "status": 200,
+      "bytes": 133693,
+      "sha256": "795b48599c22794e55db7a1ada04becadc9b5075bc613f32d2c39aa1b3bd7341",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/mount-druitt",
+      "status": 200,
+      "bytes": 133777,
+      "sha256": "ee34a674c8465830de36cc489c9e0c937620dbdf610ed8ae26946798283fe915",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/rooty-hill",
+      "status": 200,
+      "bytes": 133455,
+      "sha256": "0dbef656657d2b235621e274cd6e3e96623964839262b5eafe157f51d02bfbf5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/doonside",
+      "status": 200,
+      "bytes": 133600,
+      "sha256": "9f43b755118bdbbd5f1a9e21bd58473d71ad1e0196a0a8857aef0e670e0335c5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/st-marys",
+      "status": 200,
+      "bytes": 133801,
+      "sha256": "16ab0a90f89e1b43f2b02f70dd75a2a4fa4fc52629ec98623448c2ae11a26216",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/minchinbury",
+      "status": 200,
+      "bytes": 133681,
+      "sha256": "ae9c79f15154eb6fe6eebe9939100e1f4009950b401f9254700366e26c17e3bb",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/marsden-park",
+      "status": 200,
+      "bytes": 133903,
+      "sha256": "509585e209cf3a76e7365225d273c25714968ff45299df76f98233efae992573",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/riverstone",
+      "status": 200,
+      "bytes": 133841,
+      "sha256": "7b98f7298d28dc4ecff72a4284af9ca0367ef30c1fc73761df9a2664895240a8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/quakers-hill",
+      "status": 200,
+      "bytes": 133505,
+      "sha256": "37aa25bacb5d369b1f0d02f3b2f6521b7b71cb78a8af9e6e1996385709f0f60f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/leppington",
+      "status": 200,
+      "bytes": 133802,
+      "sha256": "2ddfe3b9f8ec568125613d29ffd24b9fa71c7a3218de9f549beecb7d6e375d3d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/edmondson-park",
+      "status": 200,
+      "bytes": 133883,
+      "sha256": "cebea0e241215e7f5e284e7967e7a58cb5d66dc34f7437fdf1601e59281be4b0",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/austral",
+      "status": 200,
+      "bytes": 133474,
+      "sha256": "c07de25409747f8e99d4b6320edf7a534e531377430567cc9d2044df23ac8058",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/oran-park",
+      "status": 200,
+      "bytes": 133846,
+      "sha256": "b246c7d1ec6636360ca9ed878591648f84e4f6c6c1d79843563806038581417a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/narellan",
+      "status": 200,
+      "bytes": 133359,
+      "sha256": "71154cff66d992d610bab2736404b5f100ee5dd2e9113578307326ade90ca863",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/camden",
+      "status": 200,
+      "bytes": 133540,
+      "sha256": "8abb1c1533728a28c6695b5cd208f08dff26ea7448c2b1af1dbc9ce2f201107e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/gregory-hills",
+      "status": 200,
+      "bytes": 133948,
+      "sha256": "e8c03b97f9c52f1cefc606d1c213234cf8ed8e255617845bf4362aead5e0a709",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/ingleburn",
+      "status": 200,
+      "bytes": 133549,
+      "sha256": "89181bb4f23b8173492c58aa3c77f023e69d077a61acf57e063d9926787931f9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/minto",
+      "status": 200,
+      "bytes": 133164,
+      "sha256": "12c35dc6bedd36d354c2107f5c3013c33c0465fd12d4bff9abe49bc0e84d85d8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/raby",
+      "status": 200,
+      "bytes": 133226,
+      "sha256": "71c041cd15ce90cc0c1d2c6962a849ac6c68ebd27b25a2bd4675acadaa793858",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/macquarie-fields",
+      "status": 200,
+      "bytes": 134162,
+      "sha256": "fc21d125a88f801e77df5ed591ae390224409668a38316ecf2dc03d415eb54ed",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/pyrmont",
+      "status": 200,
+      "bytes": 135093,
+      "sha256": "bb6b29450578e3592d7fa5a5e7fbf34cd05ce3b5e04f6bbec7fb973a15b0d3ad",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/glebe",
+      "status": 200,
+      "bytes": 134482,
+      "sha256": "603a49b4726ee61be2f8f002305d62ec6b8227af36a2846f6b81fb908db09f97",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/surry-hills",
+      "status": 200,
+      "bytes": 132955,
+      "sha256": "f4645b4c2598609b6611c1f34ef13081b50e219868aa34263dcc0806305e0822",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/darlinghurst",
+      "status": 200,
+      "bytes": 133120,
+      "sha256": "67b49b31cff861a5e21dcaa750f90a27c0a2ca20164fe538ae47786307950f1a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/haymarket",
+      "status": 200,
+      "bytes": 132609,
+      "sha256": "c185c3082b74b84e06b675080f7c4a9034db640b01e931cf70f928cd10099a2e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/ultimo",
+      "status": 200,
+      "bytes": 132435,
+      "sha256": "df229a17c40a517dbe041504c5e74126ae91fb5b4251105115880909cd5c8e38",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/chippendale",
+      "status": 200,
+      "bytes": 132813,
+      "sha256": "b7abff12cd737ed41d427e9f96c68ea178806ffc78bec24bb794f802871b8f1a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/redfern",
+      "status": 200,
+      "bytes": 132815,
+      "sha256": "b86c4adbea474fce47e94612d092e31f09733e59adda9abee155acff782155cf",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/waterloo",
+      "status": 200,
+      "bytes": 132366,
+      "sha256": "58cbbc672fa296824dd25234aeb3d877e3c917758e999ed0b20b34bd893b05cc",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/alexandria",
+      "status": 200,
+      "bytes": 132851,
+      "sha256": "f4fa61b0477687bc49024ee2358829421fbd4539ebe79aaa702cbc3ff5d26261",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/erskineville",
+      "status": 200,
+      "bytes": 132478,
+      "sha256": "8ea850b49f9f90da9f49938d536a40b9d5a5fe5d667cb0e915f7d3f24fc8b45d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/st-peters",
+      "status": 200,
+      "bytes": 132545,
+      "sha256": "316b24becac4a640a1c0f2eb3beb19fbc854eba14c90519a9214ec1c501febf1",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/woolloomooloo",
+      "status": 200,
+      "bytes": 133095,
+      "sha256": "526ee99b653130ef394a9c9d5fd1331905e969a4e7819f36deebe8175c6a504c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/barangaroo",
+      "status": 200,
+      "bytes": 135129,
+      "sha256": "d28bbe20ca6384cb2a1a9de24ffcfd71b23f4fd684cb7c571d6fbcbb5f33635b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/the-rocks",
+      "status": 200,
+      "bytes": 138372,
+      "sha256": "0b6bd2ab9a42db6b167ef21d84b7b92907e10e8b370084e037659196fea1c899",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/locations/darlington",
+      "status": 200,
+      "bytes": 132874,
+      "sha256": "1ef80e742a47366d879b607554d1d2b971e0829ee8b75cf0e1035fdfbb91a3d3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/four-seasons-hotel-sydney",
+      "status": 200,
+      "bytes": 136858,
+      "sha256": "7f65e0c61cb923ae951d50b7956099fdb365e0fad8f8afccf264f0fa2764891c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/shangri-la-sydney",
+      "status": 200,
+      "bytes": 136674,
+      "sha256": "07d4947c4b1a2cbb1ba9ad3b4b0c4ea9a0bdf37c8c4bde49e8d31d68079abdaa",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/park-hyatt-sydney",
+      "status": 200,
+      "bytes": 136470,
+      "sha256": "29515da629deb9399493f2807c5f1d3625100260db407860196f9a671d9483c0",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/intercontinental-sydney",
+      "status": 200,
+      "bytes": 137066,
+      "sha256": "3b07f47607f9cd6badd73bba6387d5b1669a948ffa199b6f090c596c04e3fae2",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/sydney-harbour-marriott",
+      "status": 200,
+      "bytes": 137327,
+      "sha256": "3d57cbf6fe317ebf785e8b5aa03b541a235e7f678f8b6b9cdafb732072ae5573",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/pullman-quay-grand-sydney-harbour",
+      "status": 200,
+      "bytes": 137520,
+      "sha256": "85faaf39b048c8ff9c6b7c8b8f638dbb6f84e419613ac7ef48e78f420504578d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/the-langham-sydney",
+      "status": 200,
+      "bytes": 136509,
+      "sha256": "9b31e245153eab397b2a8f4f51ff2c90b5525ac9137a10b2e41ba6ec8bf07ef0",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/capella-sydney",
+      "status": 200,
+      "bytes": 136212,
+      "sha256": "43fde1f84818b0857fba4c2bee510e3894014f83d9aab646f55d58273d4cdf45",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/the-fullerton-hotel-sydney",
+      "status": 200,
+      "bytes": 136779,
+      "sha256": "fac5c04408f2c2c8b47d95e1949dadce060c0ba1716a8d5a749d4fa745c8c96f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/hilton-sydney",
+      "status": 200,
+      "bytes": 136308,
+      "sha256": "b711d336bb5f564cfb91a895544e1fd8bd1d525b1e648e3104adf6a27a07f0d2",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/swissotel-sydney",
+      "status": 200,
+      "bytes": 136301,
+      "sha256": "40dda1bd2d1350aed91d7acd2ca53f07232e7b896d154d61279381d1c9aa5be2",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/sheraton-grand-sydney-hyde-park",
+      "status": 200,
+      "bytes": 137433,
+      "sha256": "42c3c90a9ef9324f6dfee365f57e430850afebbb29af51acd401df3ce23f1400",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/the-grace-hotel-sydney",
+      "status": 200,
+      "bytes": 136466,
+      "sha256": "0725278e2db003b2c6a5872e1795ec18f3a485d44dc6105eab33ab2ec51fa040",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/amora-hotel-jamison-sydney",
+      "status": 200,
+      "bytes": 136876,
+      "sha256": "5dc1445ff8f2bce5ba89519e8ea918c66c7d05b610f1c22881021cecc382d0d7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/qt-sydney",
+      "status": 200,
+      "bytes": 135630,
+      "sha256": "b74eec6c6de32f1eb36f25fbb215ae8bb76bcaeb2adc5d8e08192fb8b31c0a07",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/sofitel-sydney-wentworth",
+      "status": 200,
+      "bytes": 136692,
+      "sha256": "cad6a50fa1f3de208cda55a8c5d463fe9d8cc7450b991bd29482f75115b61a6e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/hyatt-regency-sydney",
+      "status": 200,
+      "bytes": 136722,
+      "sha256": "3e89777887d9510a73b025e7320aa332680053c571a322fb1f82edddcd93a0b3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/sofitel-sydney-darling-harbour",
+      "status": 200,
+      "bytes": 137277,
+      "sha256": "e5eef993f2d75e4a38e4e448cfd620a3a09f55d960b859e51e7dd2c5fcb90684",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/w-sydney",
+      "status": 200,
+      "bytes": 135768,
+      "sha256": "004f500cf55ea6986dc394953e7f45a5b989f76da693563d04b397d648acf574",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/novotel-sydney-darling-harbour",
+      "status": 200,
+      "bytes": 137287,
+      "sha256": "f14b39eac81e5927131467fb13437c1cea8ce2ec71094a8ac59ea76cb7eb6dcd",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/ibis-sydney-darling-harbour",
+      "status": 200,
+      "bytes": 137098,
+      "sha256": "d4459cf5613fcb13038f9ea592b0cbfdea105d4ff1f34b5e412c9dc1273170d9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/parkroyal-darling-harbour",
+      "status": 200,
+      "bytes": 136858,
+      "sha256": "7503292ba870fc3e34bcbbf2d5e8c0ae7d76e6de2c79d22c52b10260a0732d0c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/crowne-plaza-sydney-darling-harbour",
+      "status": 200,
+      "bytes": 137504,
+      "sha256": "2ed9f1a9bf501104573e7a24c290c35c830124feeaee8a61da8680a95006306e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/the-star-grand-sydney",
+      "status": 200,
+      "bytes": 136664,
+      "sha256": "e3dbe5e382ee1025927223ed6deeb1ec585bda3a5fba81355bbefa1cb14f1259",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/the-darling-sydney",
+      "status": 200,
+      "bytes": 136405,
+      "sha256": "587e0d7b764839d49515c070b3ced38de2548f8fe6ad4082a83e21de678252d4",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/rydges-sydney-airport",
+      "status": 200,
+      "bytes": 137308,
+      "sha256": "8e5fe8cd31d64b10ae8281a0f67658a53b31674500c5b99bcf452852ee2eee31",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/pullman-sydney-airport",
+      "status": 200,
+      "bytes": 137066,
+      "sha256": "79328869f8c564d3084fdebb5398de064959c4c37f795b663feff8fa2ffae879",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/stamford-plaza-sydney-airport",
+      "status": 200,
+      "bytes": 137475,
+      "sha256": "08b42e4fa99b934a936a98d0ec840ce831e7869b902ac4f7e0356a5df4cd97d0",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/ibis-sydney-airport",
+      "status": 200,
+      "bytes": 136594,
+      "sha256": "8648cb023d7f37f597a6255e31dc1832c996ac0ff7f24a97526ac13ed532a7a6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/ibis-budget-sydney-airport",
+      "status": 200,
+      "bytes": 137082,
+      "sha256": "5986e672d36a64793978538599f51f07dc66fdb83db04435fdc04151246a3480",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/crowne-plaza-sydney-airport",
+      "status": 200,
+      "bytes": 138010,
+      "sha256": "91690e7389eaa3597780c8aad15a2998c8e736251cfb7c88c784187541b7b949",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/citadines-connect-sydney-airport",
+      "status": 200,
+      "bytes": 137585,
+      "sha256": "d604a37bb63b6d275c2cf465381ad9036ec35874033887098a85744ef929d2e1",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/novotel-sydney-international-airport",
+      "status": 200,
+      "bytes": 137646,
+      "sha256": "849888e119a98577c573337baa2d06b5d836840b49fb7ac0538739a75cd3be8c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/parkroyal-parramatta",
+      "status": 200,
+      "bytes": 137149,
+      "sha256": "5ff04770f5709f40f1ab095e851fb5ba22374f27c0fa9f8d6c5d561c0989d57a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/novotel-sydney-parramatta",
+      "status": 200,
+      "bytes": 137598,
+      "sha256": "f5d6821f7a636a458a7e3b6e15aca7f13f23aa75af0bfb596f81ebcc470e5e8e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/rydges-parramatta",
+      "status": 200,
+      "bytes": 137124,
+      "sha256": "b5046d3498725d25413501c8aaa3b174dadf9393c3fcd709bc906482c1772abd",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/meriton-suites-george-street-parramatta",
+      "status": 200,
+      "bytes": 138366,
+      "sha256": "8f56f0b81fab06d4fbad2b1c5057a6c8e9c8bc5426a634c6f5113b20f96455f1",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/meriton-suites-church-street-parramatta",
+      "status": 200,
+      "bytes": 138356,
+      "sha256": "56895aa40d06b629e979d622614dbf464fc312a056153286053fea9d8dc0482f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/pullman-sydney-olympic-park",
+      "status": 200,
+      "bytes": 133728,
+      "sha256": "160714aec8ec4a484cdb2670d1b6c784d8bc25980266b3761cd96672b7643fcd",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/novotel-sydney-olympic-park",
+      "status": 200,
+      "bytes": 133644,
+      "sha256": "cd3a743d4de373e515cc616e5785eb8783614c0b0a8944007a578c48b07a969a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/view-sydney",
+      "status": 200,
+      "bytes": 136317,
+      "sha256": "da3cde9f4f96046c762ef61ae8f8dc8b9dde2b178881758edbb44601eb7fd1f3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/vibe-hotel-north-sydney",
+      "status": 200,
+      "bytes": 137034,
+      "sha256": "e9a07794be9592e821d40b65a7c6953c33683db87ed089a4ed9f46c07d689759",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/rydges-north-sydney",
+      "status": 200,
+      "bytes": 136799,
+      "sha256": "3d73f3f7b08f5b20b001ca2cad9ed2696df6b543e3ec4d5e99b8d0a0e6cb8872",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/elysium-manly",
+      "status": 200,
+      "bytes": 133739,
+      "sha256": "29de1cb7e7723d0d059dfffffc03596345f19d41a89bfb05079369014a552b73",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/intercontinental-sydney-coogee-beach",
+      "status": 200,
+      "bytes": 138237,
+      "sha256": "4cbdc0fcb326c06ce1128372da4f663d2d40f3dbff72fc1f3393221099894c93",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/intercontinental-sydney-double-bay",
+      "status": 200,
+      "bytes": 138149,
+      "sha256": "573de76750b00ed28e9b240a4b9fe286da6e4dfc25917f9afe4bb4ed5914c94e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/mercure-sydney",
+      "status": 200,
+      "bytes": 136388,
+      "sha256": "0566fc5d7513193db9f981298bc27fc2062a1c4ec0697ce274e2f8b4e6d06b42",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/rydges-world-square",
+      "status": 200,
+      "bytes": 136508,
+      "sha256": "a729030f65b26a1b768521bc03410f107aaa4b033a6f00f5af86fd67e913b0c4",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/ace-hotel-sydney",
+      "status": 200,
+      "bytes": 136418,
+      "sha256": "393b6a1823b4d6c4d2b08173d135d59f46963f9d6c7a82cd82bf08df57d7cf29",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/holiday-inn-sydney-potts-point",
+      "status": 200,
+      "bytes": 137398,
+      "sha256": "d61440bc0903baba553fa6d28275f5d64147122338d6586812e62c8393ac87f0",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/rydges-australia-square",
+      "status": 200,
+      "bytes": 137816,
+      "sha256": "c737dbb98f202b0b35a65c5e7ef8c0e24d24a16efed34dbe9578ad88078524ce",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/kimpton-margot-sydney",
+      "status": 200,
+      "bytes": 137095,
+      "sha256": "85fa76c3ff85aa3d0db7516625d62a8dba79369a23dec70e3388e0701117d09a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/novotel-sydney-city-centre",
+      "status": 200,
+      "bytes": 137429,
+      "sha256": "c14e9cf80905fced1400c5a8e99bf15c14c5106687e3849b37a1350284e28b98",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/vibe-hotel-sydney",
+      "status": 200,
+      "bytes": 137012,
+      "sha256": "0e214e1b17c0b45a276a75aed59d17b20d3c90ec369a188c4403cd117c54a526",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/paradox-sydney",
+      "status": 200,
+      "bytes": 137204,
+      "sha256": "276bb3203f8c6e827c2d1b9f55db8f9658ab91b0c706d69e8bd8587e0de3cb94",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/the-sydney-boulevard-hotel",
+      "status": 200,
+      "bytes": 137445,
+      "sha256": "38e85ac11abe6c6aea4f7381466d5cea7dc2c525a78d137e6be611bcbe70002f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/a-by-adina-sydney",
+      "status": 200,
+      "bytes": 136857,
+      "sha256": "6be85800e8e1dbdca1c34b6d4aac9fbf0198ed40779cf09c45008b69ebd34fc9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/ibis-sydney-barangaroo",
+      "status": 200,
+      "bytes": 137172,
+      "sha256": "d0a76bc119bda2ea65660c3d57be6d1e47175b0fafc08623212f80af36b4ea36",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/song-hotel-sydney",
+      "status": 200,
+      "bytes": 137091,
+      "sha256": "407111d5da36b1c77a31078068c761e8890260e99e4ba4fe07cf7d2e62105fdf",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/napoleon-on-kent",
+      "status": 200,
+      "bytes": 136780,
+      "sha256": "31aec450dcdccfe090425315d9afc17e81421c85f0ea5379e45edeb07e7b6ba5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/meriton-suites-world-tower",
+      "status": 200,
+      "bytes": 137676,
+      "sha256": "2e495552df64381a9e2fb6c20d1d9137465f679a95bfa0e1c53670d17b87b80f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/meriton-suites-sussex-street",
+      "status": 200,
+      "bytes": 137852,
+      "sha256": "a2cb557a02dfee80cdf04ea5f246f634d0df34435f37c62acd356cff27389cd2",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/novotel-sydney-darling-square",
+      "status": 200,
+      "bytes": 137860,
+      "sha256": "a1148655146441735031d28ebbdef56579ed68ab463d80ee0cb0f524813566eb",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/rydges-sydney-central",
+      "status": 200,
+      "bytes": 137337,
+      "sha256": "c333d1dff6208ff6d7cbd570b12fd67d789e9f0cb1174bacff06094579619d92",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/the-old-clare-hotel",
+      "status": 200,
+      "bytes": 137073,
+      "sha256": "8aeff2ad19d2c1c6294d2efbd42ea19e53350e22aaaa5de7ad19de2d6c1992ba",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/fraser-suites-sydney",
+      "status": 200,
+      "bytes": 136868,
+      "sha256": "46cdf3e174b9ef9f4260e968d865c9a267a24cc8d9b812b79110b56352448185",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/sydney-central-hotel",
+      "status": 200,
+      "bytes": 137857,
+      "sha256": "0f441aeb19afc825d373be55f244f639bdffc7a41bbfcd7c8dfdf2dcff4a2f8b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/furama-darling-harbour",
+      "status": 200,
+      "bytes": 137917,
+      "sha256": "2777ee755b600dc1e70be75f9600ac4953b93c312ca8847948682bf877c7d59a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/holiday-inn-express-sydney-airport",
+      "status": 200,
+      "bytes": 138676,
+      "sha256": "2248bfc8d09c01069d0711dab13aa5ea95f80f8ec3abeba2360a84762a1d6bc8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/mantra-on-sydney-airport",
+      "status": 200,
+      "bytes": 137648,
+      "sha256": "3626e33afcf4aa0dab2a08b12f058e54b1fa7ae0f65dd138108454018c547f9f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/mantra-parramatta",
+      "status": 200,
+      "bytes": 137800,
+      "sha256": "5e58a089fa416fcc35e7bc223eed4e8d1d46db5973be1e73f266cd73d05baf91",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/mercure-sydney-parramatta",
+      "status": 200,
+      "bytes": 137869,
+      "sha256": "da5d89860aa90a27c6ca162c5e69c9f3ce4b5d708e51a3e22ecb4ef300afed23",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/ibis-sydney-olympic-park",
+      "status": 200,
+      "bytes": 133838,
+      "sha256": "60f0426fff531988239fdb7526dfe5115309fc65359582dff219fe532c5dad4a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/meriton-suites-chatswood",
+      "status": 200,
+      "bytes": 137551,
+      "sha256": "2d71fb5e0a2a8c827892f06e005bb83b6627fa0dd2e2cece9ca49742204d3d5a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/meriton-suites-north-sydney",
+      "status": 200,
+      "bytes": 137619,
+      "sha256": "0009a8400eb5b03d06f2b18a6838dd09910d77a2b95f08121bd1bc03c9eec063",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/meriton-suites-north-ryde",
+      "status": 200,
+      "bytes": 137650,
+      "sha256": "cad9c701872a9bedf632fa92f07b0142852af7990d44db991c749cf28bfaf807",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/meriton-suites-bondi-junction",
+      "status": 200,
+      "bytes": 138628,
+      "sha256": "759d5cdbbd5542247fdbf17ab6b3d81ee3c45ccb4a1b029673da76aa0ec8effb",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/adina-apartment-hotel-bondi-beach",
+      "status": 200,
+      "bytes": 138159,
+      "sha256": "68fd0526a86be442f10df8649158e0925592e9a8994cfa5606d9c31fd33ad766",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/adina-apartment-hotel-coogee",
+      "status": 200,
+      "bytes": 137718,
+      "sha256": "0458e7d33953c1f8f33f9979d811d32c72cdd47e59990576f6c62bfa0cc36bc5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/mercure-sydney-manly-warringah",
+      "status": 200,
+      "bytes": 133788,
+      "sha256": "b7dd1ca2dc228c5282c9827fe4554dbd7420d6b52093f6647646ab8bcd12e50b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/kith-hotel-darling-harbour",
+      "status": 200,
+      "bytes": 138309,
+      "sha256": "3c58fa50b4d132240b0ccae2937922644d439c3c7f0bdbd165810950e09aa08b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/metro-apartments-on-darling-harbour",
+      "status": 200,
+      "bytes": 138346,
+      "sha256": "fa087dc5458d9cdbfe50389cf30eb100cb31e7c5d502d5f1a145349abe5717d7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/mercure-sydney-rouse-hill",
+      "status": 200,
+      "bytes": 129418,
+      "sha256": "c1e8b151c3624d3257840b67f1b4f53f2832f4d9105ecd609cb5e51b0644997d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/mercure-sydney-st-leonards",
+      "status": 200,
+      "bytes": 137745,
+      "sha256": "237abfa90e2907ac1c6dec6c879e323ec8309f5c483c1ec0af5e5b103889808d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/the-sebel-sydney-manly-beach",
+      "status": 200,
+      "bytes": 133860,
+      "sha256": "8221f4dcb8d5a3da22cf04a37d099207e445231108df2f40ed2087b539a97977",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/hotels/the-brighton-hotel-sydney",
+      "status": 200,
+      "bytes": 130597,
+      "sha256": "82338bedc5ff3493c165e86fd42fa41790b80ae1a97e892346e0609d1aab0ca9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/category/airports-cruises",
+      "status": 200,
+      "bytes": 41503,
+      "sha256": "d80fc622c28a6869ec7f0aa0ebb299d6e6bcc0d6afb03ca050c41a935136d6a3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/category/attractions",
+      "status": 200,
+      "bytes": 62906,
+      "sha256": "a3115de425ddeafed99de457b57a1b76de9fcedc106c4c513eaf942519a3ccae",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/category/beaches",
+      "status": 200,
+      "bytes": 49183,
+      "sha256": "fd5a5db99df51b850e0dc42e5ca821095d29e72f191fdbeb85322a094c37cafd",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/category/day-trips",
+      "status": 200,
+      "bytes": 45626,
+      "sha256": "b58b45bab893e4371844b63753ed36d95e1778356c26e0c5519a02ae28f58f16",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/category/events",
+      "status": 200,
+      "bytes": 46562,
+      "sha256": "2d46f8c9d1738f2cb13f5cf24e04fdd66f29b82b5eecccd674ef4f0198a68456",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/category/family",
+      "status": 200,
+      "bytes": 47225,
+      "sha256": "abedf0a52af0dec92180c2c4933dc7d11f399dabf5628bcfc158cdef00cbf763",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/category/shopping",
+      "status": 200,
+      "bytes": 50240,
+      "sha256": "aa11a4436cce90c1bb45ecb92be9fbf040961c4a3c69139555167a9a781bca67",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/category/stadiums",
+      "status": 200,
+      "bytes": 47736,
+      "sha256": "f3ffb002a07192b25ad2ca853f3a76c34df4afe9976d9e4140dc1807e504b6c1",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/category/universities-hospitals",
+      "status": 200,
+      "bytes": 52352,
+      "sha256": "df1235a3d8a4e7ad2ee87f91de1dadab2ccecd31b767744ef62a677a633c33e7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-airport-t1",
+      "status": 200,
+      "bytes": 99645,
+      "sha256": "1512c92f1738aed7622aae74c3c780805458cf7703d5c6c5b0d543011ee30ae8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-airport-t2",
+      "status": 200,
+      "bytes": 99450,
+      "sha256": "b4782330b145ccbe893911d4c82281da45ab05e80ebe4ff94da11b1a9517e51f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-airport-t3",
+      "status": 200,
+      "bytes": 99484,
+      "sha256": "3fc4b7514b8bdaf293faa2cf0997283d0265ee5e154ab427686d96b3fe194363",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/overseas-passenger-terminal",
+      "status": 200,
+      "bytes": 99673,
+      "sha256": "d8217fcc2dcf63f90b532b106b124f9d8c6929435f205ccbda10f271990dbcc9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/white-bay-cruise-terminal",
+      "status": 200,
+      "bytes": 99571,
+      "sha256": "5de08c6b34598abe3834791e1a9edc635c16affb47655af38f1a27f9fe856303",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/art-gallery-of-nsw",
+      "status": 200,
+      "bytes": 99552,
+      "sha256": "c093a2086327805540d240aa7716137ab11d5c097b401820ad9693f53948efa8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/australian-museum",
+      "status": 200,
+      "bytes": 99226,
+      "sha256": "8d578e691f395ff4a64e44b3aacb449b3607c8dc459c05ff169812b9e1da962d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/barangaroo",
+      "status": 200,
+      "bytes": 98994,
+      "sha256": "9df9792e7d1866742aa90bf6053121c9a9f9c6cbd46fdbb22ce5833a1235c4f3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/chinatown-sydney",
+      "status": 200,
+      "bytes": 99820,
+      "sha256": "d75b1bf32315f5d8ac5902b87fc312f9af2e6079ef9f3f8807af49605d4b7f04",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/circular-quay",
+      "status": 200,
+      "bytes": 99101,
+      "sha256": "43b8ffaa283720298528b0fc2d451d772eb73978317f7f35b04b025b3b578493",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/darling-harbour",
+      "status": 200,
+      "bytes": 99192,
+      "sha256": "3e8580aff0d81ea5a22f9c30b1fac4ec55665517af623bd520fec02e2212029a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/hyde-park",
+      "status": 200,
+      "bytes": 99186,
+      "sha256": "0221917f78ff809e880b2f70706cbaa309a3c6c3885d8f605290616d749ca188",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/martin-place",
+      "status": 200,
+      "bytes": 99036,
+      "sha256": "67b35e2c4c1837f703a99d6d1f38790e696847bc0aa47f680b71065fb4d3b254",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/mrs-macquaries-chair",
+      "status": 200,
+      "bytes": 99397,
+      "sha256": "90e07fd482f83f223ebcd045d0304107c6e6d489426deb9545fb484745ea55ed",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/museum-of-contemporary-art",
+      "status": 200,
+      "bytes": 99700,
+      "sha256": "7850637bd2195f8ff0bd065f20e4832ccad86f9900cf595d4483c33c6eefb5e6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/observatory-hill",
+      "status": 200,
+      "bytes": 99238,
+      "sha256": "f8c1e3366e364ee04834230043aee8526d804024e34e85a1b0f81ffdb577ab07",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/powerhouse-museum",
+      "status": 200,
+      "bytes": 99687,
+      "sha256": "c3d171e916012d587e5531bf5f5d9e85d83dffdd4dbdbd11386b7b438969b258",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/rose-bay",
+      "status": 200,
+      "bytes": 98904,
+      "sha256": "1cd59c1258f53e7fddc02956d6026c665b3e7d1b353282e25a52bf3dd9b94ee7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/royal-botanic-garden-sydney",
+      "status": 200,
+      "bytes": 99495,
+      "sha256": "98584c3f30fa3ab878025024f32509e579352aa52d14580c43cde2612b6d256f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/st-marys-cathedral",
+      "status": 200,
+      "bytes": 99339,
+      "sha256": "60847b22b8a54b4b42b8622e791ad47a1ad6b0be082fe5c3ecd211b34dc91419",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-fish-market",
+      "status": 200,
+      "bytes": 101242,
+      "sha256": "b435471d4bcfe014429b96214c9cf822e46335e347fc6fc23ed3f80f33afb37e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-harbour-bridge",
+      "status": 200,
+      "bytes": 99403,
+      "sha256": "519de7b9f6e991363e8c2518230613803b981e35baeb6131be3eae5c95e38a42",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-opera-house",
+      "status": 200,
+      "bytes": 99357,
+      "sha256": "00aa151bb8abab2041baa448cfbc54c05aebbbe0c1e29147e47086480aa8e8af",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-town-hall",
+      "status": 200,
+      "bytes": 99214,
+      "sha256": "0e2b8941633f4034628ca59e461a8f467bf29a84bfdd3fe86369581819c5c6f3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-tower-eye",
+      "status": 200,
+      "bytes": 99156,
+      "sha256": "c24b23648d97508a7a75861a24c0e9db7c71af1343b26494c6b68935da9ecaec",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/the-rocks",
+      "status": 200,
+      "bytes": 98981,
+      "sha256": "a9aa92916505adedb33d28f466de98904d3b15a8e0cddf881188f07755efaf37",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/watsons-bay",
+      "status": 200,
+      "bytes": 98943,
+      "sha256": "478f5de471ae45eb1749b20de63fadc2648a0320f7d7a3e8de0ccb0c401bc7da",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/avalon-beach",
+      "status": 200,
+      "bytes": 98902,
+      "sha256": "bf1703c389b74c22a3e202d60795992acf6fcd952ac6ce2a129259840b9a582a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/balmoral-beach",
+      "status": 200,
+      "bytes": 100911,
+      "sha256": "2b9319db8c73d4b2bdecda0f5762c96ae4fca98e1d5f5d6e4825b8ea13fc1b40",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/bondi-beach",
+      "status": 200,
+      "bytes": 100188,
+      "sha256": "b8c85d77f9bbda79dae8aa14f2d758b7e3d9967db7dcf9131995c3639c93d253",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/brighton-le-sands-beach",
+      "status": 200,
+      "bytes": 99431,
+      "sha256": "f9a81b6aa8dc031fcc91b199ca75d496cf214545926758a40b4218d05c533020",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/bronte-beach",
+      "status": 200,
+      "bytes": 99052,
+      "sha256": "2779f7c3fb430925707908b45c49949a42ff5cb979e8ea668f45b05efab69ecc",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/clovelly-beach",
+      "status": 200,
+      "bytes": 99060,
+      "sha256": "73b40a0f8fbed292a46fef920cfa0431f8c0d280f6a248851b736daf666d3d9a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/coogee-beach",
+      "status": 200,
+      "bytes": 99002,
+      "sha256": "1313cee80aa0523c07c7a3b92c564afa7328e24cf5eb8eaa48b11b852ca2de59",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/cronulla-beach",
+      "status": 200,
+      "bytes": 99054,
+      "sha256": "1d6d5ee91410c8c9ac8b11765e1eb4b03e0c4a92bcb47e23bf6e0b3bfa889dab",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/dee-why-beach",
+      "status": 200,
+      "bytes": 99063,
+      "sha256": "ff25806e22273859826cae1307ce3467cce2f363f765bada0c628258e754b840",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/freshwater-beach",
+      "status": 200,
+      "bytes": 100485,
+      "sha256": "a8331a7d96121fb453b737516c40fdda2d06037f58767d4b1ac998b1570c12c7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/manly-beach",
+      "status": 200,
+      "bytes": 98971,
+      "sha256": "1f3d572c20a498ece8324537c8ab55befbd0a86cd5935e23cffda5223d0658aa",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/maroubra-beach",
+      "status": 200,
+      "bytes": 99054,
+      "sha256": "678348fa131c518d6ca6b81d85f18c6f35eaa62ff7d66e6bd704f82aa0454b69",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/narrabeen-beach",
+      "status": 200,
+      "bytes": 99120,
+      "sha256": "262d05797dcfad3c9f1c49ab9bbedca4598b61bb4cd6514fbdaaa641bc831822",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/newport-beach",
+      "status": 200,
+      "bytes": 99033,
+      "sha256": "35c5ca7ae4da0ce6277f08fc8f5e8bfa21a7ea5e33c019385459db8fcd496956",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/palm-beach",
+      "status": 200,
+      "bytes": 98868,
+      "sha256": "080aa1134ead4c0ff902d8755315176b047fd1bc07410f5dd9b3cb20991b6d70",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/shelly-beach-manly",
+      "status": 200,
+      "bytes": 98985,
+      "sha256": "54e683bf672cd560a671fbfbb8d3d32237f9477b36a8a0c5abce289a49e62a26",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/tamarama-beach",
+      "status": 200,
+      "bytes": 99078,
+      "sha256": "b993932b53330e1131a9088042d97111a9e5a274c804367e3450d41a4a2f5344",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/blue-mountains-botanic-garden",
+      "status": 200,
+      "bytes": 44013,
+      "sha256": "489a4033f15f4a3070b4d0e12217af758d15f74a5cbd3ce8de20142d0d45c5ad",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/echo-point-katoomba",
+      "status": 200,
+      "bytes": 43708,
+      "sha256": "d4596bb5eb60c07f8728bc67070a93f1f0b0ea5ef944b8cdb5b556c5cee4802e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/hunter-valley",
+      "status": 200,
+      "bytes": 43517,
+      "sha256": "84755488ba9b09226ec6d74c5cd9053a984e2303576e796507a55c695dd732ae",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/jenolan-caves",
+      "status": 200,
+      "bytes": 43585,
+      "sha256": "a8423a3d6b5a707f44771ef50af6e126c071270b0ce2293eba63c79f62791e09",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/kiama",
+      "status": 200,
+      "bytes": 43307,
+      "sha256": "5907a2850488e8ccaaa19ca5f597f863b857b12d0dc16e988f39f6e207c32f94",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/leura-village",
+      "status": 200,
+      "bytes": 43506,
+      "sha256": "4a7ce86ef73f61f211e90bf6461150913e74144555bba9a9269620972eb2a0c8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/newcastle",
+      "status": 200,
+      "bytes": 43422,
+      "sha256": "9d26a6a245a88087b5bd23903de3e3bf5e2aa557fd10d0732e7ba9271c121a47",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/port-stephens",
+      "status": 200,
+      "bytes": 43562,
+      "sha256": "7c2eed61fcc10a09010fb0dd037e109256cf7f962c08c7ad68e90bd6c772f96e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/scenic-world",
+      "status": 200,
+      "bytes": 43579,
+      "sha256": "f73b07f743047ecedf6b0c4e77e791e189fa1ede4a094a0f781d3f4ca976ec77",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/three-sisters-katoomba",
+      "status": 200,
+      "bytes": 43787,
+      "sha256": "50646b4c0cc1f0ee1ac9ad91aaece087a40380c40ddff3f4223b89c89f0ed4e4",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/wollongong",
+      "status": 200,
+      "bytes": 43471,
+      "sha256": "368c2d06d44e8bf59092834f2a762bc186548f6d66fe88695274603b8aeb4ff9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/capitol-theatre",
+      "status": 200,
+      "bytes": 99342,
+      "sha256": "c62d432c49d3e1a6d6cf0ebe1886d4b382fa639cc6f528b2e12baadaed007903",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/carriageworks",
+      "status": 200,
+      "bytes": 99079,
+      "sha256": "11038b498898b7f83d77ec40d9d75b99e15205172bf84116f4e0e6f70d7d2885",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/enmore-theatre",
+      "status": 200,
+      "bytes": 99054,
+      "sha256": "9777f4dc1a59ddc1a300a075923f6474bd06615c966186a1c49972ffd1e7cdf3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/entertainment-quarter",
+      "status": 200,
+      "bytes": 99391,
+      "sha256": "f97d78c164955b942fb2ecf6b6f97ecf27ca777bc1701e7f2a70f74df87f7438",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/hordern-pavilion",
+      "status": 200,
+      "bytes": 99248,
+      "sha256": "ce9bfe3ac6a64d487da1fd5609f3eba34177af0010b1f25d9d9afb6f6137fda3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/icc-sydney",
+      "status": 200,
+      "bytes": 99072,
+      "sha256": "4158ca799c57b1cec9b77787d6e487764285b7e68eaf010bea2c891b845802b6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/randwick-racecourse",
+      "status": 200,
+      "bytes": 99470,
+      "sha256": "5591c8612cda5f76c252b85dd46d45489ebef497d810cf9a30a5845ece6ce891",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/rosehill-gardens-racecourse",
+      "status": 200,
+      "bytes": 99506,
+      "sha256": "4b8180b5390d3fb4b375948cbcf54c985d9412284f9da25dacc56fb686efbc5e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/state-theatre-sydney",
+      "status": 200,
+      "bytes": 99330,
+      "sha256": "f41349c1d42b3326d52e6554b582a42c6298ff3f219994685c0f052b89e9d6a9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-coliseum-theatre",
+      "status": 200,
+      "bytes": 99479,
+      "sha256": "cbac5df4f006b0b99118769f8f9e4d0900cff97a9f9dd741179da3e1d47fda57",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-lyric-theatre",
+      "status": 200,
+      "bytes": 99348,
+      "sha256": "0054862f4d1100da9e6be5f086f48c3462bd109ca0440929c35471295da71be9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-masonic-centre",
+      "status": 200,
+      "bytes": 99367,
+      "sha256": "f1806e7bc3f16ff8abb2256c4865c1533c24f84b4cb8df43584bd53303e98d1b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/the-star-sydney",
+      "status": 200,
+      "bytes": 99212,
+      "sha256": "d4d50c3d6462fb5543252eb6d45fd9a03af027b4e26b0c84fc109fca853d437c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/australian-reptile-park",
+      "status": 200,
+      "bytes": 43804,
+      "sha256": "a295d7ab10dd5c6ccd7b75a51fe70b234bcfafb0a7825742aea08835dc711bc1",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/chinese-garden-of-friendship",
+      "status": 200,
+      "bytes": 99574,
+      "sha256": "dba9c9817172e3b63cf0a021ad273ddf73ac739d46ed0df20200684744a0a3f7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/cockatoo-island",
+      "status": 200,
+      "bytes": 99036,
+      "sha256": "89490d1b3ea3279360ea985c1de75c0832ea7876433d3fa1fa4b928ae85daa23",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/featherdale-wildlife-park",
+      "status": 200,
+      "bytes": 99564,
+      "sha256": "8ce69e1614cbf715fd3b5b5328ba04ee9be5df6f0ff3a60b333c3395ac065460",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/jamberoo-action-park",
+      "status": 200,
+      "bytes": 43732,
+      "sha256": "51170331d5a6835d8ba326466b4977cd3c1b35bb4a97acd5962d46e71e8ec57f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/luna-park-sydney",
+      "status": 200,
+      "bytes": 99161,
+      "sha256": "9c2f3276f8e4e865597b6d9ddfffb173237cc8f5d157da832f88cf00ee1efb1c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/madame-tussauds-sydney",
+      "status": 200,
+      "bytes": 99412,
+      "sha256": "13bfd0c5c3c71d762a3690a69b25ee5ae3a12d31c1dd6ba4653e513f0f4d9601",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sea-life-sydney-aquarium",
+      "status": 200,
+      "bytes": 99462,
+      "sha256": "9c03519db8271632544981ed2de3d1c0b25da3edf20be88497dbee31b644b182",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-action-park",
+      "status": 200,
+      "bytes": 99572,
+      "sha256": "e8f5487b5577756e84b0a6751591d20f5ace68c0c9c24bdd873a9e525cd3aeca",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-olympic-park-aquatic-centre",
+      "status": 200,
+      "bytes": 99392,
+      "sha256": "b84471eaa1ccd0123ece47731edb55c62a5584f970135cbd1e8cb1fc8ae0f95a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-zoo",
+      "status": 200,
+      "bytes": 98988,
+      "sha256": "520f63da71efe041c9f7497d35e6a5431676b2b62399fcbf66d1fd1148721c23",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/symbio-wildlife-park",
+      "status": 200,
+      "bytes": 43730,
+      "sha256": "835e4bad5c953e76c10b2fdd5baf0ed1f3c8dc3fe49b5fe2fbd7946a7fe89a3d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/taronga-zoo",
+      "status": 200,
+      "bytes": 99098,
+      "sha256": "2217269a877f7178af6af9c7ccee5079f5573b4a4506c27f636073f253a7951b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/wild-life-sydney-zoo",
+      "status": 200,
+      "bytes": 99350,
+      "sha256": "cfb722ec2b76f83193b5d5615bbd899ae96687dda36ec5d17ccecaf046be6c92",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/bankstown-central",
+      "status": 200,
+      "bytes": 99200,
+      "sha256": "970ab07faff2435d8188559c23e4bdd3dd5a410556f9aee8e18cac65390929f7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/birkenhead-point-outlet-centre",
+      "status": 200,
+      "bytes": 99302,
+      "sha256": "58a05b8a868cf8bf1503003a35a4f9c49781979ee4ed2db9a416cbbd9294ef1d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/broadway-shopping-centre",
+      "status": 200,
+      "bytes": 99332,
+      "sha256": "c7ed4a541d72f667e11cf4f27b43eff170ddb0fde4bbcd4d48a39254164c27cf",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/castle-towers",
+      "status": 200,
+      "bytes": 99105,
+      "sha256": "c42bf79410b737ea047696bb1017418df902a03e3841823c64ce69f9bbd87999",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/chatswood-chase",
+      "status": 200,
+      "bytes": 99134,
+      "sha256": "2ac97ad769d362c14b85d126715c3f52c1343c06eccee22aa631c4931fcea29f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/dfo-homebush",
+      "status": 200,
+      "bytes": 99008,
+      "sha256": "74417a6116831eb8a5f95f8f23a01a86890915160ee896d9bbf919f5ccd3f3b6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/eastgardens-shopping-centre",
+      "status": 200,
+      "bytes": 99359,
+      "sha256": "dc7c00cdcdc81fd79c4736ef45ae8b46a76acb74647353476dba943a1ab1fb0b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/macquarie-centre",
+      "status": 200,
+      "bytes": 99171,
+      "sha256": "b35f6efe68739d287c94275585d4e2e8e9c32e9df02c8449e5d72f65ce9c6037",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/queen-victoria-building",
+      "status": 200,
+      "bytes": 99399,
+      "sha256": "1635af69785e96c98c1eb8fefa03bedd317b90d870d780ee5878166df8a4626e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/top-ryde-city",
+      "status": 200,
+      "bytes": 98989,
+      "sha256": "39018b05e0d82022b5b91ee5437a09c5251275fae7c9b22f1468301cb57fff5d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westfield-bondi-junction",
+      "status": 200,
+      "bytes": 100244,
+      "sha256": "4a3834ef1f8fc115a82696f82b45a260547a43a4c2880f8574452cb33059674a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westfield-burwood",
+      "status": 200,
+      "bytes": 99152,
+      "sha256": "f37fab41209c98002012650f579ec4fcd3bf3234aae2fa467607e4b8087b81cd",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westfield-chatswood",
+      "status": 200,
+      "bytes": 99273,
+      "sha256": "147b433e7ce09ce694b61b366aca20aff1abfe23779f6ce4cbc77c243040475b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westfield-hornsby",
+      "status": 200,
+      "bytes": 99166,
+      "sha256": "4b354c457876f0967d18840ff125e07263309c00c63fb28d3c3a906cb8e8a1c9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westfield-liverpool",
+      "status": 200,
+      "bytes": 99225,
+      "sha256": "93981b324085eb6c30c707dedd35afcd441f61e49ddd8cd45cf7e33d6a4b0586",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westfield-miranda",
+      "status": 200,
+      "bytes": 99140,
+      "sha256": "87b1d9d155c7ad0882ab830d62a1421c2f7bd8eaeac1f2c4c162b2e27e10d1df",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westfield-parramatta",
+      "status": 200,
+      "bytes": 99290,
+      "sha256": "85966754fbbffa4cd8416f648cc773d266218e350be7feb9126669776df3f5ae",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westfield-penrith",
+      "status": 200,
+      "bytes": 99160,
+      "sha256": "f816d54a70a65b6aa9b4b5007cc6d17f35628b6256d64ae63874c9c5b8cd806d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westfield-sydney",
+      "status": 200,
+      "bytes": 99742,
+      "sha256": "345e9ba417ae5d0df52922f2e5263157d32fe50b981f04ad2571fb001f296297",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/accor-stadium",
+      "status": 200,
+      "bytes": 99196,
+      "sha256": "d7364d1b29d2a3fbb73ec7a8867f150c782a02c483e2e15525d831c7216dcc5f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/allianz-stadium",
+      "status": 200,
+      "bytes": 99098,
+      "sha256": "917e63101e7b60575a848d6c2053275b0ff3ae01bf6c08c0a435489dffbb743c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/brookvale-oval",
+      "status": 200,
+      "bytes": 99452,
+      "sha256": "495cc7f5613c9b41ca3d126aac4f398434007b10af27a23dfa6c287eabed7ac2",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/campbelltown-stadium",
+      "status": 200,
+      "bytes": 99430,
+      "sha256": "fc2bbb6c611052bd963cc72707b40361bba6433bf0dc4448685e403fbf7b7d23",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/commbank-stadium",
+      "status": 200,
+      "bytes": 99123,
+      "sha256": "0f88d3dcec1b06e87f9ad2e19850fa209ec5b8f4920532249a38e229ded9d318",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/giants-stadium",
+      "status": 200,
+      "bytes": 99196,
+      "sha256": "b927f7dbedb36c37ef94c156b646ab18fa0dca684110a4c5137c01a8a8b31a96",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/henson-park",
+      "status": 200,
+      "bytes": 99024,
+      "sha256": "7a242d3292df84fd92c5e41a27d5ea8862651f9071a9e93e356e165006687445",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/leichhardt-oval",
+      "status": 200,
+      "bytes": 99140,
+      "sha256": "e4555681076d817719487598bcbedfe9563fa72fdf73d798e662ba408557d445",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/netstrata-jubilee-stadium",
+      "status": 200,
+      "bytes": 99373,
+      "sha256": "a7841cfab85509d73ee5461d7e2c5a7221eaea9ce1f75f9ae0490279b9580fe5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/north-sydney-oval",
+      "status": 200,
+      "bytes": 99200,
+      "sha256": "e0665ac2418e4c177b3c79d2123b87966211608386d5ae7c7f7de2f00d3c2d29",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/panthers-stadium-penrith",
+      "status": 200,
+      "bytes": 100040,
+      "sha256": "7cf55b0234c8013285cf2d0c0174db291f5ff0786ac8dffba731cc4e9a1862c4",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/qudos-bank-arena",
+      "status": 200,
+      "bytes": 99239,
+      "sha256": "975f68ff3ad69d4b2eda5208b3807c64cbaafc52e48e4c3eeb8d72d1bbd338fa",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-cricket-ground",
+      "status": 200,
+      "bytes": 99337,
+      "sha256": "35ae1d2d87b001226d6a75df0c9527ea3d560a78424064280eec70ee6fa8db96",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-motorsport-park",
+      "status": 200,
+      "bytes": 99402,
+      "sha256": "6ee51b815f29ac4b94e7c4f9a25d5a786104c753aed1ccfd40a1de2a3407da7f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/win-stadium-wollongong",
+      "status": 200,
+      "bytes": 43567,
+      "sha256": "2d4e0e6df93567782e6a27329dc15a1fe93d768199b48850ca10d65ec26adfc0",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/acu-north-sydney",
+      "status": 200,
+      "bytes": 99209,
+      "sha256": "1257232ba9c51d772b2ce85afb8e007cd0d47c44111d506fdb8a5348c941f3cc",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/bankstown-hospital",
+      "status": 200,
+      "bytes": 99559,
+      "sha256": "ad9a07e893708989526ea536532d1df08d04247b1f5dfa32d643b41be4aaef9e",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/campbelltown-hospital",
+      "status": 200,
+      "bytes": 99412,
+      "sha256": "0caa99c9086c6f341831f00719131a368a20de0ed814f4122aba202708bfcd97",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/concord-hospital",
+      "status": 200,
+      "bytes": 99744,
+      "sha256": "20a0e1db31a14a3854a28e08c02b262356fa97f9d7d9aed87de44460c91f3e20",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/liverpool-hospital",
+      "status": 200,
+      "bytes": 99336,
+      "sha256": "81ebd26f2ed432f6b32ee3dfc0c9b8c300fbf4c11b4a0812b7bc1b51132b1fa8",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/macquarie-university",
+      "status": 200,
+      "bytes": 99477,
+      "sha256": "f6ca1dde67a1bdaeb31e8c1e2b44c0b27c04f666aba932032452fa5703b8fd7d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/nepean-hospital",
+      "status": 200,
+      "bytes": 99248,
+      "sha256": "fa6397286ff89b70e8f10919511fcc3c52bfe1546e0bc65b8c4fa2f6e86165c2",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/northern-beaches-hospital",
+      "status": 200,
+      "bytes": 99614,
+      "sha256": "64d39611335417ef8c6cbd0fc9984910012c2d4c083acd590d52ba24b85d8184",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/prince-of-wales-hospital",
+      "status": 200,
+      "bytes": 99511,
+      "sha256": "ed125245b33a0ca161cbfd56ef382b7f2cdbea8c5095aca5d279c7e332596f91",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/roundhouse-unsw",
+      "status": 200,
+      "bytes": 99208,
+      "sha256": "bb4dafdd3946dbc8468c36507cfdcd142a909a4f5851ecc5609fb1e3a4f285af",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/royal-north-shore-hospital",
+      "status": 200,
+      "bytes": 99627,
+      "sha256": "2301456d86685885029cc92c46928e70901cf12032a9b97daa17f6bb604792d9",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/royal-prince-alfred-hospital",
+      "status": 200,
+      "bytes": 99659,
+      "sha256": "cd535f1cea944b721c0a8a5324cb5162691a57ba7f5a30b09edae121821bb261",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/st-vincents-hospital-sydney",
+      "status": 200,
+      "bytes": 99671,
+      "sha256": "23eb61dfba723ef33dbdb2439e03c58a566333b524852cb065af8208815ba09c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-childrens-hospital-randwick",
+      "status": 200,
+      "bytes": 99855,
+      "sha256": "239bbcd85a98fd0509c5e27f4c517b40a10fea0bdcf087886839b12d558bbcbe",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/university-of-sydney",
+      "status": 200,
+      "bytes": 99405,
+      "sha256": "8690c899b3414ad786d1c3ce631aacc4a1676eacd7f43b20bc242568b5e5b056",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/university-of-wollongong",
+      "status": 200,
+      "bytes": 43951,
+      "sha256": "152bed15b6228ee6ce52a4c87ed1b4178e6d9596de9bc227e0cdc5c8618571da",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/unsw-sydney",
+      "status": 200,
+      "bytes": 99105,
+      "sha256": "fb4adf7fa26c090034652d400f1cc4fb872c79fc3fc81cf73a4973520fea85d6",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/uts-sydney",
+      "status": 200,
+      "bytes": 99547,
+      "sha256": "fad90e59c46bc51df3f0edb9cf9c7922fbbf0b9298436bd8b2df261e8a885087",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/western-sydney-university-parramatta",
+      "status": 200,
+      "bytes": 99883,
+      "sha256": "c909b5db7d0456749111a5d073105334621784df0f0a10364b9cb9169409273c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/western-sydney-university-penrith",
+      "status": 200,
+      "bytes": 99720,
+      "sha256": "52c539979032f4b9cf3e8e47c6c3ec6a3b8054b98eb3d5141d854b1762e5577c",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/westmead-hospital",
+      "status": 200,
+      "bytes": 99299,
+      "sha256": "17acfb70e117bec8084f349f72d360379fc2454e9a1147dfd203246cc5fe9376",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/bridgeclimb-sydney",
+      "status": 200,
+      "bytes": 102921,
+      "sha256": "02bfffe3f68e90c52b87e6c0e2ed93078ac5f59937b8f877dadaeda413b81e3f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-harbour-bridge-pylon-lookout",
+      "status": 200,
+      "bytes": 103511,
+      "sha256": "cbbc88e305c77dd46a9da3b58b16462e834f9b749aaaa9bb531c4fa099de2a4a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/australian-national-maritime-museum",
+      "status": 200,
+      "bytes": 103538,
+      "sha256": "b894285a679bd1fde1567cb2d7516bc7a1f79ab924a078b50e9aabbdd70e85f1",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/hyde-park-barracks",
+      "status": 200,
+      "bytes": 103060,
+      "sha256": "3040be81252546c9ea1aa1b53c925553c38d9587a171df9d5f040733e8e00e24",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/sydney-observatory",
+      "status": 200,
+      "bytes": 102712,
+      "sha256": "8b47d9775da84e32579e002ca3b33b23480233d9880a118d65e8b6febb858805",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/wendy-whiteleys-secret-garden",
+      "status": 200,
+      "bytes": 102778,
+      "sha256": "f6b822dd35fe3a4a22eccafa84903a6429cdab31502d08532e2d2bb70e77ab9d",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/barangaroo-reserve",
+      "status": 200,
+      "bytes": 102696,
+      "sha256": "5273dae2f86ee2638307aec8d700951f7a4065223a9683823fd4dcb15aae48fd",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/fort-denison",
+      "status": 200,
+      "bytes": 102394,
+      "sha256": "628e379be2620642f718d2c5d05e21d512110e5a7613e95a6ef340b78906f90f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/bradleys-head",
+      "status": 200,
+      "bytes": 102842,
+      "sha256": "f99c59e29f426ceed6fa0be65f301530c954987ce355fc0f85078e6bd08915f3",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/nielsen-park",
+      "status": 200,
+      "bytes": 102378,
+      "sha256": "d195ff2993c1c3d917a50bbfe1e9ecff162d53fc8aa0c352d817373376fa411a",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/shark-beach",
+      "status": 200,
+      "bytes": 102449,
+      "sha256": "9c6752a275b69654f6310933f1ebb83af50577cadcf6a35eb20c3a333e379b4f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/museum-of-sydney",
+      "status": 200,
+      "bytes": 103068,
+      "sha256": "0fbe0db3e51b2e06ffc45c1b7bb7291043514c286d00015e1e598ff6d0eeaeec",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/state-library-of-new-south-wales",
+      "status": 200,
+      "bytes": 103477,
+      "sha256": "3bc7f2a4afb0789b57f8a9651a40487daf52136c07e2ad3bcca5dad5a842b178",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/anzac-memorial",
+      "status": 200,
+      "bytes": 102634,
+      "sha256": "b786f2f0262b78699ab54612c27b51863af5a20d72b21e035617ec73f53cdb5b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/government-house-sydney",
+      "status": 200,
+      "bytes": 102902,
+      "sha256": "d06c677939eadb48d52833ca721b790780c366f2a9b40f86ee709660204c73a5",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/parramatta-park",
+      "status": 200,
+      "bytes": 102447,
+      "sha256": "f51d117183b093bece520951d93f80c72a695786b8d50a38b6fbc074cc55e591",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/old-government-house",
+      "status": 200,
+      "bytes": 102837,
+      "sha256": "8151091da1bf27c5fd7d526d5d5e32badb9aa30ccbd78efafb74429333c79503",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/destinations/royal-national-park",
+      "status": 200,
+      "bytes": 46291,
+      "sha256": "ee53a90f621ca62f5e0d7bac31c5e6463e682b7fbfa85fa27a34317e99c4b6b3",
+      "contentType": "text/html; charset=utf-8"
+    }
+  ],
+  "guideImages": [
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/alexandria.webp",
+      "status": 200,
+      "bytes": 169600,
+      "sha256": "d46ac59faf383e01512fc154c0610e19b6fb47e15668a4bb907949a39081758b",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/allambie-heights.webp",
+      "status": 200,
+      "bytes": 124246,
+      "sha256": "96b78a84e833cc774fd1897162e50dee7927a7b14eb20735d4863e2d1e82800e",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/anzac-memorial.webp",
+      "status": 200,
+      "bytes": 187330,
+      "sha256": "a460e9c19afdd27da5358b3757d4cd80f1d2fa1007c91a845acc53998e849864",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/austral.webp",
+      "status": 200,
+      "bytes": 114372,
+      "sha256": "f472f6ec1570cc73d083d9a42e1bc3b7a99366f3ad587e1422f2efe5800bbb7b",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/australian-national-maritime-museum.webp",
+      "status": 200,
+      "bytes": 149616,
+      "sha256": "60abcc396449243895ab8872c36bc4eabbaa1903a1981e5bbfb1b6a71c55d33c",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/avalon-beach.webp",
+      "status": 200,
+      "bytes": 124082,
+      "sha256": "1fb74aa7ede22fc8607a3157d6dfa69a0e4adf728cd0484a18b4c0f1e4d89f66",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/balgowlah.webp",
+      "status": 200,
+      "bytes": 184694,
+      "sha256": "db0c2e4c6b7858e4aabdfe5ed2488f352fa1d9ec9d9a3569dee4f4b8ec483a89",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/balmoral-beach.webp",
+      "status": 200,
+      "bytes": 179766,
+      "sha256": "a7af9c3151940b33db0820ae2588084d24a06f044532ce3b69e145d9ac8aeff8",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/barangaroo-reserve.webp",
+      "status": 200,
+      "bytes": 154844,
+      "sha256": "4da2342abcd30df286d21b8bbc40ebc4960dedc7dae47250c7b37ad9d2e85aa6",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/barangaroo.webp",
+      "status": 200,
+      "bytes": 187654,
+      "sha256": "684fc13c389deff56000040f7e47270333132b20661272aa5bd953f4fd3fc8a2",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/beacon-hill.webp",
+      "status": 200,
+      "bytes": 109494,
+      "sha256": "a23911e3448f2106759bf33e031c1191a0711ff261d8f88f6922085a8fdab88f",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/belrose.webp",
+      "status": 200,
+      "bytes": 134580,
+      "sha256": "fde477aa43b484dfd00eb672931a457b8c0a074cc8566c63eeb954270264c283",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/bondi-beach.webp",
+      "status": 200,
+      "bytes": 185376,
+      "sha256": "8a71cda59fd04fa2d02417d4ef89581c2f8266d608d1288364bfaafbbfca3cca",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/bondi-junction.webp",
+      "status": 200,
+      "bytes": 171486,
+      "sha256": "a1d97b018675920eef2f926aaaf9888246b1d432291e8cc6db324b3b204c1abc",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/bonnyrigg.webp",
+      "status": 200,
+      "bytes": 203792,
+      "sha256": "c206c8b181e091cf17c72645888bfe17e92fa1c5d6ea1a9fe32769d7be8a7f9c",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/bossley-park.webp",
+      "status": 200,
+      "bytes": 24580,
+      "sha256": "c7556c53865d2fce5cebc4e084b507a176d88536db6908de527dd2ca04bf7817",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/bradleys-head.webp",
+      "status": 200,
+      "bytes": 189098,
+      "sha256": "ff4b66cf9537610a4cde6d829ed8dc6ed561c8a734a46ac332b8a2dad055c420",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/bridgeclimb-sydney.webp",
+      "status": 200,
+      "bytes": 96528,
+      "sha256": "3b99cc08886c16a073f751fe15c6aebd69d67869f09db7179a66e64e17561f42",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/brighton-le-sands.webp",
+      "status": 200,
+      "bytes": 179506,
+      "sha256": "b01468791b178fe34cc85daaea4bf0d3599ac65b22b2eb51ef2f497a5b8f424e",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/brookvale.webp",
+      "status": 200,
+      "bytes": 227320,
+      "sha256": "578bf50d9ae3b754c44346a5a207b5b3a655595d3900e96f233d34f4e9f8bb8d",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/cabramatta.webp",
+      "status": 200,
+      "bytes": 192122,
+      "sha256": "d2e8d86697100504b7e6f39f52720586c2067ce766e6171a26a7742fbb91aca4",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/camden.webp",
+      "status": 200,
+      "bytes": 165060,
+      "sha256": "de0aaa07f3b439fcdd02dcbce7b1852d8316eb484664ca026627952565d7fdcb",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/canley-heights.webp",
+      "status": 200,
+      "bytes": 68652,
+      "sha256": "f121aef02a770aaf22a8cac4bdc41b95345d291a10e3a39cce1a621de0ff9772",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/canley-vale.webp",
+      "status": 200,
+      "bytes": 192548,
+      "sha256": "4b3f98a60282ebac6d703c9b73c7c1920fc0b81958e5f40e34426c784c86efe0",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/casula.webp",
+      "status": 200,
+      "bytes": 187336,
+      "sha256": "516b314b641afb865fabcad135c77d5a23e37281b0714e2981fb4622d9910b6d",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/central-station.webp",
+      "status": 200,
+      "bytes": 214404,
+      "sha256": "c8f4b3bf88d03c8c318fcc60e776aaba79922f57853149f6a2faa35f00262845",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/chatswood.webp",
+      "status": 200,
+      "bytes": 216296,
+      "sha256": "e9588800155a3a2697867b0b6aad42906f4055c159011cc9439850329317fb43",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/chippendale.webp",
+      "status": 200,
+      "bytes": 145946,
+      "sha256": "67c0bf50595c8964904a37d596fa6e133d391c5e3e9234c8f47f266c2de1fafb",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/collaroy.webp",
+      "status": 200,
+      "bytes": 179216,
+      "sha256": "4b628b1189173c0eab275b4e75b87d8144b98725a17b68c1fd6d0b4cab8402d8",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/coogee.webp",
+      "status": 200,
+      "bytes": 198986,
+      "sha256": "4642790abfbdc8f048adee7f8b6955774c08e81661ffd23e62a0800874a6b17a",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/curl-curl.webp",
+      "status": 200,
+      "bytes": 147176,
+      "sha256": "5cbd56a37fe7746c853787c2cb9b0921a255f1cca6935685f2fcfc49cf595a92",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/darling-harbour.webp",
+      "status": 200,
+      "bytes": 209842,
+      "sha256": "eba8bdb0d3ddcbfefb21f185d0f21a86c23ced89b11ba8abfb763390e873d33d",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/darlinghurst.webp",
+      "status": 200,
+      "bytes": 113064,
+      "sha256": "b234a59697246de1037ea33f49dbb497c4db049c01e2f129acb5fe34eb609002",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/darlington.webp",
+      "status": 200,
+      "bytes": 114228,
+      "sha256": "339d5858d63b96d197f07e739022b19f745b4c4494a5b039b25a86d465a5dcba",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/dee-why.webp",
+      "status": 200,
+      "bytes": 170680,
+      "sha256": "dd3e7a2ef6516acc99e44c416bc09133bfbf4858444ea1f08141f77479a78fef",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/doonside.webp",
+      "status": 200,
+      "bytes": 140186,
+      "sha256": "5c6d87305da4e88d61aa512380f700eac464f93d94377f2f0552def0672f2f31",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/edmondson-park.webp",
+      "status": 200,
+      "bytes": 209578,
+      "sha256": "c04063ff7eca57277bfe750d984969dcdb3d46f8819cd1be97325c9f31bc6112",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/erskineville.webp",
+      "status": 200,
+      "bytes": 159832,
+      "sha256": "b265a271239c2f714a669c88daeb37d213657ee508e7d2f7c240efd964818214",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/fairfield.webp",
+      "status": 200,
+      "bytes": 190868,
+      "sha256": "a3bcf4546626cc7033983620e9383a25a05ece2769a3ae1a1adee2ce241d8bfd",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/fort-denison.webp",
+      "status": 200,
+      "bytes": 194616,
+      "sha256": "a8526ff23bdcd591c179a55e880d23481f1573a0c7aa672fc03674e8bf7b6f9c",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/freshwater.webp",
+      "status": 200,
+      "bytes": 199914,
+      "sha256": "d9303cab53f93da77c22716051a29eeddf44753b13714978579d1b954174eb56",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/furama.webp",
+      "status": 200,
+      "bytes": 113362,
+      "sha256": "428254e2f6b307ff1ea71a8ca405a5b5548ebc347b642a45b3e7ad7a6db7d816",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/glebe.webp",
+      "status": 200,
+      "bytes": 156700,
+      "sha256": "e587a8669ddd5cf049e42effecbbbc487bb634576832f0837f6498d97b158ebe",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/glenfield.webp",
+      "status": 200,
+      "bytes": 175026,
+      "sha256": "a511fc9702380e8966256df207280a7d8e665b9a8ef2a0cc5dbe5b1c9cd8685b",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/government-house-sydney.webp",
+      "status": 200,
+      "bytes": 219706,
+      "sha256": "e3728233a096dc62c2997f19cb27d0960e85fc7976a11d2e270a8bd0b039f8eb",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/greenwich.webp",
+      "status": 200,
+      "bytes": 221366,
+      "sha256": "bba6bd497519184e98948aef957d03843639c89ad45ffa9e226ed914f9483486",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/gregory-hills.webp",
+      "status": 200,
+      "bytes": 325964,
+      "sha256": "0f3e8e0feda43c734dbc872332caa3b6e6e03aaec1b41a10b198051469c733a9",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/haymarket.webp",
+      "status": 200,
+      "bytes": 179992,
+      "sha256": "1bec440f0009597894c3c546c3f13d36a7ceccc09e3725ce773b5cc403ccc824",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/hyde-park-barracks.webp",
+      "status": 200,
+      "bytes": 149496,
+      "sha256": "0cc7c6fd8442f99c9996d1dc76a82fc38f41fb20321caa34a94e53f0d6690116",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/ingleburn.webp",
+      "status": 200,
+      "bytes": 114844,
+      "sha256": "96d0b0289841fad78d253dbf30b43d36f34e2a500ab1e13d9c71f667d0aab163",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/kimpton.webp",
+      "status": 200,
+      "bytes": 68028,
+      "sha256": "bb6a9dee585a926178e5737f78ca2c77faad160668338f770112db9a2b06f57b",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/leppington.webp",
+      "status": 200,
+      "bytes": 200138,
+      "sha256": "11e422bb9a253d7939961ca94346ba41037ff08f1f1a976df41cb66a191939ff",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/macquarie-fields.webp",
+      "status": 200,
+      "bytes": 25342,
+      "sha256": "cfecadb89dd752e709461c7f321aac773dade28fa4f96aaa83e8c66ec35bc5c3",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/macquarie-park.webp",
+      "status": 200,
+      "bytes": 166142,
+      "sha256": "94e0df1ba10a9100b4c0ec048be91f1975fb2ef1ff9a5629398a0e3e04051c3d",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/manly.webp",
+      "status": 200,
+      "bytes": 150512,
+      "sha256": "1d8057de3c5493d6f844af9705d3c90688b4c35038acb13152eddf660da7cf04",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/minchinbury.webp",
+      "status": 200,
+      "bytes": 138654,
+      "sha256": "e44b22437a4c4316b6fc8a2ea0748ffac9a3cc75b4470ec6479a37734a03859c",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/minto.webp",
+      "status": 200,
+      "bytes": 120566,
+      "sha256": "1eb2f673bc9210585720fe4d60aa5e6cec8423db804f7f71866515a1e71d48d2",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/moorebank.webp",
+      "status": 200,
+      "bytes": 246456,
+      "sha256": "46b59bd325f496ae1e9a0b3330d03bb521e9316725a35bb6b0cbb3b4a296161a",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/mount-druitt.webp",
+      "status": 200,
+      "bytes": 187624,
+      "sha256": "6853f08cffbb054634953db8a8f5769c3c59e3d5ebc1823d700fabf756265f07",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/museum-of-sydney.webp",
+      "status": 200,
+      "bytes": 197764,
+      "sha256": "71b575350978fd473ef6a8b98ca6d45f92dc8232e9b6180e38f3bff1ef1be0d2",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/narellan.webp",
+      "status": 200,
+      "bytes": 82550,
+      "sha256": "eeaa0d19087f96dc0313a5a5c6ba55c5ca90e4637f7fbc8a41e517cd1a5ef700",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/narrabeen.webp",
+      "status": 200,
+      "bytes": 184296,
+      "sha256": "ed98551db5cb505c26bbf4afb2dab7a9c20d6592393f594891010eec6b3a0672",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/newport.webp",
+      "status": 200,
+      "bytes": 239206,
+      "sha256": "d0ab410348c82697473fe333da54d1c2cb068fcff44450307690cd3598bda996",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/nielsen-park.webp",
+      "status": 200,
+      "bytes": 90916,
+      "sha256": "778243b7ec329eac40cc19a8044e093d4bf079dda55b4a45bf332d6b404786af",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/north-sydney.webp",
+      "status": 200,
+      "bytes": 222568,
+      "sha256": "7e490ae46da8cadecdda10a8f7ff34150177ade538f99b1e99667ae0e623cfa9",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/old-clare.webp",
+      "status": 200,
+      "bytes": 160120,
+      "sha256": "a465284e480acca5d62a1564e8f7b0248ec62847795d1d600a156d3f73a39921",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/old-government-house.webp",
+      "status": 200,
+      "bytes": 125662,
+      "sha256": "97982e4fdda99a5379cb6cb9d370f0d00f4bba379e240535e3dcbf047c9fe6ae",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/oran-park.webp",
+      "status": 200,
+      "bytes": 73258,
+      "sha256": "d0c4b42ad2f790e0b6c172ec4f97436095c4afa2ff2b07a093a11c38135bff65",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/palm-beach.webp",
+      "status": 200,
+      "bytes": 169560,
+      "sha256": "d1c7f30011aae44e07696583fa12483ae70b6d14b9ba46dac88f48c43b1f1069",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/paradox-sydney.webp",
+      "status": 200,
+      "bytes": 177430,
+      "sha256": "2cc65daa8fc22f2117fcdb5a330cbae23eb2c12614c44ebc17c633f7dffb18e7",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/parramatta-park.webp",
+      "status": 200,
+      "bytes": 202628,
+      "sha256": "e0c8faa9f4f3505d7064f91a844166659cdcb1a11de82bd313fc24e4b5c5aa5c",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/parramatta.webp",
+      "status": 200,
+      "bytes": 68930,
+      "sha256": "77e4cb34a6a4e7aa6c1e9a624a612b48b3a865396c8d31047915156cd4b7e1c1",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/prestons.webp",
+      "status": 200,
+      "bytes": 150636,
+      "sha256": "63117eea0d0b0fb969086e07f723905c859a4cf2075354fc822871f6a73a1141",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/pyrmont.webp",
+      "status": 200,
+      "bytes": 147960,
+      "sha256": "9a835e90011bc56dc2d26c026c72653c839c70c73a05bba996c9f655bd7201d5",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/quakers-hill.webp",
+      "status": 200,
+      "bytes": 19414,
+      "sha256": "d830a755c9e6bd1bf48338d95cacd57bdbe177cd2ca4005129a9ba80b48ecd4f",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/raby.webp",
+      "status": 200,
+      "bytes": 26492,
+      "sha256": "f6084054bf22f22d27df90dbf7d6ed645837018a91955b6f8725c7e4239252c2",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/redfern.webp",
+      "status": 200,
+      "bytes": 150188,
+      "sha256": "51580a69a11780364281fb3c90987d26271f8f546a99ff2d017204273d59e5ba",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/riverstone.webp",
+      "status": 200,
+      "bytes": 181858,
+      "sha256": "badd71cf1e42041bfee09e058ba01308707db829fcfeb13290ac8d3753834b54",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/rooty-hill.webp",
+      "status": 200,
+      "bytes": 72954,
+      "sha256": "3b27181234ed0f23c0cabf80e110777aa63027594993c118652662f1a0ed9da5",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/rosehill.webp",
+      "status": 200,
+      "bytes": 181002,
+      "sha256": "ab5c0c23e978a8fde734629ca8cc560281e85d3787c319a723eb5fbbc8a25aa6",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/rouse-hill.webp",
+      "status": 200,
+      "bytes": 229480,
+      "sha256": "c5ba9c236d15771c7ddc5f8ed8ec6ff268c9424f6bf0be32ad3e5f13302241f1",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/royal-national-park.webp",
+      "status": 200,
+      "bytes": 228956,
+      "sha256": "97a13eff2e081238c85f2622fa6dfc18f29ed30e45cea8ef5b27187db33e5433",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/seaforth.webp",
+      "status": 200,
+      "bytes": 34666,
+      "sha256": "9c6a764928c5dc97b0638a0926fcde3064f7db182e78e1e668012ea3a7629985",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/shark-beach.webp",
+      "status": 200,
+      "bytes": 193680,
+      "sha256": "3319178a6aa7ab2104723df6750ff0bf12cb18e92355bcbafd8b64db297a7a06",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/smithfield.webp",
+      "status": 200,
+      "bytes": 207088,
+      "sha256": "461cdd9a8684553ef564a0e42c24389c57ae69c8be15392a51e5caf5936dbab2",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/st-marys.webp",
+      "status": 200,
+      "bytes": 155108,
+      "sha256": "7e7cc5133c3ece765cc8eec6df6bdafc37b9e5e75b06729e33af89f4dc09efc6",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/st-peters.webp",
+      "status": 200,
+      "bytes": 186748,
+      "sha256": "79bea693a18cbb42c476e16de9ea9a89d1de76ae0c6687100fb8da48c2d8f82d",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/state-library-of-new-south-wales.webp",
+      "status": 200,
+      "bytes": 214576,
+      "sha256": "827c1aa4c71920ff8ffe42f0bad62db0a5c9d945134406f40305e087d9b13132",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/surry-hills.webp",
+      "status": 200,
+      "bytes": 118354,
+      "sha256": "0e2c0f2ecb0103d4b6cb4b62272440b711e2825df72eb2f95c632bcfaf37d25b",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/sydney-airport.webp",
+      "status": 200,
+      "bytes": 137936,
+      "sha256": "3289bc11f78a94c45c615c5efe829b86f51e4968f27ea014f68dc56143953def",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/sydney-cbd.webp",
+      "status": 200,
+      "bytes": 202974,
+      "sha256": "8c06750106a8824a2f254b59a748a066d9eb509bb00e35f440b425120d6fdc07",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/sydney-fish-market.webp",
+      "status": 200,
+      "bytes": 194980,
+      "sha256": "cd6bdccf14e75d769db78a379266d0531a7b6451ae0cdda83ef6b6d03f4e9892",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/sydney-harbour-bridge-pylon-lookout.webp",
+      "status": 200,
+      "bytes": 188862,
+      "sha256": "eb7643b5d9d9cf72781d543b3796c4618cd63765c89ea184dd29131b59077654",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/sydney-observatory.webp",
+      "status": 200,
+      "bytes": 191348,
+      "sha256": "84d4c06e8ea41b87a96b3533d034ec0af1e96f15371c886816efad8a5790fc99",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/sydney-olympic-park.webp",
+      "status": 200,
+      "bytes": 229316,
+      "sha256": "fc4cbe1625926af14cda91045650ada5edb8589219fbb3f76d87fa717d0357e3",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/the-rocks.webp",
+      "status": 200,
+      "bytes": 207228,
+      "sha256": "5fdc3a61671b97d8854f18957d538449d05e07998508d2ccb8fefc3ee3cda318",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/ultimo.webp",
+      "status": 200,
+      "bytes": 196698,
+      "sha256": "e682b9562c6dbc172caa26ba8c5265e28376705e7225edf4d98b6dfe72184ed4",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/warriewood.webp",
+      "status": 200,
+      "bytes": 73664,
+      "sha256": "f64142b3589a9888ba8596fc6deb9b6ab1cff47e2814343f1061180b15281445",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/warwick-farm.webp",
+      "status": 200,
+      "bytes": 155762,
+      "sha256": "7530f0e6b332e276d15ffe0386b8010d7c5d39c93bccc8b2e1470aefe1903deb",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/waterloo.webp",
+      "status": 200,
+      "bytes": 167170,
+      "sha256": "2ce9eb405ee9e80866de9851df448ae6b56aecfa1f3972b94828ee7d51f12916",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/wendy-whiteleys-secret-garden.webp",
+      "status": 200,
+      "bytes": 209740,
+      "sha256": "734da1d1425486440f168d420e8d141d747f494e732a30c162c6709e19a31337",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/wetherill-park.webp",
+      "status": 200,
+      "bytes": 222754,
+      "sha256": "19dffe7167e90b6cf23fd61e6ef854b9403b51908ecbfe4d2a20a9cdb1df41b0",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/woolloomooloo.webp",
+      "status": 200,
+      "bytes": 184126,
+      "sha256": "dfc88bb7c62fe79c6a27deab8248c2ef05a21cb9ab3e683c58fa389535ea1e82",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/world-tower.webp",
+      "status": 200,
+      "bytes": 182342,
+      "sha256": "0dc5fe53bb56d5234e3a2bda112834990d5d2d271107c928200e69ccda615a27",
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://northernsilvertaxisydney.com.au/images/guides/wynyard.webp",
+      "status": 200,
+      "bytes": 173708,
+      "sha256": "2e4e34e5dfe6d62342993b948728b0e55bac20bc0c66441c2c88215ee694a74d",
+      "contentType": "image/webp"
+    }
+  ],
+  "programRoutes": [
+    {
+      "url": "https://silver-texi.web.app/admin",
+      "status": 200,
+      "bytes": 15280,
+      "sha256": "78b2ab09fd872dc9329361c4053c15bb15191e4a8692426fe42f3f2f879c6fb7",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://silver-texi.web.app/admin/bookings",
+      "status": 200,
+      "bytes": 15951,
+      "sha256": "3989a210705c99571dbfa13a6863eadf9de24bee46646bc352b7e39280dbcf8f",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://silver-texi.web.app/admin/content",
+      "status": 200,
+      "bytes": 15946,
+      "sha256": "722418197b57e5988605f7213e2c7ff54f8a1a6ad10a2699861d2f324b97ec1b",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://silver-texi.web.app/admin/analytics",
+      "status": 200,
+      "bytes": 15956,
+      "sha256": "dbac486412b7e0b39c34839e71f1b50198bee3b62d8aba8914808908b1219e25",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://silver-texi.web.app/book",
+      "status": 200,
+      "bytes": 83611,
+      "sha256": "3c672306462b580c9683e5872e3618d37683cddb4abe3a419dac04311a622144",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://silver-texi.web.app/booking-thanks",
+      "status": 200,
+      "bytes": 28423,
+      "sha256": "7454cd1f8df137115968063ae19cb0e98e110fc7233c205c095d33d026b9859e",
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}

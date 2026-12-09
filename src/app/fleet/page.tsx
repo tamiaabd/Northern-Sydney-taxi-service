@@ -30,6 +30,7 @@ export default function FleetPage() {
         />
       }
       trail={[{ label: "Home", href: "/" }, { label: "Vehicle types" }]}
+      path="/fleet"
       cta={
         <CtaBand
           title="Not sure which vehicle to pick?"

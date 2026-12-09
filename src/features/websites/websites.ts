@@ -15,7 +15,7 @@
 // the Next.js `src/` tree, so the values are duplicated here — keep the two in
 // sync, exactly like `business-info.ts`. `websites.test.ts` locks them together.
 
-export const WEBSITE_IDS = ["northern_silver_taxi", "silver_cab", "airport_taxi"] as const;
+export const WEBSITE_IDS = ["northern_silver_taxi", "silver_cab", "airport_taxi", "velora"] as const;
 
 export type WebsiteId = (typeof WEBSITE_IDS)[number];
 
@@ -65,6 +65,13 @@ export const WEBSITES: Record<WebsiteId, WebsiteConfig> = {
     fareDocumentId: "fare_airport_taxi",
     domain: "airporttaxisydney.com",
     email: "book@airporttaxisydney.com",
+  },
+  velora: {
+    id: "velora",
+    label: "Velora Hire Cars",
+    fareDocumentId: "fare_velora",
+    domain: "velorachauffeurhirecars.com.au",
+    email: "book@velorachauffeurhirecars.com.au",
   },
 };
 

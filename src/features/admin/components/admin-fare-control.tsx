@@ -284,7 +284,7 @@ export function AdminFareControl() {
           aria-labelledby="fare-website-selector-label"
           className="mt-2 flex flex-wrap gap-2"
         >
-          {WEBSITE_IDS.map((id) => {
+          {WEBSITE_IDS.filter((id) => id !== "velora").map((id) => {
             const isSelected = id === websiteId;
 
             return (

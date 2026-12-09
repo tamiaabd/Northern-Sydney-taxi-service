@@ -332,6 +332,19 @@ describe("single-step payment option", () => {
     expect(useBookingStore.getState().paymentMethod).toBe("pay_to_driver");
   });
 
+  it("offers Cabcharge/TTSS alongside Pay to driver and Online card", () => {
+    render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
+
+    const trigger = screen.getByRole("combobox", { name: "Payment option" });
+    fireEvent.keyDown(trigger, { key: "Enter" });
+
+    const options = within(screen.getByRole("listbox"));
+    expect(options.getByRole("option", { name: "Pay to driver" })).toBeTruthy();
+    expect(options.getByRole("option", { name: "Online card" })).toBeTruthy();
+    fireEvent.click(options.getByRole("option", { name: "Pay with Cabcharge/TTSS" }));
+    expect(useBookingStore.getState().paymentMethod).toBe("cabcharge");
+  });
+
   it("discloses the card surcharge only when Online card is selected", () => {
     render(<BookingDetailsStep onRequestGoogleMapsLoad={vi.fn()} />);
     expect(screen.queryByText(/website card surcharge applies/)).toBeNull();

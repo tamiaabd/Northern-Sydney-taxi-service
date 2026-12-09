@@ -1,25 +1,41 @@
-/** Keep each sender on the credential authorized for its domain. */
+type KeyReader = () => string | Promise<string>;
+
+/**
+ * Keep each sender on the credential authorized for its domain.
+ * Airport Taxi and Velora send from domains verified in their own Resend
+ * accounts; every other (and legacy) website uses the shared key.
+ */
 export function createBookingEmailClientResolver<T extends object>(options: {
-  readSharedKey: () => string;
-  readAirportTaxiKey: () => string;
+  readSharedKey: KeyReader;
+  readAirportTaxiKey: KeyReader;
+  readVeloraKey: KeyReader;
   createClient: (apiKey: string) => T;
 }) {
-  let sharedClient: T | undefined;
-  let airportTaxiClient: T | undefined;
+  const senders = {
+    airport_taxi: { label: "Airport Taxi", readKey: options.readAirportTaxiKey },
+    velora: { label: "Velora", readKey: options.readVeloraKey },
+    shared: { label: "Shared", readKey: options.readSharedKey },
+  } as const;
+  const clients = new Map<keyof typeof senders, Promise<T>>();
 
-  return (websiteId: unknown): T => {
-    const airportTaxi = websiteId === "airport_taxi";
-    const cached = airportTaxi ? airportTaxiClient : sharedClient;
+  async function createSenderClient(senderId: keyof typeof senders) {
+    const sender = senders[senderId];
+    const apiKey = (await sender.readKey()).trim();
+    if (!apiKey) {
+      throw new Error(`${sender.label} Resend API key is not configured.`);
+    }
+    return options.createClient(apiKey);
+  }
+
+  return (websiteId: unknown): Promise<T> => {
+    const senderId = websiteId === "airport_taxi" || websiteId === "velora" ? websiteId : "shared";
+    const cached = clients.get(senderId);
     if (cached) return cached;
 
-    const apiKey = (airportTaxi ? options.readAirportTaxiKey() : options.readSharedKey()).trim();
-    if (!apiKey) {
-      throw new Error(`${airportTaxi ? "Airport Taxi" : "Shared"} Resend API key is not configured.`);
-    }
-
-    const client = options.createClient(apiKey);
-    if (airportTaxi) airportTaxiClient = client;
-    else sharedClient = client;
-    return client;
+    const pending = createSenderClient(senderId);
+    clients.set(senderId, pending);
+    // A failed key read must not stick: let the next email try again.
+    pending.catch(() => clients.delete(senderId));
+    return pending;
   };
 }

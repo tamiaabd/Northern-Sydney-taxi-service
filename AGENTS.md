@@ -1,10 +1,19 @@
 # Project instructions
 
+## SEO work on Northern Silver Taxi
+
+For every SEO review or change affecting public search content (including
+titles or headings edited during a redesign), start at
+[SEO-MEMORY.md](docs/seo-memory/SEO-MEMORY.md) and follow the Northern Silver
+Taxi page register, open reviews and backlog. Before finishing, record the
+decision, any new evidence, and the next review in that site's memory.
+Use the same workflow for the other two brands from their own repo entry points.
+
 ## Persistent user preference: "admin" means the shared portal
 
 When the user says "admin", "admin page", "admin dashboard", "admin panel",
 "mutual admin", or asks for an admin change without naming a specific local
-panel, they mean the shared administration portal for Silver Cab, Northern Silver Taxi and Airport Taxi:
+panel, they mean the shared administration portal for Silver Cab, Northern Silver Taxi, Airport Taxi and Velora Hire Cars:
 
 - Portal: https://silver-texi.web.app/admin
 - Implementation repository: `D:/Flutter/flutter projects/booking_website`
@@ -45,3 +54,9 @@ Airport Taxi's repository is `D:/Private/Websites/airport_taxi`, hosted in
 `settings/fare_airport_taxi`. Its `/admin` redirects here; it has no local
 admin panels. Preserve all three sites' separate fares, branding and checkout
 return origins. Do not migrate historical data.
+
+## Velora Hire Cars fare visibility
+
+Velora shows a booking fare preview and includes its server-calculated fare in customer SMS and email. In the shared backend, scope this behavior to the `velora` website ID and preserve every other website's fare-display and notification behavior.
+
+Velora’s `/admin` redirects to the shared portal, where current bookings, fare settings and messages use the `velora` website ID. Links to Velora Content, Analytics and Booking History use Velora’s own Firebase admin permissions.

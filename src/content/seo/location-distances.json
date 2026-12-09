@@ -1,6 +1,68 @@
 {
   "measuredOn": "2026-09-23",
   "method": "Google Distance Matrix, driving from each suburb's geocoded centre, Tuesday 11am (off-peak) and 8am (peak) Sydney time. Airport = nearer of T1 International and T2 Domestic; CBD = Town Hall station; Parramatta = Parramatta station.",
+  "measuredOnByOrigin": {
+    "brookvale": "2026-12-01",
+    "narrabeen": "2026-12-01",
+    "warriewood": "2026-12-01",
+    "collaroy": "2026-12-01",
+    "freshwater": "2026-12-01",
+    "curl-curl": "2026-12-01",
+    "balgowlah": "2026-12-01",
+    "seaforth": "2026-12-01",
+    "avalon-beach": "2026-12-01",
+    "newport": "2026-12-01",
+    "palm-beach": "2026-12-01",
+    "belrose": "2026-12-01",
+    "beacon-hill": "2026-12-01",
+    "allambie-heights": "2026-12-01",
+    "fairfield": "2026-12-01",
+    "cabramatta": "2026-12-01",
+    "canley-vale": "2026-12-01",
+    "canley-heights": "2026-12-01",
+    "wetherill-park": "2026-12-01",
+    "smithfield": "2026-12-01",
+    "bossley-park": "2026-12-01",
+    "bonnyrigg": "2026-12-01",
+    "warwick-farm": "2026-12-01",
+    "casula": "2026-12-01",
+    "prestons": "2026-12-01",
+    "moorebank": "2026-12-01",
+    "glenfield": "2026-12-01",
+    "mount-druitt": "2026-12-01",
+    "rooty-hill": "2026-12-01",
+    "doonside": "2026-12-01",
+    "st-marys": "2026-12-01",
+    "minchinbury": "2026-12-01",
+    "marsden-park": "2026-12-01",
+    "riverstone": "2026-12-01",
+    "quakers-hill": "2026-12-01",
+    "leppington": "2026-12-01",
+    "edmondson-park": "2026-12-01",
+    "austral": "2026-12-01",
+    "oran-park": "2026-12-01",
+    "narellan": "2026-12-01",
+    "camden": "2026-12-01",
+    "gregory-hills": "2026-12-01",
+    "ingleburn": "2026-12-01",
+    "minto": "2026-12-01",
+    "raby": "2026-12-01",
+    "macquarie-fields": "2026-12-01",
+    "pyrmont": "2026-12-01",
+    "glebe": "2026-12-01",
+    "surry-hills": "2026-12-01",
+    "darlinghurst": "2026-12-01",
+    "haymarket": "2026-12-01",
+    "ultimo": "2026-12-01",
+    "chippendale": "2026-12-01",
+    "waterloo": "2026-12-01",
+    "erskineville": "2026-12-01",
+    "st-peters": "2026-12-01",
+    "woolloomooloo": "2026-12-01",
+    "barangaroo": "2026-12-01",
+    "the-rocks": "2026-12-01",
+    "darlington": "2026-12-01"
+  },
   "routes": {
     "parramatta": {
       "airport": {
@@ -1887,6 +1949,1026 @@
         "km": 42.1,
         "offPeakMin": 55,
         "peakMin": 66
+      }
+    },
+    "brookvale": {
+      "airport": {
+        "km": 27.3,
+        "offPeakMin": 41,
+        "peakMin": 58
+      },
+      "cbd": {
+        "km": 17,
+        "offPeakMin": 31,
+        "peakMin": 50
+      },
+      "parramatta": {
+        "km": 42.1,
+        "offPeakMin": 53,
+        "peakMin": 73
+      }
+    },
+    "narrabeen": {
+      "airport": {
+        "km": 39.4,
+        "offPeakMin": 49,
+        "peakMin": 69
+      },
+      "cbd": {
+        "km": 29.8,
+        "offPeakMin": 38,
+        "peakMin": 59
+      },
+      "parramatta": {
+        "km": 49.5,
+        "offPeakMin": 57,
+        "peakMin": 77
+      }
+    },
+    "warriewood": {
+      "airport": {
+        "km": 40.7,
+        "offPeakMin": 52,
+        "peakMin": 73
+      },
+      "cbd": {
+        "km": 31.2,
+        "offPeakMin": 41,
+        "peakMin": 61
+      },
+      "parramatta": {
+        "km": 48.9,
+        "offPeakMin": 54,
+        "peakMin": 76
+      }
+    },
+    "collaroy": {
+      "airport": {
+        "km": 36.4,
+        "offPeakMin": 49,
+        "peakMin": 66
+      },
+      "cbd": {
+        "km": 26.8,
+        "offPeakMin": 38,
+        "peakMin": 57
+      },
+      "parramatta": {
+        "km": 46,
+        "offPeakMin": 59,
+        "peakMin": 79
+      }
+    },
+    "freshwater": {
+      "airport": {
+        "km": 27.2,
+        "offPeakMin": 40,
+        "peakMin": 57
+      },
+      "cbd": {
+        "km": 16.9,
+        "offPeakMin": 30,
+        "peakMin": 48
+      },
+      "parramatta": {
+        "km": 39.1,
+        "offPeakMin": 51,
+        "peakMin": 72
+      }
+    },
+    "curl-curl": {
+      "airport": {
+        "km": 28.9,
+        "offPeakMin": 43,
+        "peakMin": 59
+      },
+      "cbd": {
+        "km": 18.6,
+        "offPeakMin": 33,
+        "peakMin": 50
+      },
+      "parramatta": {
+        "km": 40.8,
+        "offPeakMin": 54,
+        "peakMin": 74
+      }
+    },
+    "balgowlah": {
+      "airport": {
+        "km": 23.6,
+        "offPeakMin": 34,
+        "peakMin": 47
+      },
+      "cbd": {
+        "km": 13.3,
+        "offPeakMin": 24,
+        "peakMin": 41
+      },
+      "parramatta": {
+        "km": 35.5,
+        "offPeakMin": 45,
+        "peakMin": 66
+      }
+    },
+    "seaforth": {
+      "airport": {
+        "km": 24,
+        "offPeakMin": 34,
+        "peakMin": 50
+      },
+      "cbd": {
+        "km": 13.7,
+        "offPeakMin": 24,
+        "peakMin": 41
+      },
+      "parramatta": {
+        "km": 36,
+        "offPeakMin": 45,
+        "peakMin": 66
+      }
+    },
+    "avalon-beach": {
+      "airport": {
+        "km": 49.1,
+        "offPeakMin": 64,
+        "peakMin": 84
+      },
+      "cbd": {
+        "km": 39.5,
+        "offPeakMin": 53,
+        "peakMin": 72
+      },
+      "parramatta": {
+        "km": 54.9,
+        "offPeakMin": 64,
+        "peakMin": 84
+      }
+    },
+    "newport": {
+      "airport": {
+        "km": 45,
+        "offPeakMin": 57,
+        "peakMin": 78
+      },
+      "cbd": {
+        "km": 35.4,
+        "offPeakMin": 47,
+        "peakMin": 66
+      },
+      "parramatta": {
+        "km": 50.8,
+        "offPeakMin": 58,
+        "peakMin": 78
+      }
+    },
+    "palm-beach": {
+      "airport": {
+        "km": 53.6,
+        "offPeakMin": 72,
+        "peakMin": 90
+      },
+      "cbd": {
+        "km": 44.1,
+        "offPeakMin": 61,
+        "peakMin": 79
+      },
+      "parramatta": {
+        "km": 59.4,
+        "offPeakMin": 72,
+        "peakMin": 90
+      }
+    },
+    "belrose": {
+      "airport": {
+        "km": 30.5,
+        "offPeakMin": 41,
+        "peakMin": 60
+      },
+      "cbd": {
+        "km": 21,
+        "offPeakMin": 30,
+        "peakMin": 47
+      },
+      "parramatta": {
+        "km": 40.5,
+        "offPeakMin": 45,
+        "peakMin": 63
+      }
+    },
+    "beacon-hill": {
+      "airport": {
+        "km": 30,
+        "offPeakMin": 38,
+        "peakMin": 56
+      },
+      "cbd": {
+        "km": 20.4,
+        "offPeakMin": 27,
+        "peakMin": 43
+      },
+      "parramatta": {
+        "km": 39.5,
+        "offPeakMin": 47,
+        "peakMin": 66
+      }
+    },
+    "allambie-heights": {
+      "airport": {
+        "km": 30.8,
+        "offPeakMin": 39,
+        "peakMin": 57
+      },
+      "cbd": {
+        "km": 21.2,
+        "offPeakMin": 29,
+        "peakMin": 43
+      },
+      "parramatta": {
+        "km": 40.3,
+        "offPeakMin": 49,
+        "peakMin": 67
+      }
+    },
+    "fairfield": {
+      "airport": {
+        "km": 28.9,
+        "offPeakMin": 35,
+        "peakMin": 45
+      },
+      "cbd": {
+        "km": 30.4,
+        "offPeakMin": 37,
+        "peakMin": 51
+      },
+      "parramatta": {
+        "km": 9.2,
+        "offPeakMin": 20,
+        "peakMin": 24
+      }
+    },
+    "cabramatta": {
+      "airport": {
+        "km": 29.9,
+        "offPeakMin": 30,
+        "peakMin": 45
+      },
+      "cbd": {
+        "km": 41.1,
+        "offPeakMin": 40,
+        "peakMin": 60
+      },
+      "parramatta": {
+        "km": 13.3,
+        "offPeakMin": 26,
+        "peakMin": 30
+      }
+    },
+    "canley-vale": {
+      "airport": {
+        "km": 28.9,
+        "offPeakMin": 33,
+        "peakMin": 44
+      },
+      "cbd": {
+        "km": 31.3,
+        "offPeakMin": 40,
+        "peakMin": 59
+      },
+      "parramatta": {
+        "km": 10.9,
+        "offPeakMin": 21,
+        "peakMin": 25
+      }
+    },
+    "canley-heights": {
+      "airport": {
+        "km": 30.6,
+        "offPeakMin": 31,
+        "peakMin": 45
+      },
+      "cbd": {
+        "km": 34.7,
+        "offPeakMin": 39,
+        "peakMin": 55
+      },
+      "parramatta": {
+        "km": 14.5,
+        "offPeakMin": 24,
+        "peakMin": 30
+      }
+    },
+    "wetherill-park": {
+      "airport": {
+        "km": 39,
+        "offPeakMin": 38,
+        "peakMin": 51
+      },
+      "cbd": {
+        "km": 36.6,
+        "offPeakMin": 39,
+        "peakMin": 54
+      },
+      "parramatta": {
+        "km": 16.3,
+        "offPeakMin": 24,
+        "peakMin": 32
+      }
+    },
+    "smithfield": {
+      "airport": {
+        "km": 33,
+        "offPeakMin": 33,
+        "peakMin": 47
+      },
+      "cbd": {
+        "km": 30.6,
+        "offPeakMin": 33,
+        "peakMin": 47
+      },
+      "parramatta": {
+        "km": 10.4,
+        "offPeakMin": 18,
+        "peakMin": 23
+      }
+    },
+    "bossley-park": {
+      "airport": {
+        "km": 40.6,
+        "offPeakMin": 36,
+        "peakMin": 52
+      },
+      "cbd": {
+        "km": 45.8,
+        "offPeakMin": 41,
+        "peakMin": 66
+      },
+      "parramatta": {
+        "km": 25.6,
+        "offPeakMin": 26,
+        "peakMin": 38
+      }
+    },
+    "bonnyrigg": {
+      "airport": {
+        "km": 30.8,
+        "offPeakMin": 31,
+        "peakMin": 45
+      },
+      "cbd": {
+        "km": 42,
+        "offPeakMin": 40,
+        "peakMin": 62
+      },
+      "parramatta": {
+        "km": 18.4,
+        "offPeakMin": 31,
+        "peakMin": 41
+      }
+    },
+    "warwick-farm": {
+      "airport": {
+        "km": 25.4,
+        "offPeakMin": 27,
+        "peakMin": 39
+      },
+      "cbd": {
+        "km": 36.6,
+        "offPeakMin": 37,
+        "peakMin": 55
+      },
+      "parramatta": {
+        "km": 13.2,
+        "offPeakMin": 26,
+        "peakMin": 33
+      }
+    },
+    "casula": {
+      "airport": {
+        "km": 26,
+        "offPeakMin": 22,
+        "peakMin": 39
+      },
+      "cbd": {
+        "km": 37.2,
+        "offPeakMin": 32,
+        "peakMin": 55
+      },
+      "parramatta": {
+        "km": 38.4,
+        "offPeakMin": 33,
+        "peakMin": 50
+      }
+    },
+    "prestons": {
+      "airport": {
+        "km": 30.3,
+        "offPeakMin": 24,
+        "peakMin": 45
+      },
+      "cbd": {
+        "km": 41.5,
+        "offPeakMin": 34,
+        "peakMin": 61
+      },
+      "parramatta": {
+        "km": 34.7,
+        "offPeakMin": 30,
+        "peakMin": 48
+      }
+    },
+    "moorebank": {
+      "airport": {
+        "km": 22.8,
+        "offPeakMin": 19,
+        "peakMin": 30
+      },
+      "cbd": {
+        "km": 34,
+        "offPeakMin": 29,
+        "peakMin": 46
+      },
+      "parramatta": {
+        "km": 19.6,
+        "offPeakMin": 36,
+        "peakMin": 50
+      }
+    },
+    "glenfield": {
+      "airport": {
+        "km": 29.6,
+        "offPeakMin": 26,
+        "peakMin": 41
+      },
+      "cbd": {
+        "km": 40.8,
+        "offPeakMin": 36,
+        "peakMin": 57
+      },
+      "parramatta": {
+        "km": 40.4,
+        "offPeakMin": 36,
+        "peakMin": 51
+      }
+    },
+    "mount-druitt": {
+      "airport": {
+        "km": 46.4,
+        "offPeakMin": 39,
+        "peakMin": 58
+      },
+      "cbd": {
+        "km": 44,
+        "offPeakMin": 39,
+        "peakMin": 62
+      },
+      "parramatta": {
+        "km": 23.8,
+        "offPeakMin": 24,
+        "peakMin": 37
+      }
+    },
+    "rooty-hill": {
+      "airport": {
+        "km": 44.5,
+        "offPeakMin": 36,
+        "peakMin": 54
+      },
+      "cbd": {
+        "km": 42.1,
+        "offPeakMin": 37,
+        "peakMin": 56
+      },
+      "parramatta": {
+        "km": 21.9,
+        "offPeakMin": 22,
+        "peakMin": 35
+      }
+    },
+    "doonside": {
+      "airport": {
+        "km": 42,
+        "offPeakMin": 39,
+        "peakMin": 58
+      },
+      "cbd": {
+        "km": 39.6,
+        "offPeakMin": 39,
+        "peakMin": 60
+      },
+      "parramatta": {
+        "km": 19.4,
+        "offPeakMin": 24,
+        "peakMin": 38
+      }
+    },
+    "st-marys": {
+      "airport": {
+        "km": 47.9,
+        "offPeakMin": 37,
+        "peakMin": 58
+      },
+      "cbd": {
+        "km": 45.5,
+        "offPeakMin": 38,
+        "peakMin": 61
+      },
+      "parramatta": {
+        "km": 25.3,
+        "offPeakMin": 23,
+        "peakMin": 39
+      }
+    },
+    "minchinbury": {
+      "airport": {
+        "km": 41.6,
+        "offPeakMin": 35,
+        "peakMin": 54
+      },
+      "cbd": {
+        "km": 39.2,
+        "offPeakMin": 35,
+        "peakMin": 56
+      },
+      "parramatta": {
+        "km": 18.9,
+        "offPeakMin": 20,
+        "peakMin": 35
+      }
+    },
+    "marsden-park": {
+      "airport": {
+        "km": 48.9,
+        "offPeakMin": 42,
+        "peakMin": 60
+      },
+      "cbd": {
+        "km": 48.4,
+        "offPeakMin": 42,
+        "peakMin": 63
+      },
+      "parramatta": {
+        "km": 26.3,
+        "offPeakMin": 28,
+        "peakMin": 41
+      }
+    },
+    "riverstone": {
+      "airport": {
+        "km": 54.2,
+        "offPeakMin": 49,
+        "peakMin": 67
+      },
+      "cbd": {
+        "km": 53.6,
+        "offPeakMin": 48,
+        "peakMin": 70
+      },
+      "parramatta": {
+        "km": 31.5,
+        "offPeakMin": 34,
+        "peakMin": 48
+      }
+    },
+    "quakers-hill": {
+      "airport": {
+        "km": 45.5,
+        "offPeakMin": 41,
+        "peakMin": 65
+      },
+      "cbd": {
+        "km": 44.1,
+        "offPeakMin": 36,
+        "peakMin": 62
+      },
+      "parramatta": {
+        "km": 23.8,
+        "offPeakMin": 26,
+        "peakMin": 42
+      }
+    },
+    "leppington": {
+      "airport": {
+        "km": 39.6,
+        "offPeakMin": 36,
+        "peakMin": 58
+      },
+      "cbd": {
+        "km": 50.8,
+        "offPeakMin": 45,
+        "peakMin": 75
+      },
+      "parramatta": {
+        "km": 41.3,
+        "offPeakMin": 39,
+        "peakMin": 59
+      }
+    },
+    "edmondson-park": {
+      "airport": {
+        "km": 30.4,
+        "offPeakMin": 25,
+        "peakMin": 46
+      },
+      "cbd": {
+        "km": 41.6,
+        "offPeakMin": 35,
+        "peakMin": 62
+      },
+      "parramatta": {
+        "km": 35.5,
+        "offPeakMin": 32,
+        "peakMin": 49
+      }
+    },
+    "austral": {
+      "airport": {
+        "km": 37.2,
+        "offPeakMin": 32,
+        "peakMin": 55
+      },
+      "cbd": {
+        "km": 48.4,
+        "offPeakMin": 41,
+        "peakMin": 71
+      },
+      "parramatta": {
+        "km": 34.5,
+        "offPeakMin": 31,
+        "peakMin": 51
+      }
+    },
+    "oran-park": {
+      "airport": {
+        "km": 45.3,
+        "offPeakMin": 42,
+        "peakMin": 64
+      },
+      "cbd": {
+        "km": 56.5,
+        "offPeakMin": 52,
+        "peakMin": 82
+      },
+      "parramatta": {
+        "km": 47.1,
+        "offPeakMin": 46,
+        "peakMin": 61
+      }
+    },
+    "narellan": {
+      "airport": {
+        "km": 49.8,
+        "offPeakMin": 39,
+        "peakMin": 63
+      },
+      "cbd": {
+        "km": 61,
+        "offPeakMin": 49,
+        "peakMin": 79
+      },
+      "parramatta": {
+        "km": 56.6,
+        "offPeakMin": 46,
+        "peakMin": 63
+      }
+    },
+    "camden": {
+      "airport": {
+        "km": 55.9,
+        "offPeakMin": 42,
+        "peakMin": 66
+      },
+      "cbd": {
+        "km": 67.1,
+        "offPeakMin": 52,
+        "peakMin": 81
+      },
+      "parramatta": {
+        "km": 62.8,
+        "offPeakMin": 49,
+        "peakMin": 70
+      }
+    },
+    "gregory-hills": {
+      "airport": {
+        "km": 45.3,
+        "offPeakMin": 37,
+        "peakMin": 61
+      },
+      "cbd": {
+        "km": 56.5,
+        "offPeakMin": 46,
+        "peakMin": 76
+      },
+      "parramatta": {
+        "km": 52.1,
+        "offPeakMin": 43,
+        "peakMin": 65
+      }
+    },
+    "ingleburn": {
+      "airport": {
+        "km": 37.4,
+        "offPeakMin": 31,
+        "peakMin": 51
+      },
+      "cbd": {
+        "km": 48.6,
+        "offPeakMin": 40,
+        "peakMin": 69
+      },
+      "parramatta": {
+        "km": 44.3,
+        "offPeakMin": 37,
+        "peakMin": 58
+      }
+    },
+    "minto": {
+      "airport": {
+        "km": 41.6,
+        "offPeakMin": 32,
+        "peakMin": 55
+      },
+      "cbd": {
+        "km": 52.8,
+        "offPeakMin": 42,
+        "peakMin": 73
+      },
+      "parramatta": {
+        "km": 48.5,
+        "offPeakMin": 38,
+        "peakMin": 61
+      }
+    },
+    "raby": {
+      "airport": {
+        "km": 40.3,
+        "offPeakMin": 30,
+        "peakMin": 55
+      },
+      "cbd": {
+        "km": 51.5,
+        "offPeakMin": 40,
+        "peakMin": 72
+      },
+      "parramatta": {
+        "km": 47.2,
+        "offPeakMin": 36,
+        "peakMin": 60
+      }
+    },
+    "macquarie-fields": {
+      "airport": {
+        "km": 32.8,
+        "offPeakMin": 31,
+        "peakMin": 48
+      },
+      "cbd": {
+        "km": 44,
+        "offPeakMin": 41,
+        "peakMin": 65
+      },
+      "parramatta": {
+        "km": 44.5,
+        "offPeakMin": 38,
+        "peakMin": 58
+      }
+    },
+    "pyrmont": {
+      "airport": {
+        "km": 11.2,
+        "offPeakMin": 14,
+        "peakMin": 16
+      },
+      "cbd": {
+        "km": 1.5,
+        "offPeakMin": 5,
+        "peakMin": 5
+      },
+      "parramatta": {
+        "km": 21.8,
+        "offPeakMin": 23,
+        "peakMin": 29
+      }
+    },
+    "glebe": {
+      "airport": {
+        "km": 11,
+        "offPeakMin": 15,
+        "peakMin": 18
+      },
+      "cbd": {
+        "km": 2.4,
+        "offPeakMin": 9,
+        "peakMin": 9
+      },
+      "parramatta": {
+        "km": 22.8,
+        "offPeakMin": 25,
+        "peakMin": 30
+      }
+    },
+    "surry-hills": {
+      "airport": {
+        "km": 9.9,
+        "offPeakMin": 17,
+        "peakMin": 19
+      },
+      "cbd": {
+        "km": 2,
+        "offPeakMin": 8,
+        "peakMin": 9
+      },
+      "parramatta": {
+        "km": 27.1,
+        "offPeakMin": 32,
+        "peakMin": 39
+      }
+    },
+    "darlinghurst": {
+      "airport": {
+        "km": 11.4,
+        "offPeakMin": 17,
+        "peakMin": 19
+      },
+      "cbd": {
+        "km": 1.8,
+        "offPeakMin": 9,
+        "peakMin": 9
+      },
+      "parramatta": {
+        "km": 26.1,
+        "offPeakMin": 30,
+        "peakMin": 36
+      }
+    },
+    "haymarket": {
+      "airport": {
+        "km": 13.2,
+        "offPeakMin": 20,
+        "peakMin": 22
+      },
+      "cbd": {
+        "km": 1.7,
+        "offPeakMin": 7,
+        "peakMin": 8
+      },
+      "parramatta": {
+        "km": 23.8,
+        "offPeakMin": 29,
+        "peakMin": 35
+      }
+    },
+    "ultimo": {
+      "airport": {
+        "km": 12.3,
+        "offPeakMin": 17,
+        "peakMin": 20
+      },
+      "cbd": {
+        "km": 1.4,
+        "offPeakMin": 6,
+        "peakMin": 7
+      },
+      "parramatta": {
+        "km": 22.8,
+        "offPeakMin": 26,
+        "peakMin": 32
+      }
+    },
+    "chippendale": {
+      "airport": {
+        "km": 6.8,
+        "offPeakMin": 19,
+        "peakMin": 19
+      },
+      "cbd": {
+        "km": 2.3,
+        "offPeakMin": 8,
+        "peakMin": 8
+      },
+      "parramatta": {
+        "km": 23.3,
+        "offPeakMin": 26,
+        "peakMin": 31
+      }
+    },
+    "waterloo": {
+      "airport": {
+        "km": 4.8,
+        "offPeakMin": 12,
+        "peakMin": 13
+      },
+      "cbd": {
+        "km": 5.6,
+        "offPeakMin": 11,
+        "peakMin": 14
+      },
+      "parramatta": {
+        "km": 25.7,
+        "offPeakMin": 30,
+        "peakMin": 35
+      }
+    },
+    "erskineville": {
+      "airport": {
+        "km": 5.6,
+        "offPeakMin": 16,
+        "peakMin": 17
+      },
+      "cbd": {
+        "km": 4.6,
+        "offPeakMin": 15,
+        "peakMin": 16
+      },
+      "parramatta": {
+        "km": 25.6,
+        "offPeakMin": 30,
+        "peakMin": 36
+      }
+    },
+    "st-peters": {
+      "airport": {
+        "km": 3.4,
+        "offPeakMin": 9,
+        "peakMin": 11
+      },
+      "cbd": {
+        "km": 11.4,
+        "offPeakMin": 15,
+        "peakMin": 24
+      },
+      "parramatta": {
+        "km": 24.1,
+        "offPeakMin": 26,
+        "peakMin": 32
+      }
+    },
+    "woolloomooloo": {
+      "airport": {
+        "km": 10.8,
+        "offPeakMin": 14,
+        "peakMin": 15
+      },
+      "cbd": {
+        "km": 1.2,
+        "offPeakMin": 7,
+        "peakMin": 8
+      },
+      "parramatta": {
+        "km": 26.6,
+        "offPeakMin": 30,
+        "peakMin": 35
+      }
+    },
+    "barangaroo": {
+      "airport": {
+        "km": 13.4,
+        "offPeakMin": 19,
+        "peakMin": 21
+      },
+      "cbd": {
+        "km": 1.5,
+        "offPeakMin": 8,
+        "peakMin": 9
+      },
+      "parramatta": {
+        "km": 24,
+        "offPeakMin": 28,
+        "peakMin": 33
+      }
+    },
+    "the-rocks": {
+      "airport": {
+        "km": 13.2,
+        "offPeakMin": 20,
+        "peakMin": 21
+      },
+      "cbd": {
+        "km": 1.5,
+        "offPeakMin": 8,
+        "peakMin": 9
+      },
+      "parramatta": {
+        "km": 24.9,
+        "offPeakMin": 31,
+        "peakMin": 38
+      }
+    },
+    "darlington": {
+      "airport": {
+        "km": 6.6,
+        "offPeakMin": 18,
+        "peakMin": 20
+      },
+      "cbd": {
+        "km": 3.5,
+        "offPeakMin": 12,
+        "peakMin": 12
+      },
+      "parramatta": {
+        "km": 24.5,
+        "offPeakMin": 31,
+        "peakMin": 37
       }
     }
   }

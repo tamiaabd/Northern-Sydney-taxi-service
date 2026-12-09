@@ -1,5 +1,6 @@
 import type { SiteImageName } from "@/content/images";
 import distances from "@/content/seo/location-distances.json";
+import suburbExpansion from "@/content/seo/suburb-expansion.json";
 
 // Copy for the /locations area pages.
 //
@@ -59,6 +60,8 @@ export interface SuburbPage {
   name: string;
   /** Set for single suburbs. */
   postcode?: string;
+  guideGroup?: keyof typeof suburbExpansion;
+  photoKey?: string;
   /**
    * Set instead of `postcode` for multi-suburb areas (Inner West, Northern Beaches, …).
    * One "from central Inner West" figure would mislead, so trip times are measured from
@@ -80,6 +83,30 @@ export interface SuburbPage {
   nearby: string[];
 }
 
+const expansionRegions = {
+  "Northern Beaches": "greater-sydney",
+  "Fairfield and Liverpool": "parramatta-western-sydney",
+  "Blacktown and surrounds": "parramatta-western-sydney",
+  "South-west Sydney": "parramatta-western-sydney",
+  "Sydney CBD and surrounds": "greater-sydney",
+} satisfies Record<keyof typeof suburbExpansion, RegionSlug>;
+
+export const SUBURB_GUIDE_GROUPS = (Object.keys(suburbExpansion) as (keyof typeof suburbExpansion)[]).map((name) => ({
+  name,
+  region: expansionRegions[name],
+  areas: suburbExpansion[name].map((page) => page.name),
+}));
+
+const additionalSuburbs: SuburbPage[] = SUBURB_GUIDE_GROUPS.flatMap(({ name, region }) =>
+  suburbExpansion[name].map((page): SuburbPage => ({
+    ...page,
+    kind: "suburb",
+    region,
+    guideGroup: name,
+    trips: region === "parramatta-western-sydney" ? ["airport", "parramatta", "cbd"] : ["airport", "cbd"],
+  })),
+);
+
 export interface RegionPage {
   kind: "region";
   slug: RegionSlug;
@@ -99,7 +126,7 @@ export type LocationPage = SuburbPage | RegionPage;
 
 export const LOCATIONS_PATH = "/locations";
 
-export const REGIONS: RegionPage[] = [
+const baseRegions: RegionPage[] = [
   {
     kind: "region",
     slug: "parramatta-western-sydney",
@@ -190,6 +217,11 @@ export const REGIONS: RegionPage[] = [
   },
 ];
 
+export const REGIONS = baseRegions.map((region): RegionPage => ({
+  ...region,
+  areas: [...new Set([...region.areas, ...SUBURB_GUIDE_GROUPS.filter((group) => group.region === region.slug).flatMap((group) => group.areas)])],
+}));
+
 export const SUBURBS: SuburbPage[] = [
   {
     kind: "suburb",
@@ -215,7 +247,7 @@ export const SUBURBS: SuburbPage[] = [
     trips: ["airport", "cbd"],
     faqs: [
       { question: "What phone number can I use to book a taxi in Manly?", answer: "Call Northern Silver Taxi Sydney on 1300 046 956 to request a Manly pickup. This is our independent booking service number. Have your meeting point and preferred time ready so dispatch can check the trip." },
-      { question: "How much is a taxi from Sydney Airport to Manly?", answer: "The fare depends on the terminal, destination, vehicle, pickup time and extras. Our confirmation page shows an estimated fare range after submission; road tolls, parking and waiting can be additional. Call before booking if you need to discuss a price first." },
+      { question: "How much is a taxi from Sydney Airport to Manly?", answer: "The fare depends on the terminal, destination, vehicle, pickup time and extras. Dispatch can send the fare after reviewing your request. Road tolls, parking and waiting can be additional. You can call to discuss pricing before booking." },
       { question: "How long does a Manly taxi take to Sydney Airport?", answer: "The measured route from central Manly is {trip:airport}. These weekday figures are a guide, rather than a guaranteed travel time. Allow extra time for road conditions and airport check-in." },
       { question: "Can a maxi taxi collect a group after the Manly ferry?", answer: "Request Maxi for up to seven passengers or an 11 seater for a larger party. Include all passengers, suitcases and any oversized items so dispatch can confirm a suitable vehicle and a legal pickup location." },
     ],
@@ -1099,7 +1131,7 @@ export const SUBURBS: SuburbPage[] = [
     postcode: "2153",
     region: "hills-district",
     metaDescription:
-      "Book a Baulkham Hills taxi for local trips, Norwest, Parramatta or the airport. Send your request online or call, and see a fare estimate on confirmation.",
+      "Book a Baulkham Hills taxi for local trips, Norwest, Parramatta or the airport. Send your request online or call for fare details.",
     heroDescription:
       "Request a taxi from Baulkham Hills homes, the local shops or the Norwest business park, with a fare estimate calculated as you book.",
     intro: [
@@ -1868,7 +1900,7 @@ export const SUBURBS: SuburbPage[] = [
     metaDescription:
       "Randwick taxi bookings for Prince of Wales Hospital, Royal Randwick, UNSW and home addresses. Request online or by phone and see a fare estimate first.",
     heroDescription:
-      "Request a taxi to or from the Randwick hospitals, the racecourse, UNSW or anywhere in Randwick, with the fare estimate shown after you send.",
+      "Request a taxi to or from the Randwick hospitals, the racecourse, UNSW or anywhere in Randwick. Dispatch can send your fare after reviewing the trip.",
     intro: [
       "Randwick packs a lot into a small area: the hospital campus shared by Prince of Wales, Sydney Children's and the Royal Hospital for Women, Royal Randwick Racecourse, and UNSW on the Kensington border. Hospital trips need a clear entrance; race days need patience.",
       "The airport is close by road, which makes Randwick one of the quicker airport trips from the eastern suburbs.",
@@ -3196,7 +3228,7 @@ export const SUBURBS: SuburbPage[] = [
       { slug: "chatswood", name: "Chatswood" },
     ],
     metaDescription:
-      "Lower North Shore taxi bookings from Mosman, Neutral Bay, Crows Nest, Chatswood and nearby suburbs. Measured trip times and a fare estimate on confirmation.",
+      "Lower North Shore taxi bookings from Mosman, Neutral Bay, Crows Nest, Chatswood and nearby suburbs, with fare details from dispatch.",
     heroDescription:
       "Request a taxi from Military Road, Crows Nest, Chatswood, Royal North Shore Hospital or any address on the Lower North Shore.",
     intro: [
@@ -3382,6 +3414,7 @@ export const SUBURBS: SuburbPage[] = [
     ],
     nearby: ["St George", "Bankstown", "Liverpool", "Mascot"],
   },
+  ...additionalSuburbs,
 ];
 
 export const LOCATION_PAGES: LocationPage[] = [...REGIONS, ...SUBURBS];
@@ -3458,9 +3491,15 @@ export function fillTripTokens(page: SuburbPage, text: string): string {
 }
 
 /** Date the trip figures were measured, e.g. "23 September 2026". */
-export const DISTANCES_MEASURED_ON: string = new Intl.DateTimeFormat("en-AU", {
+const measurementDateFormat = new Intl.DateTimeFormat("en-AU", {
   day: "numeric",
   month: "long",
   year: "numeric",
   timeZone: "UTC",
-}).format(new Date(`${distances.measuredOn}T00:00:00Z`));
+});
+
+export function distancesMeasuredOn(slug?: string): string {
+  const dates = (distances as { measuredOnByOrigin?: Record<string, string> }).measuredOnByOrigin;
+  const measuredOn = (slug && dates?.[slug]) || distances.measuredOn;
+  return measurementDateFormat.format(new Date(`${measuredOn}T00:00:00Z`));
+}

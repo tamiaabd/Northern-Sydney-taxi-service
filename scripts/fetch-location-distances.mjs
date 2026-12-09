@@ -3,20 +3,25 @@
 // src/content/seo/location-distances.json for the location pages to render.
 //
 // Run manually when a location is added (the output is committed, so builds never
-// call Google):
-//   node scripts/fetch-location-distances.mjs
+// call Google). Omit --missing to remeasure the full catalogue:
+//   node scripts/fetch-location-distances.mjs --missing
 //
 // Uses NEXT_PUBLIC_GOOGLE_MAPS_API_KEY from the environment or .env.local, and the
 // Geocoding and Distance Matrix APIs. Keep ORIGINS in sync with SUBURBS in
 // src/content/seo/locations.ts — the locations test fails if an entry is missing.
 
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getJson, nextTuesdayAt, readApiKey, suburbCentre } from "./lib/google-maps.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outFile = join(root, "src/content/seo/location-distances.json");
+
+const expansion = JSON.parse(readFileSync(join(root, "src/content/seo/suburb-expansion.json"), "utf8"));
+const expansionOrigins = Object.fromEntries(Object.values(expansion).flat().map(({ slug, name, postcode }) => [
+  slug, `${name.replace(/^St /, "Saint ")} NSW ${postcode}`,
+]));
 
 const ORIGINS = {
   parramatta: "Parramatta NSW 2150",
@@ -132,6 +137,7 @@ const ORIGINS = {
   sutherland: "Sutherland NSW 2232",
   miranda: "Miranda NSW 2228",
   cronulla: "Cronulla NSW 2230",
+  ...expansionOrigins,
 };
 
 // Fixed points, not suburb names: a generic "Sydney Airport" or "Parramatta NSW 2150"
@@ -172,7 +178,13 @@ async function allRows(key, origins, departureTime) {
 }
 
 const key = readApiKey(root);
-const originSlugs = Object.keys(ORIGINS);
+const existing = JSON.parse(readFileSync(outFile, "utf8"));
+const onlyMissing = process.argv.includes("--missing");
+const originSlugs = Object.keys(ORIGINS).filter((slug) => !onlyMissing || !existing.routes[slug]);
+if (originSlugs.length === 0) {
+  console.log("All locations already have measured routes.");
+  process.exit(0);
+}
 const centres = [];
 for (const slug of originSlugs) centres.push(await suburbCentre(key, ORIGINS[slug]));
 
@@ -199,12 +211,17 @@ originSlugs.forEach((slug, row) => {
   result[slug] = { airport: airportT1.km <= airportT2.km ? airportT1 : airportT2, ...rest };
 });
 
+const measuredOn = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney" }).format(new Date());
 const output = {
-  measuredOn: new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney" }).format(new Date()),
+  measuredOn: onlyMissing ? existing.measuredOn : measuredOn,
   method:
     "Google Distance Matrix, driving from each suburb's geocoded centre, Tuesday 11am (off-peak) and 8am (peak) Sydney time. " +
     "Airport = nearer of T1 International and T2 Domestic; CBD = Town Hall station; Parramatta = Parramatta station.",
-  routes: result,
+  ...(onlyMissing && { measuredOnByOrigin: {
+    ...existing.measuredOnByOrigin,
+    ...Object.fromEntries(originSlugs.map((slug) => [slug, measuredOn])),
+  } }),
+  routes: onlyMissing ? { ...existing.routes, ...result } : result,
 };
 
 writeFileSync(outFile, `${JSON.stringify(output, null, 2)}\n`);

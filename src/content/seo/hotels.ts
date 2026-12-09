@@ -1,4 +1,5 @@
 import hotelData from "@/content/seo/hotel-data.json";
+import hotelExpansion from "@/content/seo/hotel-expansion.json";
 import type { SiteImageName } from "@/content/images";
 
 export interface Hotel {
@@ -16,11 +17,12 @@ export interface Hotel {
   arrivalAnswer: string;
   landmarks: string[];
   formerNames?: string[];
+  photoKey?: string;
 }
 
 export const HOTELS_PATH = "/hotels";
 export const HOTELS_RESEARCHED_ON = "2026-11-05";
-export const HOTELS: Hotel[] = hotelData;
+export const HOTELS: Hotel[] = [...hotelData, ...hotelExpansion];
 
 export const HOTEL_AREAS: { slug: string; name: string; image: SiteImageName; locationSlug: string }[] = [
   { slug: "cbd-harbour", name: "Sydney CBD, Circular Quay & The Rocks", image: "nst-home-cta-harbour-night", locationSlug: "sydney-cbd" },
@@ -28,9 +30,12 @@ export const HOTEL_AREAS: { slug: string; name: string; image: SiteImageName; lo
   { slug: "airport", name: "Sydney Airport, Mascot & Wolli Creek", image: "nst-hero-airport-kerbside-dawn", locationSlug: "mascot" },
   { slug: "parramatta", name: "Parramatta & Rosehill", image: "nst-corporate-hero-forecourt", locationSlug: "parramatta" },
   { slug: "olympic-park", name: "Sydney Olympic Park", image: "nst-corporate-hero-forecourt", locationSlug: "parramatta-western-sydney" },
-  { slug: "north-shore", name: "North Sydney", image: "nst-home-cta-harbour-night", locationSlug: "north-sydney" },
-  { slug: "beaches-east", name: "Manly, Coogee & Double Bay", image: "nst-local-hero-suburban-street", locationSlug: "eastern-suburbs" },
+  { slug: "north-shore", name: "North Sydney, Chatswood & North Ryde", image: "nst-home-cta-harbour-night", locationSlug: "north-sydney" },
+  { slug: "beaches-east", name: "Bondi, Coogee & Double Bay", image: "nst-local-hero-suburban-street", locationSlug: "eastern-suburbs" },
   { slug: "central-inner-city", name: "Central, Surry Hills & Potts Point", image: "nst-corporate-hero-forecourt", locationSlug: "sydney-cbd" },
+  { slug: "northern-beaches", name: "Manly & Brookvale", image: "nst-local-hero-suburban-street", locationSlug: "northern-beaches" },
+  { slug: "hills", name: "The Hills District", image: "nst-local-hero-suburban-street", locationSlug: "rouse-hill" },
+  { slug: "bayside", name: "Brighton-Le-Sands & Botany Bay", image: "nst-hero-airport-kerbside-dawn", locationSlug: "st-george" },
 ];
 
 export function hotelPath(slug: string): string {
@@ -80,5 +85,9 @@ export function hotelFaqs(hotel: Hotel) {
 
 /** Nearby alternatives link to distinct properties, including same-brand hotels. */
 export function relatedHotels(hotel: Hotel): Hotel[] {
-  return HOTELS.filter((candidate) => candidate.slug !== hotel.slug && candidate.area === hotel.area).slice(0, 4);
+  // Take the next hotels after this one in the area, wrapping round, so every hotel is linked
+  // from its neighbours. Always taking the first four left later hotels with no links to them.
+  const area = HOTELS.filter((candidate) => candidate.area === hotel.area);
+  const start = area.findIndex((candidate) => candidate.slug === hotel.slug);
+  return Array.from({ length: Math.min(4, area.length - 1) }, (_, index) => area[(start + 1 + index) % area.length]);
 }

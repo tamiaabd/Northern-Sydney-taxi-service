@@ -17,7 +17,7 @@ import { RideTracking, useTrackingBookingId } from "./ride-tracking";
 const nextSteps = [
   {
     title: "Dispatch reviews your request",
-    body: "We check the pickup time, the route and the vehicle you asked for, then arrange a licensed driver.",
+    body: "Dispatch checks your trip details and can send your fare by SMS or email.",
   },
   {
     title: "Your booking is confirmed",

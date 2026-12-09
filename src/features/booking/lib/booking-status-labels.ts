@@ -6,19 +6,6 @@ import type {
   BookingStatus,
 } from "@/features/booking/types/booking";
 
-export function formatFareCents(cents: number) {
-  return (cents / 100).toFixed(2);
-}
-
-export function formatStoredEstimate(booking: BookingCheckoutResult) {
-  const lower = booking.estimateLowerCents ?? booking.fareBreakdown?.estimateLowerCents;
-  const upper = booking.estimateUpperCents ?? booking.fareBreakdown?.estimateUpperCents;
-  if (typeof lower !== "number" || typeof upper !== "number") {
-    return `Fare recorded at $${booking.fare.toFixed(2)} ${booking.currency}`;
-  }
-  return `Est. $${(lower / 100).toFixed(0)}–$${(upper / 100).toFixed(0)}`;
-}
-
 export const statusLabels: Record<BookingStatus, string> = {
   payment_pending: "Payment pending",
   pending: "Pending",

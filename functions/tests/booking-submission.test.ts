@@ -85,6 +85,7 @@ describe("booking attempt recovery and concurrency", () => {
     vi.stubEnv("GOOGLE_MAPS_SERVER_API_KEY", "test-maps-key");
     vi.stubEnv("RESEND_API_KEY", "test-email-key");
     vi.stubEnv("RESEND_API_KEY_AIRPORT_TAXI", "test-airport-email-key");
+    vi.stubEnv("RESEND_API_KEY_VELORA", "test-velora-email-key");
     vi.stubEnv("RESEND_FROM_EMAIL", "Bookings <bookings@example.test>");
     harness.documents.clear();
     harness.tail = Promise.resolve();
@@ -124,10 +125,10 @@ describe("booking attempt recovery and concurrency", () => {
     expect(await createBookingCheckout.run(request(payload))).toEqual(result);
   });
 
-  it("puts Airport Taxi enquiries in the shared inbox with server-owned state", async () => {
-    const data = { websiteId: "airport_taxi", name: "Jane", email: "jane@example.test", phone: "", subject: "Airport pickup", body: "Please confirm the pickup point.", sourcePage: "/contact-us", read: true, resolved: true };
+  it.each(["airport_taxi", "velora"])("puts %s enquiries in the shared inbox with server-owned state", async (websiteId) => {
+    const data = { websiteId, name: "Jane", email: "jane@example.test", phone: "", subject: "Airport pickup", body: "Please confirm the pickup point.", sourcePage: "/contact-us", read: true, resolved: true };
     const result = await submitContactMessage.run({ data, rawRequest: { ip: "192.0.2.1" } } as Parameters<typeof submitContactMessage.run>[0]);
-    expect(harness.documents.get(`messages/${result.messageId}`)).toMatchObject({ websiteId: "airport_taxi", read: false, resolved: false, subject: "Airport pickup" });
+    expect(harness.documents.get(`messages/${result.messageId}`)).toMatchObject({ websiteId, read: false, resolved: false, subject: "Airport pickup" });
   });
 
   it("creates once under concurrent retries and sends creation notifications once", async () => {

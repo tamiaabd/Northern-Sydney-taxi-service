@@ -34,6 +34,7 @@ export default function ServicesPage() {
         />
       }
       trail={[{ label: "Home", href: "/" }, { label: "Services" }]}
+      path="/services"
       cta={
         <CtaBand
           title="Not sure which service you need?"
@@ -45,7 +46,7 @@ export default function ServicesPage() {
         <SectionHeading
           eyebrow="What we cover"
           title="Sydney taxi services we take booking requests for"
-          description="Every service below runs through the same booking flow: enter the trip, see a fare estimate, then submit the request or call us."
+          description="Use the same booking form for every service below. Send your trip details so dispatch can review your request, or call us directly."
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {serviceCards.map((card) => (
@@ -81,7 +82,7 @@ export default function ServicesPage() {
 
       <BookingWidgetSection
         heading="Send a booking request"
-        description="Enter your pickup and destination to see a fare estimate, then submit the request or call us."
+        description="Send your pickup and destination so dispatch can review your trip, or call us for fare details."
       />
     </LandingLayout>
   );

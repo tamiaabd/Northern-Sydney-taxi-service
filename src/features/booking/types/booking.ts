@@ -1,3 +1,4 @@
+import type { VeloraFareBreakdown } from "../../../../functions/src/velora-pricing";
 import type { WebsiteId } from "@/features/websites/websites";
 
 export type BookingType = "now" | "later";
@@ -268,6 +269,7 @@ export interface BookingRecord
   routeDurationText: string | null;
   pricingVersion: PricingVersion;
   fareBreakdown?: FareBreakdown;
+  veloraFareBreakdown?: VeloraFareBreakdown;
   stripeCheckoutSessionId?: string | null;
   stripePaymentIntentId?: string | null;
   amountCents?: number;

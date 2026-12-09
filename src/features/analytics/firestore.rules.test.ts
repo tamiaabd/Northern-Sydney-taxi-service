@@ -75,6 +75,15 @@ describe.skipIf(!emulatorAvailable)("analytics Firestore rules", () => {
     );
   });
 
+  it("keeps Velora fare settings and submissions private", async () => {
+    const publicDb = environment.unauthenticatedContext().firestore();
+    const adminDb = environment.authenticatedContext("legacy-admin").firestore();
+    await assertFails(getDoc(doc(publicDb, "privateFareSettings", "fare_velora")));
+    await assertFails(getDoc(doc(publicDb, "veloraBookingAttempts", "request-one")));
+    await assertSucceeds(getDoc(doc(adminDb, "privateFareSettings", "fare_velora")));
+    await assertFails(setDoc(doc(adminDb, "privateFareSettings", "fare_velora"), { fareMultiplier: 1.2 }));
+  });
+
   it("preserves existing admin booking access", async () => {
     const firestore = environment.authenticatedContext("legacy-admin").firestore();
     const snapshot = await assertSucceeds(getDoc(doc(firestore, "bookings", "booking-one")));

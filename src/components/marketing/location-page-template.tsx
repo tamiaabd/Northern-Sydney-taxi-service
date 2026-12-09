@@ -8,11 +8,14 @@ import { JsonLd, breadcrumbJsonLd, taxiServiceJsonLd } from "@/components/market
 import { LandingCtaRow } from "@/components/marketing/landing-cta-row";
 import { LandingLayout } from "@/components/marketing/landing-layout";
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { DESTINATION_GUIDES, DESTINATIONS_PATH, destinationPath } from "@/content/seo/destinations";
+import { getGuidePhoto } from "@/content/seo/guide-photos";
 import {
-  DISTANCES_MEASURED_ON,
   LOCATIONS_PATH,
   REGIONS,
+  SUBURB_GUIDE_GROUPS,
   TRIP_DESTINATION_LABELS,
+  distancesMeasuredOn,
   fillTripTokens,
   findSuburbByName,
   getRegion,
@@ -85,16 +88,32 @@ function ServiceLinks() {
   );
 }
 
+function NearbyDestinationLinks({ areaSlug }: { areaSlug: string }) {
+  const guides = DESTINATION_GUIDES.filter((guide) => guide.relatedArea?.slug === areaSlug);
+  if (!guides.length) return null;
+
+  return (
+    <section>
+      <SectionHeading title="Taxi pickup guides" />
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {guides.map((guide) => (
+          <LinkCard key={guide.slug} href={destinationPath(guide.slug)} label={guide.heading} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // ------------------------------------------------------------------- trip times
 
 const tableWrapClass = "mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white";
 const headClass = "bg-slate-50 text-xs uppercase tracking-wide text-slate-500";
 const cellClass = "px-3 py-3 sm:px-4";
 
-function MeasuredNote({ from }: { from: string }) {
+function MeasuredNote({ from, slug }: { from: string; slug?: string }) {
   return (
     <p className="mt-3 text-xs text-slate-500">
-      {`Road distance from ${from} to the nearer of Sydney Airport's T1 and T2 terminals, Town Hall station in the CBD, and Parramatta station. Measured with Google Maps on ${DISTANCES_MEASURED_ON}.`}
+      {`Road distances from ${from}. Sydney Airport uses the nearer of T1 and T2, the CBD uses Town Hall station, and Parramatta uses Parramatta station. Travel times estimated with Google Maps on ${distancesMeasuredOn(slug)}.`}
     </p>
   );
 }
@@ -135,7 +154,7 @@ function SuburbTripTimes({ page }: { page: SuburbPage }) {
           </tbody>
         </table>
       </div>
-      <MeasuredNote from={`central ${page.name}`} />
+      <MeasuredNote from={`central ${page.name}`} slug={page.slug} />
     </section>
   );
 }
@@ -200,10 +219,17 @@ export function SuburbPageTemplate({ page }: { page: SuburbPage }) {
   const firstTripLabel = page.centres
     ? `About ${Math.round(firstTrip.km)} km from ${origins[0].name} to ${firstDestination}`
     : `About ${Math.round(firstTrip.km)} km to ${firstDestination}`;
+  const localGroups = SUBURB_GUIDE_GROUPS.filter(({ name }) =>
+    (page.slug === "northern-beaches" && name === "Northern Beaches") ||
+    (page.slug === "sydney-cbd" && name === "Sydney CBD and surrounds"),
+  );
+  const localParent = page.guideGroup === "Northern Beaches" ? { label: "Northern Beaches", href: locationPath("northern-beaches") }
+    : page.guideGroup === "Sydney CBD and surrounds" ? { label: "Sydney CBD", href: locationPath("sydney-cbd") }
+    : { label: region.name, href: locationPath(region.slug) };
   const trail: Crumb[] = [
     { label: "Home", href: "/" },
     { label: "Areas we cover", href: LOCATIONS_PATH },
-    { label: region.name, href: locationPath(region.slug) },
+    localParent,
     { label: page.name },
   ];
 
@@ -212,12 +238,13 @@ export function SuburbPageTemplate({ page }: { page: SuburbPage }) {
       hero={
         <ImageHero
           image={region.heroImage}
+          photo={page.guideGroup ? getGuidePhoto(page.photoKey ?? page.slug) : undefined}
           eyebrow={page.postcode ? `${page.name} NSW ${page.postcode}` : `${page.name}, Sydney`}
           title={`Book Your ${page.name} Taxi`}
           description={page.heroDescription}
           points={[
             firstTripLabel,
-            "Fare estimate on confirmation",
+            "Fare details from dispatch",
             "Book online or by phone",
           ]}
           actions={<LandingCtaRow tone="onDark" />}
@@ -256,6 +283,13 @@ export function SuburbPageTemplate({ page }: { page: SuburbPage }) {
         </section>
       )}
 
+      {localGroups.map((group) => (
+        <section key={group.name}>
+          <SectionHeading title={`${group.name} suburb guides`} />
+          <AreaList names={group.areas} />
+        </section>
+      ))}
+
       {page.centres ? <CentreTripTimes page={page} /> : <SuburbTripTimes page={page} />}
 
       <section>
@@ -284,9 +318,11 @@ export function SuburbPageTemplate({ page }: { page: SuburbPage }) {
         )}
       </section>
 
+      <NearbyDestinationLinks areaSlug={page.slug} />
+
       <BookingWidgetSection
         heading={`Send your ${page.name} booking request`}
-        description="Enter your exact pickup address, destination and time, then send the request. Your confirmation page shows the estimated fare range."
+        description="Enter your exact pickup address, destination and time so dispatch can review your request and send your fare."
       />
 
       <section>
@@ -311,7 +347,7 @@ export function SuburbPageTemplate({ page }: { page: SuburbPage }) {
         />
         <AreaList names={page.nearby} />
         <div className="mt-6 max-w-sm">
-          <LinkCard href={locationPath(region.slug)} label={`All ${region.name} areas`} />
+          <LinkCard href={localParent.href} label={page.guideGroup ? `Explore ${localParent.label} taxi guides` : `All ${region.name} areas`} />
         </div>
       </section>
 
@@ -342,7 +378,7 @@ export function RegionPageTemplate({ page }: { page: RegionPage }) {
           description={page.heroDescription}
           points={[
             `${page.areas.length} areas covered`,
-            "Fare estimate on confirmation",
+            "Fare details from dispatch",
             "Book online or by phone",
           ]}
           actions={<LandingCtaRow tone="onDark" />}
@@ -352,7 +388,7 @@ export function RegionPageTemplate({ page }: { page: RegionPage }) {
       cta={
         <CtaBand
           title={`Booking a taxi in ${page.inSentence}?`}
-          description="Enter your trip online to see the fare estimate, or call us and we'll take the booking over the phone."
+          description="Send your trip details online for dispatch to review, or call us and we'll take the booking over the phone."
         />
       }
     >
@@ -404,9 +440,11 @@ export function RegionPageTemplate({ page }: { page: RegionPage }) {
         <AreaList names={page.areas} />
       </section>
 
+      <NearbyDestinationLinks areaSlug={page.slug} />
+
       <BookingWidgetSection
         heading="Send a booking request"
-        description="Enter your pickup and destination, then submit the request or call us. The estimated fare range appears on confirmation."
+        description="Enter your pickup and destination, then send your request or call us for fare details."
       />
 
       <section>
@@ -437,7 +475,7 @@ export function LocationsOverviewTemplate() {
           title="Sydney Taxi Service Areas"
           description="We take taxi booking requests across the Sydney metropolitan area — Parramatta and the west, the Hills District, the Eastern Suburbs, the CBD and beyond."
           points={[
-            "Fare estimate on confirmation",
+            "Fare details from dispatch",
             "Book online or by phone",
             "Licensed driver arranged for the trip",
           ]}
@@ -475,7 +513,7 @@ export function LocationsOverviewTemplate() {
       {REGIONS.map((region) => (
         <section key={region.slug}>
           <SectionHeading eyebrow="Coverage" title={region.name} as="h3" />
-          <AreaList names={region.areas} />
+          <CoverageAreas region={region} />
         </section>
       ))}
 
@@ -486,10 +524,33 @@ export function LocationsOverviewTemplate() {
         </div>
       </section>
 
+      <section>
+        <SectionHeading title="Visiting a Sydney destination?" />
+        <div className="mt-6 max-w-md">
+          <LinkCard href={DESTINATIONS_PATH} label="Browse Sydney destination taxi pickup guides" />
+        </div>
+      </section>
+
       <BookingWidgetSection
         heading="Send a booking request"
-        description="Enter your pickup and destination, then submit the request or call us. The estimated fare range appears on confirmation."
+        description="Enter your pickup and destination, then send your request or call us for fare details."
       />
     </LandingLayout>
+  );
+}
+
+function CoverageAreas({ region }: { region: RegionPage }) {
+  const groups = SUBURB_GUIDE_GROUPS.filter((group) => group.region === region.slug);
+  const groupedNames = new Set(groups.flatMap(({ areas }) => areas));
+  return (
+    <>
+      <AreaList names={region.areas.filter((name) => !groupedNames.has(name))} />
+      {groups.map(({ name, areas }) => (
+        <div key={name} className="mt-7">
+          <h4 className="text-base font-semibold text-navy">{name}</h4>
+          <AreaList names={areas} />
+        </div>
+      ))}
+    </>
   );
 }

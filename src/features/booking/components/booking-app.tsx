@@ -56,13 +56,12 @@ export function BookingApp({ children }: { children?: React.ReactNode }) {
               id="fare-estimates"
               image="nst-fare-estimate-detail"
               eyebrow="Fare estimates"
-              title="An estimated fare for every booking request"
+              title="How we work out your fare"
               body={[
-                "Once you send your request, the confirmation page shows an estimated fare range worked out from the route distance, the vehicle and the options you picked.",
+                "Dispatch can send your fare by SMS or email after reviewing the route, vehicle and options you picked.",
                 "The estimate covers the route fare, the applicable minimum fare, the airport pickup toll where it applies, and eligible extras. Road tolls, airport parking access, waiting time and cleaning fees sit outside the estimate and may be charged by the driver or operator.",
               ]}
               bullets={[
-                "Fare shown as a range, not a single number, because routes and conditions vary",
                 "Choose a pre-calculated fare estimate or a metered fare estimate",
                 "Night pricing applies inside the evening window set for the service",
               ]}

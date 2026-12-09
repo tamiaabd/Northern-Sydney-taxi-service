@@ -1,0 +1,270 @@
+[
+  {
+    "slug": "bridgeclimb-sydney",
+    "name": "BridgeClimb Sydney",
+    "locality": "The Rocks",
+    "category": "attractions",
+    "sourceUrl": "https://www.bridgeclimb.com/plan-your-visit/getting-here",
+    "locationSlug": "the-rocks",
+    "meetingPoint": "3 Cumberland Street, The Rocks",
+    "pickup": "Ask for BridgeClimb Base at 3 Cumberland Street. The operator places the base on the western side of Cumberland Street before the road goes beneath the bridge. Use the street-level entrance and allow time for the check-in on your ticket.",
+    "returnAdvice": "On the return, allow time to finish the session and retrieve anything stored at the base. If you are walking towards Argyle Street or Circular Quay first, give the driver that new pickup instead.",
+    "relatedGuides": [
+      "sydney-harbour-bridge-pylon-lookout",
+      "sydney-harbour-bridge"
+    ]
+  },
+  {
+    "slug": "sydney-harbour-bridge-pylon-lookout",
+    "name": "Sydney Harbour BridgeMuseum",
+    "locality": "The Rocks",
+    "category": "attractions",
+    "sourceUrl": "https://www.bridgemuseum.com.au/plan-your-visit/faqs",
+    "locationSlug": "the-rocks",
+    "meetingPoint": "Bridge Stairs and lift, Cumberland Street, The Rocks",
+    "pickup": "The former Pylon Lookout and Museum is now the BridgeMuseum in the south-east pylon. Ask for a street-side drop-off near the Cumberland Street stairs or lift, then use the bridge pedestrian walkway. The museum entrance is above street level.",
+    "returnAdvice": "After visiting the lookout, walk back to an agreed street pickup. If you continue over the bridge to Milsons Point, book from the north side and name the road or station exit where you will wait.",
+    "relatedGuides": [
+      "bridgeclimb-sydney",
+      "sydney-harbour-bridge"
+    ]
+  },
+  {
+    "slug": "australian-national-maritime-museum",
+    "name": "Australian National Maritime Museum",
+    "locality": "Pyrmont",
+    "category": "attractions",
+    "sourceUrl": "https://www.sea.museum/en/visit",
+    "locationSlug": "pyrmont",
+    "meetingPoint": "2 Murray Street, Darling Harbour",
+    "pickup": "Use the museum's Murray Street address. If your visit includes vessels at the wharf, allow enough time to return to an agreed street entrance before pickup.",
+    "returnAdvice": "For a taxi to a show or conference after the museum, name the actual venue. The museum, Sydney Lyric and ICC Sydney use distinct street approaches.",
+    "relatedGuides": [
+      "darling-harbour",
+      "sydney-lyric-theatre",
+      "icc-sydney"
+    ]
+  },
+  {
+    "slug": "hyde-park-barracks",
+    "name": "Hyde Park Barracks",
+    "locality": "Sydney CBD",
+    "category": "attractions",
+    "sourceUrl": "https://mhnsw.au/visit-us/hyde-park-barracks/plan-your-visit/",
+    "locationSlug": "sydney-cbd",
+    "meetingPoint": "Queens Square, Macquarie Street, Sydney",
+    "pickup": "Use Queens Square and the barracks museum as landmarks. The operator lists entrances on Macquarie Street and Prince Albert Road. Choose a lawful roadside meeting point near the entrance you will use.",
+    "returnAdvice": "If your party walks south through Hyde Park after visiting, set the return from the street at your final park exit. For step-free access, check the museum's entry guidance before booking.",
+    "relatedGuides": [
+      "hyde-park",
+      "anzac-memorial",
+      "museum-of-sydney"
+    ]
+  },
+  {
+    "slug": "sydney-observatory",
+    "name": "Sydney Observatory",
+    "locality": "Millers Point",
+    "category": "attractions",
+    "sourceUrl": "https://powerhouse.com.au/program/sydney-observatory-tours",
+    "locationSlug": "the-rocks",
+    "meetingPoint": "1003 Upper Fort Street, Millers Point",
+    "pickup": "Use the Sydney Observatory tour address on Upper Fort Street. Check the meeting instructions on your ticket and choose a legal street stop you can reach with the group.",
+    "returnAdvice": "After an evening tour, agree on a road-level meeting point before leaving the site. Use the Sydney Observatory address for the tour or the actual park exit for a walk around Observatory Hill.",
+    "relatedGuides": [
+      "observatory-hill",
+      "bridgeclimb-sydney"
+    ]
+  },
+  {
+    "slug": "wendy-whiteleys-secret-garden",
+    "name": "Wendy Whiteley’s Secret Garden",
+    "locality": "Lavender Bay",
+    "category": "attractions",
+    "sourceUrl": "https://www.wendyssecretgarden.org.au/frequently-asked-questions/",
+    "locationSlug": "north-sydney",
+    "meetingPoint": "Clark Park or Harbourview Crescent, off Lavender Street",
+    "pickup": "For the upper approach, use Clark Park or Harbourview Crescent off Lavender Street. Tell dispatch which entrance you are using. Narrow paths within the garden lead uphill or downhill depending on the exit.",
+    "returnAdvice": "If you need fewer stairs, check the garden's access advice before choosing your pickup. If you leave via the boardwalk towards Luna Park, allow time to reach an agreed road pickup on that side.",
+    "relatedGuides": [
+      "luna-park-sydney"
+    ]
+  },
+  {
+    "slug": "barangaroo-reserve",
+    "name": "Barangaroo Reserve",
+    "locality": "Barangaroo",
+    "category": "attractions",
+    "sourceUrl": "https://www.barangaroo.com/getting-here/related-pages/getting-to-barangaroo-reserve",
+    "locationSlug": "barangaroo",
+    "meetingPoint": "Towns Place or Hickson Road near Nawi Cove",
+    "pickup": "Choose Towns Place or the Hickson Road entrance near Nawi Cove based on the gate or approach you will use. Confirm legal street access on the day if a waterfront event is using the reserve.",
+    "returnAdvice": "If your walk continues to the Barangaroo South restaurants, move the collection to an agreed street outside the restaurant. The reserve and dining precinct are separate road pickups.",
+    "relatedGuides": [
+      "barangaroo",
+      "the-rocks"
+    ]
+  },
+  {
+    "slug": "fort-denison",
+    "name": "Fort Denison – Muddawahnyuh",
+    "locality": "Sydney Harbour",
+    "category": "attractions",
+    "sourceUrl": "https://www.nationalparks.nsw.gov.au/conservation-and-heritage/~/link.aspx?_id=606B7543601C46B68A19AB183111DC95&_z=z",
+    "locationSlug": "sydney-cbd",
+    "meetingPoint": "Mainland wharf specified by your boat operator",
+    "pickup": "NSW National Parks says Fort Denison is closed to visitors throughout 2026 for conservation works. For an authorised boat trip in the future, use the mainland departure wharf on your itinerary as the taxi address. The island has no road access.",
+    "returnAdvice": "Check the park notice and the boat operator's instructions before arranging a mainland ride. For a return from a harbour tour, include your arrival wharf, expected docking time and the road meeting point.",
+    "relatedGuides": [
+      "circular-quay"
+    ]
+  },
+  {
+    "slug": "bradleys-head",
+    "name": "Bradleys Head – Booraghee",
+    "locality": "Mosman",
+    "category": "attractions",
+    "sourceUrl": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/bradleys-head-booraghee-amphitheatre/visitor-info",
+    "locationSlug": "lower-north-shore",
+    "meetingPoint": "Bradleys Head Road, Mosman",
+    "pickup": "Ask for the amphitheatre or the exact car park on Bradleys Head Road. NSW National Parks applies a vehicle length limit on this road and access may vary for major events.",
+    "returnAdvice": "If the planned walk ends by Taronga Zoo or Athol Hall, use that destination's available road access for the return. Confirm the car park and whether a suitable vehicle can reach it before setting off.",
+    "relatedGuides": [
+      "taronga-zoo",
+      "balmoral-beach"
+    ]
+  },
+  {
+    "slug": "nielsen-park",
+    "name": "Nielsen Park",
+    "locality": "Vaucluse",
+    "category": "attractions",
+    "sourceUrl": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park/visitor-info",
+    "locationSlug": "vaucluse",
+    "meetingPoint": "Greycliffe Avenue or the site address on your plans",
+    "pickup": "Use Greycliffe Avenue for the main park and foreshore access. If your visit is to Greycliffe House or a reserved venue, follow the specific directions given by the organiser.",
+    "returnAdvice": "For the Hermitage Foreshore walk, book from the street you expect to finish at. If you plan to leave from Shark Beach, arrange a meeting at the street access away from the sand.",
+    "relatedGuides": [
+      "shark-beach",
+      "watsons-bay"
+    ]
+  },
+  {
+    "slug": "shark-beach",
+    "name": "Shark Beach",
+    "locality": "Vaucluse",
+    "category": "beaches",
+    "sourceUrl": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park/visitor-info",
+    "locationSlug": "vaucluse",
+    "meetingPoint": "Greycliffe Avenue, Nielsen Park, Vaucluse",
+    "pickup": "Use the Vaucluse beach within Nielsen Park and arrange the meeting on Greycliffe Avenue. Tell dispatch if your group needs the street access with the shortest walk from the promenade.",
+    "returnAdvice": "Leave time to pack swim gear and walk to the street. If you were looking for a beach on the other side of the harbour, give its full suburb and street name when you book.",
+    "relatedGuides": [
+      "nielsen-park",
+      "watsons-bay"
+    ]
+  },
+  {
+    "slug": "museum-of-sydney",
+    "name": "Museum of Sydney",
+    "locality": "Sydney CBD",
+    "category": "attractions",
+    "sourceUrl": "https://mhnsw.au/visit-us/museum-of-sydney/plan-your-visit/",
+    "locationSlug": "sydney-cbd",
+    "meetingPoint": "Corner of Bridge and Phillip streets, Sydney",
+    "pickup": "Use the Museum of Sydney on the corner of Bridge and Phillip streets and meet at an agreed legal street location. The public entrance is by First Government House Place.",
+    "returnAdvice": "If you are combining the museum with Circular Quay, choose the street where you will actually wait after walking down. Use William Street only for the separate Australian Museum visit.",
+    "relatedGuides": [
+      "australian-museum",
+      "hyde-park-barracks",
+      "circular-quay"
+    ]
+  },
+  {
+    "slug": "state-library-of-new-south-wales",
+    "name": "State Library of New South Wales",
+    "locality": "Sydney CBD",
+    "category": "attractions",
+    "sourceUrl": "https://www.sl.nsw.gov.au/visit-us/getting-library",
+    "locationSlug": "sydney-cbd",
+    "meetingPoint": "Upper Hunter Street, near the Macquarie Street entrance",
+    "pickup": "For taxis, the library identifies a pickup and drop-off point at the top of Hunter Street, a short walk from its Macquarie Street entrance. Name the building or reading-room wing if you need help identifying where to go.",
+    "returnAdvice": "Check the library's accessibility directions if a passenger needs to limit the walk. If you leave via an exhibition entrance, allow time to reach the agreed Hunter Street meeting point.",
+    "relatedGuides": [
+      "museum-of-sydney",
+      "hyde-park-barracks"
+    ]
+  },
+  {
+    "slug": "anzac-memorial",
+    "name": "Anzac Memorial",
+    "locality": "Sydney CBD",
+    "category": "attractions",
+    "sourceUrl": "https://www.anzacmemorial.nsw.gov.au/plan-your-visit/getting-memorial",
+    "locationSlug": "sydney-cbd",
+    "meetingPoint": "Hyde Park South, near Liverpool Street",
+    "pickup": "The memorial is within Hyde Park South. Arrange a passenger stop outside the park on a nearby public street and use the memorial's access map to choose the approach that works for your party.",
+    "returnAdvice": "On a service or commemoration day, check access notices and meet beyond any cordons. If you are walking through Hyde Park after the visit, update the pickup to the side where you exit.",
+    "relatedGuides": [
+      "hyde-park",
+      "hyde-park-barracks"
+    ]
+  },
+  {
+    "slug": "government-house-sydney",
+    "name": "Government House Sydney",
+    "locality": "Sydney CBD",
+    "category": "attractions",
+    "sourceUrl": "https://www.governor.nsw.gov.au/government-house/visit-us",
+    "locationSlug": "sydney-cbd",
+    "meetingPoint": "Macquarie Street beside the Royal Botanic Garden",
+    "pickup": "Use the Government House Sydney visitor directions for the entry gate off Macquarie Street. Arrange a permitted passenger stop on the surrounding street and allow time for the walk to the house.",
+    "returnAdvice": "Check tour access before the trip. If your event is instead at Old Government House inside Parramatta Park, choose Parramatta explicitly in the booking address.",
+    "relatedGuides": [
+      "royal-botanic-garden-sydney",
+      "old-government-house"
+    ]
+  },
+  {
+    "slug": "parramatta-park",
+    "name": "Parramatta Park",
+    "locality": "Parramatta",
+    "category": "attractions",
+    "sourceUrl": "https://www.greatersydneyparklands.nsw.gov.au/parramatta-park/getting-parramatta-park",
+    "locationSlug": "parramatta",
+    "meetingPoint": "Park entrance or event gate shown on your plans",
+    "pickup": "Start with the facility or event location. The Macquarie Street Gatehouse is near Pitt Street. Other parts of the park are served by different pedestrian or road gates.",
+    "returnAdvice": "Check operating hours and any event access restrictions. If your exact gate is closed when you leave, arrange a legal street-side meeting point outside the park.",
+    "relatedGuides": [
+      "old-government-house",
+      "commbank-stadium"
+    ]
+  },
+  {
+    "slug": "old-government-house",
+    "name": "Old Government House",
+    "locality": "Parramatta",
+    "category": "attractions",
+    "sourceUrl": "https://www.nationaltrust.org.au/places/old-government-house/",
+    "locationSlug": "parramatta",
+    "meetingPoint": "Parramatta Park via Pitt and Macquarie streets",
+    "pickup": "Use Old Government House in Parramatta Park. The National Trust directs visitors through the park entrance near Pitt and Macquarie streets. Check whether vehicles can reach the interior on your visit date.",
+    "returnAdvice": "Agree on the house's approved drop-off or an outside gate before setting out. If the itinerary mentions the Governor's current residence on Macquarie Street, confirm whether it means the different venue in Sydney CBD.",
+    "relatedGuides": [
+      "parramatta-park",
+      "government-house-sydney"
+    ]
+  },
+  {
+    "slug": "royal-national-park",
+    "name": "Royal National Park",
+    "locality": "Southern Sydney",
+    "category": "day-trips",
+    "sourceUrl": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+    "locationSlug": "sutherland-shire",
+    "meetingPoint": "Audley, Wattamolla, Bundeena or the exact road-accessible site",
+    "pickup": "Name the actual destination before requesting a car. The Audley visitor centre is on Lady Carrington Drive. Wattamolla, Bundeena and the Waterfall approach each require separate directions.",
+    "returnAdvice": "Check road, gate and track alerts and confirm both legs in advance. For a one-way walk, book the return from the signed car park or road where the walk ends. Save the details before heading out in case reception is poor.",
+    "relatedGuides": []
+  }
+]

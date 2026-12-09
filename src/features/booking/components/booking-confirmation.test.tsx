@@ -42,16 +42,38 @@ describe("booking confirmation", () => {
 
   afterEach(cleanup);
 
-  it("shows the reference, status and estimated fare of the submitted booking", () => {
+  it("shows the reference, status and payment method without the fare", () => {
     act(() => useBookingStore.getState().setSubmittedBooking(baseBooking));
     render(<BookingConfirmation />);
 
     expect(screen.getByRole("heading", { name: "Booking requested" })).toBeTruthy();
     expect(screen.getByText("NST-1042")).toBeTruthy();
-    expect(screen.getByText("Est. $90–$105")).toBeTruthy();
+    expect(screen.queryByText(/fare|\$/i)).toBeNull();
     expect(screen.getByText("Pay to driver")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Cancel booking" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Book another ride" })).toBeTruthy();
+  });
+
+  it.each([
+    ["payment_pending", "checkout_created", "Checkout started"],
+    ["pending", "authorized", "Payment authorized"],
+  ] as const)("keeps card amounts off the %s screen", (status, paymentStatus, label) => {
+    act(() => useBookingStore.getState().setSubmittedBooking({
+      ...baseBooking,
+      status,
+      paymentStatus,
+      paymentMethod: "online",
+      checkoutUrl: "https://checkout.stripe.com/example",
+      onlinePaymentSurchargeCents: 500,
+      paymentTotalCents: 10_900,
+    }));
+    render(<BookingConfirmation />);
+
+    expect(screen.getByText(label)).toBeTruthy();
+    expect(screen.queryByText(/fare|surcharge|\$/i)).toBeNull();
+    if (status === "payment_pending") {
+      expect(screen.getByRole("button", { name: "Continue to secure payment" })).toBeTruthy();
+    }
   });
 
   it("hides the cancel button once a booking can no longer be cancelled", () => {

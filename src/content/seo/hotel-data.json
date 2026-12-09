@@ -308,7 +308,8 @@
   },
   {
     "slug": "novotel-sydney-parramatta", "name": "Novotel Sydney Parramatta", "searchName": "Novotel Sydney Parramatta", "area": "parramatta", "street": "350 Church Street", "suburb": "Parramatta", "postcode": "2150",
-    "sourceUrl": "https://www.novotelparramatta.com.au/directions",
+    "sourceUrl": "https://www.novotelparramatta.com.au/contacts",
+    "formerNames": ["The Sebel Parramatta"],
     "context": "Novotel Sydney Parramatta is on Church Street in the northern part of the Parramatta CBD. It serves hotel stays and functions near the river and dining precinct, separate from the Novotel at Olympic Park.",
     "pickupNote": "Use 350 Church Street and include Parramatta in the hotel name. Check reception's current vehicle approach instructions because street access and event conditions can affect the meeting point.",
     "arrivalQuestion": "Can I arrange a Novotel Parramatta transfer after a function?",
@@ -388,7 +389,8 @@
     "landmarks": ["McLaren Street", "Victoria Cross Metro precinct", "North Sydney"]
   },
   {
-    "slug": "elysium-manly", "name": "Elysium Manly", "searchName": "Elysium Manly", "area": "beaches-east", "street": "55 North Steyne", "suburb": "Manly", "postcode": "2095",
+    "slug": "elysium-manly", "name": "Elysium Manly", "searchName": "Elysium Manly", "area": "northern-beaches", "street": "55 North Steyne", "suburb": "Manly", "postcode": "2095",
+    "photoKey": "manly",
     "sourceUrl": "https://www.elysiumhotels.com/manly",
     "context": "Elysium Manly is the beachfront hotel on North Steyne formerly known as Manly Pacific. The current name and street address help match older holiday itineraries with the property's present hotel identity.",
     "pickupNote": "Use Elysium Manly, 55 North Steyne, and confirm the entrance with the hotel team. A Manly ferry wharf pickup is a different location from the beachfront hotel, particularly when carrying bags.",

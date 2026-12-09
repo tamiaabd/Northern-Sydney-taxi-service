@@ -8,8 +8,6 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   canCancelBooking,
-  formatFareCents,
-  formatStoredEstimate,
   getSubmittedPaymentLabel,
   isCheckoutActive,
   statusHeadings,
@@ -197,20 +195,6 @@ export function BookingConfirmation() {
             value={submittedBooking.displayId ?? submittedBooking.bookingId}
             mono
           />
-          <Row label="Estimated ride fare" value={formatStoredEstimate(submittedBooking)} />
-          {checkoutActive && typeof submittedBooking.onlinePaymentSurchargeCents === "number" && (
-            <Row
-              label="Online card surcharge"
-              value={`+$${formatFareCents(submittedBooking.onlinePaymentSurchargeCents)}`}
-            />
-          )}
-          {submittedBooking.paymentMethod === "online" &&
-            typeof submittedBooking.paymentTotalCents === "number" && (
-              <Row
-                label={checkoutActive ? "Amount authorized online" : "Online payment total"}
-                value={`$${formatFareCents(submittedBooking.paymentTotalCents)}`}
-              />
-            )}
           <Row label="Distance" value={`${submittedBooking.routeDistanceKm.toFixed(1)} km`} />
         </dl>
       </div>

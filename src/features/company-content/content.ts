@@ -200,7 +200,7 @@ export const defaultCompanyContent: CompanyContent = {
         title: "Local Taxi",
         eyebrow: "Point to point",
         description:
-          "Everyday Sydney trips — home, work, appointments, and nights out — with an estimated fare range on confirmation.",
+          "Everyday Sydney trips for home, work, appointments and nights out. Dispatch can send the fare after reviewing your request.",
         metric: "Across Sydney metro",
         icon: "local",
         published: true,
@@ -487,7 +487,7 @@ export const defaultCompanyContent: CompanyContent = {
           id: "fares-payment",
           heading: "Fares and payment",
           body:
-            "After a booking request is sent, the booking confirmation shows a formula-based range labelled Est. The exact ride fare remains an internal operational amount. Before online card payment, the server recalculates all submitted inputs and the secure Stripe checkout page itemises the ride amount, the online card surcharge and its percentage, and the exact total before anything is authorized.\n\n" +
+            "Dispatch can send the fare by SMS or email after reviewing a booking request. Before online card payment, the server recalculates all submitted inputs and the secure Stripe checkout page itemises the ride amount, the online card surcharge and its percentage, and the exact total before anything is authorized.\n\n" +
             "Default minimum fares are $38 for a standard booking, $45 for a recognised airport pickup, and $40 for a recognised airport drop-off. The active values are controlled by dispatch fare settings. After the applicable minimum is enforced, a configurable night percentage applies once when the pickup time falls in the displayed Australia/Sydney night-pricing window. Airport-to-airport trips use the airport-pickup minimum. Multi-stop bookings receive the night adjustment only once.\n\n" +
             "The calculation also reflects total route distance, pricing mode, vehicle/service, eligible extra passengers, baby seat, and at most one distance adjustment: the under-12 multiplier below 12,000 metres, no adjustment from 12,000 through 20,000 metres, the over-20 multiplier through 35,000 metres, the over-35 multiplier through 60,000 metres, or the over-60 multiplier above 60,000 metres. Distance selects a multiplier only and never a fixed displayed price.\n\n" +
             "When enabled, eligible website-processed Stripe card and card-backed wallet payments include a separately disclosed website online-payment surcharge. Its configured percentage is shown before payment, cannot exceed the current 5% inclusive-of-GST NSW cap, and is rounded to the nearest cent. No website online-payment surcharge is added to Pay to Driver or Cabcharge.\n\n" +
@@ -539,7 +539,7 @@ export const defaultCompanyContent: CompanyContent = {
           id: "fare-status",
           heading: "Formula-based fare estimate",
           body:
-            "The website calculates the complete ride fare using the current formula, then shows a clean range labelled Est. on the booking confirmation. The range is not a fixed price for a distance band. It is created from 95% to 105% of the complete calculated ride fare, rounded outward to $1 increments below a $50 exact fare and $5 increments from $50 upward. The exact calculated fare always remains inside the range.\n\nBefore online card payment, the server recalculates the route and all pricing rules, and the secure Stripe checkout page discloses the ride amount, the online card surcharge, and the exact amount to be authorized. A booking request remains subject to dispatch acceptance and driver availability.",
+            "The website calculates the complete ride fare using the current formula. Dispatch can send your fare by SMS or email after reviewing your trip.\n\nBefore online card payment, the server recalculates the route and all pricing rules, and the secure Stripe checkout page discloses the ride amount, the online card surcharge, and the exact amount to be authorized. A booking request remains subject to dispatch acceptance and driver availability.",
         },
         {
           id: "fare-calculation",
@@ -555,21 +555,21 @@ export const defaultCompanyContent: CompanyContent = {
         },
         {
           id: "fare-breakdown",
-          heading: "What you see before submitting",
+          heading: "How you receive your fare",
           body:
-            "After sending a booking request, the customer sees a range such as Est. $90–$105 on the booking confirmation, derived from the complete formula-calculated ride fare. Example ranges are display examples only and are never assigned to distance bands. For online card payment, the secure Stripe checkout page separately itemises the ride amount, the online card surcharge, and the exact amount authorized online. Route distance is carried in integer metres through pricing and the booking snapshot.",
+            "Dispatch can send your fare after reviewing the booking request. For online card payment, the secure Stripe checkout page separately itemises the ride amount, the online card surcharge, and the exact amount to be authorized. Route distance is carried in integer metres through pricing and the booking snapshot.",
         },
         {
           id: "included-excluded",
           heading: "Included items and possible additional charges",
           body:
-            "The displayed website estimate is derived from the complete calculated ride fare, including the submitted route and applicable booking inputs such as a selected baby seat and eligible extra-passenger adjustments.\n\nUnless expressly itemised in the website calculation, road tolls, airport or parking access charges, waiting time, cleaning or soiling charges, and costs caused by a customer-requested route, pickup, destination, timing, vehicle, passenger, or service change are not represented as included. A driver or operator may apply a lawful separately disclosed charge for these items. Ask dispatch before travel if you need clarification.",
+            "The fare calculation includes the submitted route and applicable booking inputs such as a selected baby seat and eligible extra-passenger adjustments.\n\nUnless expressly itemised in the website calculation, road tolls, airport or parking access charges, waiting time, cleaning or soiling charges, and costs caused by a customer-requested route, pickup, destination, timing, vehicle, passenger, or service change are not represented as included. A driver or operator may apply a lawful separately disclosed charge for these items. Ask dispatch before travel if you need clarification.",
         },
         {
           id: "fixed-metered",
           heading: "Pre-calculated and metered fare estimates",
           body:
-            "When Pre-calculated fare estimate is selected, the website uses its existing pre-calculated pricing branch and shows a customer estimate range for the submitted route and options on the booking confirmation. When Metered fare estimate is selected, the website uses its existing metered-estimate branch. The internal calculation branches are preserved; neither label promises a fixed or guaranteed customer fare.\n\nFor online card payment, the exact authorization disclosed and accepted for the submitted inputs is the website payment settlement amount. Later changes occur only through an explicit cancellation/new authorization or an explicit post-capture adjustment.",
+            "The website calculates pre-calculated and metered fare estimates using their respective pricing rules. Dispatch can review the calculation for the route and options you submit.\n\nFor online card payment, the exact authorization disclosed and accepted for the submitted inputs is the website payment settlement amount. Later changes occur only through an explicit cancellation/new authorization or an explicit post-capture adjustment.",
         },
         {
           id: "settings-snapshot",
@@ -602,7 +602,7 @@ export const defaultCompanyContent: CompanyContent = {
           id: "online-authorization",
           heading: "Online card authorization",
           body:
-            "For eligible online bookings, the booking form states that a website card surcharge applies, and the secure Stripe checkout page shows the ride amount, any configured online card surcharge and its percentage, and the exact total Stripe will authorize before you confirm payment. The booking confirmation shows the formula-based ride-fare estimate. The authorization reserves that exact amount and is captured when the submitted ride is marked completed; it is not silently repriced later.\n\nBecause card authorizations are time-limited, online payment is available only for pickups within the next six days. For a later pickup, choose Pay to Driver or Cabcharge. Your bank may display an authorization as pending and controls how quickly a released authorization disappears.",
+            "For eligible online bookings, the booking form states that a website card surcharge applies, and the secure Stripe checkout page shows the ride amount, any configured online card surcharge and its percentage, and the exact total Stripe will authorize before you confirm payment. The authorization reserves that exact amount and is captured when the submitted ride is marked completed; it is not silently repriced later.\n\nBecause card authorizations are time-limited, online payment is available only for pickups within the next six days. For a later pickup, choose Pay to Driver or Cabcharge. Your bank may display an authorization as pending and controls how quickly a released authorization disappears.",
         },
         {
           id: "driver-payment",

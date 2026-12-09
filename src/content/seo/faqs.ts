@@ -27,7 +27,7 @@ export const faqGroups: FaqGroup[] = [
         id: "how-to-book",
         question: "How do I book a taxi?",
         answer: [
-          "Enter your pickup and destination in the booking form, choose your timing, passengers, luggage and vehicle, add your contact details, choose how you will pay, and send the request. Your estimated fare is shown on the confirmation page.",
+          "Enter your pickup and destination in the booking form, choose your timing, passengers, luggage and vehicle, add your contact details, choose how you will pay, and send the request. Dispatch can send your fare by SMS or email.",
           "If you would rather talk to someone, call 1300 046 956 and we can take the booking over the phone.",
         ],
       },
@@ -99,9 +99,9 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         id: "why-a-range",
-        question: "Why is the fare shown as a range?",
+        question: "When will I get my fare?",
         answer: [
-          "Routes, traffic and conditions vary, so the confirmation page shows an estimated range rather than a single figure. The range is centred on the calculated fare and rounded outward.",
+          "Dispatch can send your fare by SMS or email after reviewing your request. If you choose online card payment, Stripe Checkout shows the amount before you authorise payment.",
           "If you pay online by card, the exact amount including the website card surcharge is shown on the secure payment page before anything is authorised.",
         ],
       },

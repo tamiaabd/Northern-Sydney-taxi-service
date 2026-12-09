@@ -24,11 +24,12 @@ export default function HowItWorksPage() {
           eyebrow="How it works"
           title="How Booking Works — Three Steps"
           description="From entering an address to a driver arriving, here is what happens at each stage and what you will be asked for."
-          points={["One simple form", "Fare estimate on confirmation", "Cancel until completed"]}
+          points={["One simple form", "Fare details from dispatch", "Cancel until completed"]}
           actions={<LandingCtaRow tone="onDark" />}
         />
       }
       trail={[{ label: "Home", href: "/" }, { label: "How it works" }]}
+      path="/how-it-works"
       cta={
         <CtaBand
           title="Ready to try it?"
@@ -76,7 +77,7 @@ export default function HowItWorksPage() {
         title="Choose payment and send the request"
         body={[
           "Pick how you will pay from the dropdown — Pay to driver is selected by default, or choose online card or Cabcharge. If you pay online by card, the exact amount including the website card surcharge is shown on the secure payment page before anything is authorised.",
-          "Send the request and the confirmation page shows your booking reference and estimated fare. Taxi details and an estimated arrival time follow once the job is allocated. Booking requests can be sent anytime; dispatch confirmation depends on availability.",
+          "Send the request to get your booking reference. Dispatch can send your fare by SMS or email. Taxi details and an estimated arrival time follow once the job is allocated. Booking requests can be sent anytime, and dispatch confirmation depends on availability.",
         ]}
         bullets={[
           "Online card, pay to driver, or Cabcharge",

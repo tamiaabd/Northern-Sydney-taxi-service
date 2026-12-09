@@ -111,8 +111,10 @@ import {
   createCallBookingWithSms,
   createManualSmsJob,
   previewBookingPayment,
+  previewVeloraFare,
   resendBookingEmail,
   stripeWebhook,
+  submitVeloraBooking,
   updateBookingDetails,
   updateBookingEta,
   updateBookingStatus,
@@ -173,6 +175,7 @@ describe("admin email choices", () => {
     vi.stubEnv("GOOGLE_MAPS_SERVER_API_KEY", "test-maps-key");
     vi.stubEnv("RESEND_API_KEY", "test-email-key");
     vi.stubEnv("RESEND_API_KEY_AIRPORT_TAXI", "test-airport-email-key");
+    vi.stubEnv("RESEND_API_KEY_VELORA", "test-velora-email-key");
     vi.stubEnv("RESEND_FROM_EMAIL", "Bookings <bookings@example.test>");
     vi.stubEnv("RESEND_ADMIN_EMAIL", "inbox@example.test");
     vi.stubEnv("STRIPE_SECRET_KEY", "test-stripe-key");
@@ -187,6 +190,35 @@ describe("admin email choices", () => {
     vi.stubGlobal("fetch", harness.fetch);
   });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  it("uses the same Velora fare for the preview, receipt and automatic customer messages", async () => {
+    harness.documents.set("privateFareSettings/fare_velora", {
+      fareMultiplier: 1.25, eveningPricingEnabled: true, eveningSurchargePercent: 20,
+      eveningStartTime: "18:00", eveningEndTime: "06:00", airportPickupToll: 6.25,
+    });
+    const trip = { pickup, destination, stops: [], bookingType: "now", vehicle: "Sedan", passengerCount: 1 };
+    const preview = await previewVeloraFare.run({ data: trip } as Parameters<typeof previewVeloraFare.run>[0]);
+    expect(preview).toMatchObject({ fareCents: 10400, routeDistanceKm: 20 });
+    expect(harness.documents.size).toBe(3);
+    expect(harness.email).not.toHaveBeenCalled();
+
+    const request = { data: {
+      ...trip, requestId: "12345678-1234-4567-8123-123456789abc", contact,
+      paymentMethod: "pay_to_driver", luggage: 0, legalAccepted: true,
+    } } as Parameters<typeof submitVeloraBooking.run>[0];
+    const receipt = await submitVeloraBooking.run(request);
+    expect(receipt).toMatchObject({ fareCents: preview.fareCents, status: "pending" });
+    expect(harness.documents.get(`bookings/${receipt.bookingId}`)).toMatchObject({ websiteId: "velora", fare: 104 });
+    expect(smsJobs()[0].message).toContain("Estimated fare: 104.00 AUD");
+    expect(emailsTo(contact.email)[0][0]).toMatchObject({
+      text: expect.stringContaining("Estimated fare: 104.00 AUD"),
+      html: expect.stringContaining("104.00 AUD"),
+    });
+
+    expect(await submitVeloraBooking.run(request)).toEqual(receipt);
+    expect(smsJobs()).toHaveLength(1);
+    expect(emailsTo(contact.email)).toHaveLength(1);
+  });
 
   describe("booking status", () => {
     it.each(["pending", "accepted", "rejected", "completed", "cancelled", "tomorrow", "future"])(
@@ -216,6 +248,40 @@ describe("admin email choices", () => {
       await status("ride", "accepted");
       expect(harness.email.mock.calls[0][0].text).toContain("Taxi T4796 has been assigned");
       expect(smsJobs()[0].message).toContain("Taxi T4796 has been assigned");
+    });
+
+    it.each(["accepted", "tomorrow", "future"])("includes Velora’s fare in the %s SMS and email", async (nextStatus) => {
+      seedBooking("ride", { websiteId: "velora", fare: 58.25 });
+      await status("ride", nextStatus);
+      expect(smsJobs()[0].message).toContain("Fare: 58.25 AUD");
+      expect(emailsTo(contact.email)[0][0].text).toBe(smsJobs()[0].message);
+    });
+
+    it.each(["northern_silver_taxi", "silver_cab"])(
+      "keeps unreviewed fares and card amounts out of %s confirmation messages", async (websiteId) => {
+        seedBooking("ride", {
+          websiteId, paymentMethod: "online", paymentStatus: "authorized",
+          estimateLowerCents: 3500, estimateUpperCents: 4500,
+          onlinePaymentSurchargeCents: 200, paymentTotalCents: 4200,
+        });
+        await status("ride", "accepted");
+        const message = harness.email.mock.calls[0][0].text;
+        expect(message).toMatch(/booking.*confirmed/i);
+        expect(message).not.toMatch(/fare|surcharge|\$/i);
+        expect(smsJobs()[0].message).toBe(message);
+      },
+    );
+
+    it("sends the saved fare when dispatch chooses to notify on confirmation", async () => {
+      seedBooking("ride", { websiteId: "silver_cab", estimateLowerCents: 3500, estimateUpperCents: 4500 });
+      await edit("ride", { fareCents: 5500, notify: { email: false, sms: false, rider: false } });
+      expect(harness.email).not.toHaveBeenCalled();
+      expect(smsJobs()).toHaveLength(0);
+
+      await status("ride", "accepted");
+      const message = harness.email.mock.calls[0][0].text;
+      expect(message).toContain("Fare: $55.00 AUD");
+      expect(smsJobs()[0].message).toBe(message);
     });
 
     it.each(["northern_silver_taxi", "silver_cab", "airport_taxi"])(
@@ -538,7 +604,7 @@ describe("admin email choices", () => {
     it("shows the agreed fare instead of a historical record on later messages", async () => {
       seedBooking("ride", { bookingSource: "call_booking", status: "tomorrow" });
       await status("ride", "accepted");
-      expect(harness.email.mock.calls[0][0].text).toContain("Estimated ride fare: $40.00 AUD");
+      expect(harness.email.mock.calls[0][0].text).toContain("Fare: $40.00 AUD");
       expect(harness.email.mock.calls[0][0].text).not.toContain("Historical");
     });
   });
@@ -550,6 +616,33 @@ describe("admin email choices", () => {
     await cancel();
     expect(harness.email).toHaveBeenCalledOnce();
     expect(harness.email.mock.calls[0][0].text).toBe(smsJobs()[0].message);
+  });
+
+  it.each([
+    ["northern_silver_taxi", "pay_to_driver", "Pay to driver"],
+    ["silver_cab", "cabcharge", "Cabcharge"],
+  ])("sends a fare-free booking receipt for %s paid by %s", async (websiteId, paymentMethod, label) => {
+    const data = {
+      websiteId, checkoutAttemptId: "offline-attempt", pickup, destination,
+      stops: [], bookingType: "now", scheduledAt: null, isReturn: false, returnTrip: null,
+      fixedPrice: true, paymentMethod, vehicle: "Sedan",
+      passengerCount: 1, luggage: 0, bookFullVehicle: false, babySeat: false,
+      airportDirection: null, airportTerminalId: null, contact, notes: "", legalAccepted: true,
+    };
+    const request = (payload: unknown) => ({ data: payload }) as Parameters<typeof createBookingCheckout.run>[0];
+    const preview = await previewBookingPayment.run(request(data));
+    const result = await createBookingCheckout.run(request({
+      ...data,
+      acknowledgedPricingFingerprint: preview.pricingFingerprint,
+      acknowledgedPaymentTotalCents: preview.paymentTotalCents,
+    }));
+    expect(result).toMatchObject({ status: "pending", paymentMethod });
+    const [[receipt]] = emailsTo(contact.email);
+    expect(receipt.subject).toContain("Booking request received");
+    expect(receipt.text).toContain(`Payment: ${label}`);
+    expect(receipt.text).not.toMatch(/fare|\$/i);
+    expect(receipt.html).not.toMatch(/fare|\$/i);
+    expect(smsJobs()[0].message).not.toMatch(/fare|\$/i);
   });
 
   describe("online payments", () => {
@@ -590,18 +683,33 @@ describe("admin email choices", () => {
       expect(smsJobs()).toHaveLength(0);
     });
 
-    it("announces the booking once when payment is authorized", async () => {
-      seedBooking("ride", pendingCard);
-      await webhook("evt_1", "checkout.session.completed", session);
-      expect(emailsTo("dispatch@example.test")).toHaveLength(1);
-      expect(emailsTo("jane@example.test")).toHaveLength(1);
-      expect(emailsTo("dispatch@example.test")[0][0].text).toContain("Status: pending");
-      expect(smsJobs()).toHaveLength(1);
+    it.each(["northern_silver_taxi", "silver_cab"])(
+      "announces %s bookings once when payment is authorized, with amounts only in the dispatch email",
+      async (websiteId) => {
+        harness.documents.set("bookingRecipients/recipient", {
+          name: "Dispatch", email: "dispatch@example.test", active: true,
+          channels: { email: true, sms: false }, websiteIds: [websiteId],
+        });
+        seedBooking("ride", {
+          ...pendingCard, websiteId, estimateLowerCents: 3500, estimateUpperCents: 4500,
+          onlinePaymentSurchargeCents: 200, paymentTotalCents: 4200,
+        });
+        await webhook("evt_1", "checkout.session.completed", session);
+        expect(emailsTo("dispatch@example.test")).toHaveLength(1);
+        expect(emailsTo(contact.email)).toHaveLength(1);
+        expect(emailsTo("dispatch@example.test")[0][0].text).toContain("Status: pending");
+        expect(emailsTo("dispatch@example.test")[0][0].text).toContain("Amount authorized online");
+        const [[receipt]] = emailsTo(contact.email);
+        expect(receipt.text).not.toMatch(/fare|surcharge|\$/i);
+        expect(receipt.html).not.toMatch(/fare|surcharge|\$/i);
+        expect(smsJobs()).toHaveLength(1);
+        expect(smsJobs()[0].message).not.toMatch(/fare|surcharge|\$/i);
 
-      await webhook("evt_2", "checkout.session.completed", session);
-      expect(harness.email).toHaveBeenCalledTimes(2);
-      expect(smsJobs()).toHaveLength(1);
-    });
+        await webhook("evt_2", "checkout.session.completed", session);
+        expect(harness.email).toHaveBeenCalledTimes(2);
+        expect(smsJobs()).toHaveLength(1);
+      },
+    );
 
     it("does not repeat an SMS already queued by a booking made before this change", async () => {
       seedBooking("ride", pendingCard);
@@ -704,6 +812,8 @@ describe("admin email choices", () => {
       seedBooking("ride");
       await edit("ride", { contact: { name: "Jane", phone: "+61412345678", email: "new@example.test" } });
       expect(harness.email.mock.calls[0][0].to).toBe("new@example.test");
+      expect(harness.email.mock.calls[0][0].text).not.toMatch(/fare|\$/i);
+      expect(smsJobs()[0].message).not.toMatch(/fare|\$/i);
     });
 
     it("adopts a corrected phone number for SMS", async () => {
@@ -809,7 +919,7 @@ describe("admin email choices", () => {
       });
     });
 
-    it.each(["northern_silver_taxi", "silver_cab", "airport_taxi"])(
+    it.each(["northern_silver_taxi", "silver_cab", "airport_taxi", "velora"])(
       "keeps the update within the SMS limit at maximum length for %s", async (websiteId) => {
         const longLabel = "L".repeat(180);
         const stop = { ...pickup, label: longLabel };
@@ -822,5 +932,17 @@ describe("admin email choices", () => {
         });
         expect(String(smsJobs()[0].message).length).toBeLessThanOrEqual(640);
       });
+
+    it.each([
+      ["velora", "0498 374 409"],
+      ["northern_silver_taxi", "1300 046 956"],
+      ["silver_cab", "1300 046 956"],
+    ])("gives %s customers their website's support number", async (websiteId, phone) => {
+      seedBooking("ride", { websiteId });
+      await edit("ride", { notes: "Gate code 1234" });
+      const message = String(smsJobs()[0].message);
+      expect(message).toContain(phone);
+      if (websiteId === "velora") expect(message).not.toContain("1300 046 956");
+    });
   });
 });

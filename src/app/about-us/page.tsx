@@ -5,7 +5,7 @@ import { EditableLegalPage } from "@/features/company-content/components/editabl
 export const metadata: Metadata = pageMetadata(
   "/about-us",
   "About us | Northern Silver Taxi Sydney",
-  "About Northern Silver Taxi Sydney taxi bookings and service area.",
+  "Northern Silver Taxi Sydney is a licensed NSW taxi booking and dispatch service. Book online or by phone for Sydney pickups, airport transfers and group travel.",
 );
 
 export default function AboutUsPage() {

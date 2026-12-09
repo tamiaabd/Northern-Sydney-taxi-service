@@ -32,7 +32,7 @@ interface BookingWidgetSectionProps {
 export function BookingWidgetSection({
   preset,
   heading = "Send your booking request",
-  description = "Enter your trip and send the request, or call us. Your fare estimate is shown once the request is sent.",
+  description = "Enter your trip and send the request, or call us. Dispatch can send your fare after reviewing your trip.",
 }: BookingWidgetSectionProps) {
   return (
     <section id="booking-form" className="scroll-mt-24">

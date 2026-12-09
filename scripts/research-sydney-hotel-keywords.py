@@ -7,6 +7,7 @@ Autocomplete is a discovery signal, not search-volume or ranking data.
 import csv
 import json
 import re
+import sys
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "docs" / "research"
-HOTELS = json.loads((ROOT / "src/content/seo/hotel-data.json").read_text(encoding="utf-8"))
+HOTELS = [
+    *json.loads((ROOT / "src/content/seo/hotel-data.json").read_text(encoding="utf-8")),
+    *json.loads((ROOT / "src/content/seo/hotel-expansion.json").read_text(encoding="utf-8")),
+]
 
 
 def collect(task):
@@ -33,23 +37,33 @@ def collect(task):
 
 
 def main():
+    evidence_file = OUTPUT / "sydney-hotel-google-suggestions.json"
+    previous = json.loads(evidence_file.read_text(encoding="utf-8")) if "--missing" in sys.argv and evidence_file.exists() else {}
+    saved = {(r["hotelSlug"], r["query"]): r for r in previous.get("results", []) if "error" not in r}
+    retrieved_at = datetime.now(timezone.utc).isoformat()
     tasks = []
     for hotel in HOTELS:
         name = hotel["searchName"].lower()
         tasks.extend([(hotel["slug"], name), (hotel["slug"], name + " airport")])
         tasks.extend((hotel["slug"], alias.lower() + " airport") for alias in hotel.get("formerNames", []))
+    missing = [task for task in tasks if task not in saved]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(collect, tasks))
+        for query, result in zip(missing, pool.map(collect, missing)):
+            saved[query] = {**result, "retrievedAtUtc": retrieved_at}
+    results = [saved[task] for task in tasks]
+    if previous:
+        for result in results:
+            result.setdefault("retrievedAtUtc", previous.get("retrievedAtUtc", retrieved_at))
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
     evidence = {
-        "retrievedAtUtc": datetime.now(timezone.utc).isoformat(),
+        "retrievedAtUtc": retrieved_at,
         "provider": "Google public autocomplete",
         "requestedLanguage": "en", "requestedCountry": "au",
         "methodology": "Actual suggestions returned for each recorded query. Suggestions vary by date, locale and personalisation. Empty responses are retained. No search-volume, competition, popularity ordering or ranking claims are made. The endpoint may not enforce the requested country.",
         "results": results,
     }
-    (OUTPUT / "sydney-hotel-google-suggestions.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    evidence_file.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     count = 0
     with (OUTPUT / "sydney-hotel-keywords.csv").open("w", encoding="utf-8-sig", newline="") as output:

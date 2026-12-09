@@ -1,0 +1,12 @@
+# Silver Cab Sydney · open work
+
+[Pages](pages.md) · [Shared memory](../SEO-MEMORY.md)
+
+| Status | Next action | Completion or review trigger |
+| --- | --- | --- |
+| Awaiting combined review | Read this website's `docs/seo-change-log.md` for the controlling freeze and current exceptions. Retrieve an AU Web Search baseline for the changed pages. Prioritize the branded homepage query, then booking, contact, airport and fare intent. | The log set **19 December 2026** as earliest review and **2 January 2027** as preferred. Compare complete periods and flag the holiday effect and November overlap. Update the original log entry and link the review here. [Combined decision](changes/2026-11-21-wording-rounds.md) |
+| Awaiting index review | In Search Console, check the new suburb, hotel and attraction guides for indexing, then sample relevant queries and any attributed conversions. Recheck Fort Denison visitor access in January. | **8 December 2026** for initial coverage. **29 December 2026** or later for a four-week review. [Expansion decision](changes/2026-12-01-location-hotel-attraction-guides.md) |
+| Deferred concept | A fare calculator was proposed in `docs/semrush-keyword-research-2026-11-21.md`. Establish the genuine user need and whether the owner wants a public pre-submission estimate under this brand's pricing policy. | Reopen when the business decision and supporting evidence exist. |
+| Closed · www homepage | The 5 November audit recorded a TLS issue. The 21 November research documented the redirect repair. A new HTTPS check on 29 November followed one redirect from www to the working apex homepage (200). | Reopen only on new failure evidence. See the local 21 November research for the earlier deep-link checks. |
+| Awaiting index review | Inspect sample URLs from each destination collection in Search Console and record Google-selected canonicals, relevant queries, impressions and clicks. Keep the earlier suburb, hotel and attraction cohorts separate. | First review on **8 December 2026**. Compare after four complete weeks, from **29 December 2026** onwards. [Destination collections](changes/2026-12-01-sydney-destination-collections.md) |
+| Published 9 Dec 2026 | Internal links between destination guides and rotated related hotels went live on 9 December at the owner's instruction, inside the freeze window. Note it as a confounder in the freeze reviews. | Review indexed guide counts from **6 January 2027**. [Internal links](changes/2026-12-09-internal-links.md) |

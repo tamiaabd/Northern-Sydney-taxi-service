@@ -120,14 +120,12 @@ describe("customer messaging tenant isolation", () => {
     expect(resolver).toContain('resolveStoredWebsiteId(booking.websiteId) !== DEFAULT_WEBSITE_ID');
   });
 
-  it("retains Northern wording while Silver messages keep IDs, fare, timing and help", async () => {
+  it("retains Northern wording while Silver messages keep IDs, timing and help", async () => {
     const source = await readFile(functionsSourceUrl, "utf8");
     const confirmed = sliceFrom(source, "function buildBookingConfirmedMessage", 5_000);
 
     expect(confirmed).toContain("${getBookingWebsite(booking).label} booking ${truncateSmsField(booking.displayId, 20)}");
     expect(confirmed).toContain("Pickup time: ${formatBookingTime(booking)}");
-    expect(confirmed).toContain("Estimated ride fare: ${formatCustomerFareEstimate(booking)}");
-    expect(confirmed).toContain("Amount authorized online");
     expect(confirmed).toContain("Need assistance or booking your next ride?");
     expect(confirmed).toContain("Thank you for choosing Northern Silver Taxi Sydney");
   });

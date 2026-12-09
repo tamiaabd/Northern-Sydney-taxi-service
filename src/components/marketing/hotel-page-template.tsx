@@ -9,7 +9,9 @@ import { LandingCtaRow } from "@/components/marketing/landing-cta-row";
 import { LandingLayout } from "@/components/marketing/landing-layout";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { HOTEL_AREAS, HOTELS, HOTELS_PATH, hotelAddress, hotelArea, hotelFaqs, hotelPath, relatedHotels, type Hotel } from "@/content/seo/hotels";
-import { locationPath } from "@/content/seo/locations";
+import { findSuburbByName, locationPath } from "@/content/seo/locations";
+import { destinationGuidesNear, destinationPath } from "@/content/seo/destinations";
+import { getGuidePhoto } from "@/content/seo/guide-photos";
 
 const cardClass = "group block rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-navy/40 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2";
 
@@ -20,6 +22,9 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
         {hotel.name}
         <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
       </span>
+      {hotel.formerNames && (
+        <span className="mt-1 block text-sm leading-6 text-slate-600">Formerly {hotel.formerNames.join(" / ")}</span>
+      )}
       <span className="mt-2 block text-sm leading-6 text-slate-600">{hotelAddress(hotel)}</span>
       <span className="mt-3 block text-sm font-semibold text-navy">Taxi pickup & airport transfers</span>
     </Link>
@@ -32,6 +37,8 @@ export function HotelPageTemplate({ hotel }: { hotel: Hotel }) {
   const address = hotelAddress(hotel);
   const faqs = hotelFaqs(hotel);
   const alternatives = relatedHotels(hotel);
+  const localGuide = (hotel.photoKey && findSuburbByName(hotel.suburb)?.slug) || area.locationSlug;
+  const pickupGuides = destinationGuidesNear([localGuide, area.locationSlug], hotel.suburb, HOTELS.indexOf(hotel));
   const trail: Crumb[] = [
     { label: "Home", href: "/" },
     { label: "Sydney hotels", href: HOTELS_PATH },
@@ -45,6 +52,7 @@ export function HotelPageTemplate({ hotel }: { hotel: Hotel }) {
       hero={
         <ImageHero
           image={area.image}
+          photo={hotel.photoKey ? getGuidePhoto(hotel.photoKey) : undefined}
           eyebrow={`${hotel.suburb} NSW ${hotel.postcode}`}
           title={`${hotel.name} Taxi & Airport Transfers`}
           description={`Request a taxi to or from ${hotel.name}. Plan your hotel pickup, choose your Sydney Airport terminal and get a fare estimate for your trip.`}
@@ -138,12 +146,25 @@ export function HotelPageTemplate({ hotel }: { hotel: Hotel }) {
           <div className="mt-6 grid gap-3 sm:grid-cols-2">{alternatives.map((candidate) => <HotelCard key={candidate.slug} hotel={candidate} />)}</div>
         </section>
       )}
+      {pickupGuides.length > 0 && (
+        <section>
+          <SectionHeading eyebrow="Going out" title="Taxi pickup guides for places in this area" />
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {pickupGuides.map((guide) => (
+              <Link key={guide.slug} href={destinationPath(guide.slug)} className={`${cardClass} text-sm font-semibold text-navy`}>
+                {guide.name}
+                <span className="mt-1 block font-normal text-slate-600">{guide.locality}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <section>
         <SectionHeading eyebrow="Plan your trip" title="Explore Sydney taxi guides" />
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { href: HOTELS_PATH, label: "All Sydney hotel guides" },
-            { href: locationPath(hotel.slug === "elysium-manly" ? "northern-beaches" : area.locationSlug), label: "Local area taxi guide" },
+            { href: locationPath(localGuide), label: "Local area taxi guide" },
             { href: "/services/airport-taxi-sydney", label: "Sydney Airport taxis" },
             { href: "/fares", label: "Fare estimates" },
           ].map((link) => <Link key={link.href} href={link.href} className={`${cardClass} text-sm font-semibold text-navy`}>{link.label}</Link>)}

@@ -38,6 +38,11 @@
     ],
     "redirects": [
       {
+        "source": "/maxi-taxi-sydney",
+        "destination": "/services/maxi-taxi-sydney",
+        "type": 301
+      },
+      {
         "source": "/website",
         "destination": "/",
         "type": 301

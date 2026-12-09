@@ -1,4 +1,11 @@
 import type { MetadataRoute } from "next";
+import {
+  DESTINATION_CATEGORY_SLUGS,
+  DESTINATION_GUIDES,
+  DESTINATIONS_PATH,
+  destinationCategoryPath,
+  destinationPath,
+} from "@/content/seo/destinations";
 import { LOCATIONS_PATH, LOCATION_PAGES, locationPath } from "@/content/seo/locations";
 import { HOTELS, HOTELS_PATH, hotelPath } from "@/content/seo/hotels";
 import { businessInfo } from "@/features/company-content/business-info";
@@ -24,6 +31,7 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/fares", priority: 0.9 },
   { path: LOCATIONS_PATH, priority: 0.8 },
   { path: HOTELS_PATH, priority: 0.8 },
+  { path: DESTINATIONS_PATH, priority: 0.8 },
   { path: "/fleet", priority: 0.7 },
   { path: "/how-it-works", priority: 0.7 },
   { path: "/faqs", priority: 0.7 },
@@ -49,7 +57,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const hotelRoutes = HOTELS.map((hotel) => ({ path: hotelPath(hotel.slug), priority: 0.7 }));
 
-  return [...STATIC_ROUTES, ...locationRoutes, ...hotelRoutes].map(({ path, priority }) => ({
+  const categoryRoutes = DESTINATION_CATEGORY_SLUGS.map((slug) => ({
+    path: destinationCategoryPath(slug),
+    priority: 0.7,
+  }));
+  const destinationRoutes = DESTINATION_GUIDES.map(({ slug }) => ({
+    path: destinationPath(slug),
+    priority: 0.7,
+  }));
+
+  const routes = [...STATIC_ROUTES, ...locationRoutes, ...hotelRoutes, ...categoryRoutes, ...destinationRoutes];
+  return routes.map(({ path, priority }) => ({
     url: path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`,
     priority,
   }));

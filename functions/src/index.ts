@@ -1,3 +1,12 @@
+import {
+  calculateVeloraFare,
+  DEFAULT_VELORA_FARE,
+  VELORA_FARE_COLLECTION,
+  VELORA_FARE_DOCUMENT,
+  VELORA_VEHICLE_CAPACITY,
+  type VeloraFareBreakdown,
+  type VeloraFareConfig,
+} from "./velora-pricing.js";
 import "./runtime-options.js";
 import { bookingTrackingUrl, trackingNotification } from "./arrival-notification.js";
 import { bookingRequestFingerprint, checkoutAttemptKey } from "./booking-attempt.js";
@@ -98,6 +107,23 @@ const onlineSurchargeOctober2026Verified = defineString(
 const resendApiKey = defineSecret("RESEND_API_KEY");
 const airportTaxiResendApiKey = defineSecret("RESEND_API_KEY_AIRPORT_TAXI");
 const bookingEmailSecrets = [resendApiKey, airportTaxiResendApiKey];
+// Velora's Resend key stays in Velora's own Firebase project. The functions'
+// runtime service account has Secret Manager Secret Accessor on that one secret.
+const veloraResendSecretVersion = defineString("VELORA_RESEND_API_KEY_SECRET", {
+  default: "projects/luxury-vehicle-booking/secrets/RESEND_API_KEY/versions/latest",
+});
+
+async function readVeloraResendApiKey() {
+  // Local override for tests and the emulator; production reads Secret Manager.
+  const localKey = process.env.RESEND_API_KEY_VELORA?.trim();
+  if (localKey) return localKey;
+
+  const { SecretManagerServiceClient } = await import("@google-cloud/secret-manager");
+  const [version] = await new SecretManagerServiceClient().accessSecretVersion({
+    name: veloraResendSecretVersion.value(),
+  });
+  return version.payload?.data?.toString() ?? "";
+}
 const appBaseUrl = defineString("APP_BASE_URL", { default: "https://northernsilvertaxisydney.com.au" });
 // Silver Cab is hosted on its own domain. Stripe return URLs must send the
 // customer back to the website they booked on, so this overrides APP_BASE_URL for
@@ -122,6 +148,10 @@ const CONTACT_MESSAGE_ORIGINS = [
   "https://www.airporttaxisydney.com",
   "https://airport-taxi-844c4.web.app",
   "https://airport-taxi-844c4.firebaseapp.com",
+  "https://velorachauffeurhirecars.com.au",
+  "https://www.velorachauffeurhirecars.com.au",
+  "https://luxury-vehicle-booking.web.app",
+  "https://luxury-vehicle-booking.firebaseapp.com",
   "http://localhost:3000",
 ];
 const resendAdminEmail = defineString("RESEND_ADMIN_EMAIL", {
@@ -132,6 +162,14 @@ const resendFromEmail = defineString("RESEND_FROM_EMAIL", {
 });
 const REGION = "us-central1";
 const BUSINESS_PHONE_DISPLAY = "1300 046 956";
+// Websites with their own customer line; all others use the dispatch number above.
+const WEBSITE_SUPPORT_PHONE_DISPLAY: Partial<Record<WebsiteId, string>> = {
+  velora: "0498 374 409",
+};
+
+function getBookingSupportPhone(booking: Pick<BookingRecord, "websiteId">) {
+  return WEBSITE_SUPPORT_PHONE_DISPLAY[resolveStoredWebsiteId(booking.websiteId)] ?? BUSINESS_PHONE_DISPLAY;
+}
 const BUSINESS_EMAIL = "book@northernsilvertaxisydney.com.au";
 const BUSINESS_WEBSITE = "northernsilvertaxisydney.com.au";
 const VEHICLE_NAME = "Sedan";
@@ -458,6 +496,7 @@ interface BookingRecord
   routeDurationText: string | null;
   pricingVersion: "v1" | "v2" | "v3" | "v4";
   fareBreakdown?: FareBreakdown;
+  veloraFareBreakdown?: VeloraFareBreakdown;
   displayId: string;
   taxiNumber?: string;
   riderPhone?: string;
@@ -571,6 +610,7 @@ let stripeClient: Stripe.Stripe | null = null;
 const getResendClient = createBookingEmailClientResolver({
   readSharedKey: () => resendApiKey.value(),
   readAirportTaxiKey: () => airportTaxiResendApiKey.value(),
+  readVeloraKey: readVeloraResendApiKey,
   createClient: (apiKey) => new Resend(apiKey),
 });
 let cachedDb: ReturnType<typeof getFirestore> | null = null;
@@ -765,6 +805,12 @@ function formatMoney(amount: number, currency: string) {
   return `${amount.toFixed(2)} ${currency}`;
 }
 
+function formatVeloraCustomerFare(booking: BookingRecord) {
+  return booking.websiteId === "velora" && Number.isFinite(booking.fare) && booking.fare > 0
+    ? formatMoney(booking.fare, booking.currency)
+    : null;
+}
+
 function formatRouteMetrics(booking: BookingRecord) {
   const distance = `${booking.routeDistanceKm.toFixed(1)} km`;
 
@@ -835,6 +881,10 @@ function formatContactPhone(contact: { countryCode?: string; phone?: string }) {
   return phone;
 }
 
+function hasDispatchFare(booking: BookingRecord) {
+  return booking.bookingSource === "call_booking" || Boolean(booking.fareEditedAt);
+}
+
 function formatCustomerFareEstimate(booking: BookingRecord) {
   // The customer's quote and any payment belong to the outbound booking.
   if (booking.tripLeg === "return") {
@@ -842,7 +892,7 @@ function formatCustomerFareEstimate(booking: BookingRecord) {
   }
 
   // Phone bookings and admin-edited fares are agreed prices, not website estimates.
-  if (booking.bookingSource === "call_booking" || booking.fareEditedAt) {
+  if (hasDispatchFare(booking)) {
     return `$${formatMoney(booking.fare, booking.currency)}`;
   }
 
@@ -864,7 +914,7 @@ function getAdminBookingEmailFields(booking: BookingRecord) {
     ["Status", booking.status],
     ["Payment status", booking.paymentStatus],
     ["Payment method", getPaymentMethodLabel(booking.paymentMethod)],
-    ["Ride fare", formatMoney(booking.fare, booking.currency)],
+    ...(booking.websiteId === "velora" ? [] : [["Ride fare", formatMoney(booking.fare, booking.currency)]] as [string, string][]),
     ...(booking.paymentMethod === "online" &&
     typeof booking.onlinePaymentSurchargeCents === "number" &&
     typeof booking.paymentTotalCents === "number"
@@ -901,7 +951,9 @@ function getAdminBookingEmailFields(booking: BookingRecord) {
 
 function buildAdminBookingEmail(booking: BookingRecord) {
   const fields = getAdminBookingEmailFields(booking);
-  const subject = `New booking request ${booking.displayId} - ${formatMoney(booking.fare, booking.currency)}`;
+  const subject = booking.websiteId === "velora"
+    ? `New Velora booking request ${booking.displayId}`
+    : `New booking request ${booking.displayId} - ${formatMoney(booking.fare, booking.currency)}`;
   const text = [
     `New ${getBookingWebsite(booking).label} booking request`,
     "",
@@ -946,7 +998,7 @@ async function sendAdminBookingEmail(
   }
 
   const email = buildAdminBookingEmail(booking);
-  const response = await getResendClient(booking.websiteId).emails.send(
+  const response = await (await getResendClient(booking.websiteId)).emails.send(
     {
       from,
       to: recipientEmail,
@@ -1034,7 +1086,7 @@ function buildBookingRecipientSmsMessage(booking: BookingRecord) {
       `Pickup time: ${truncateSmsField(formatBookingTime(booking), 70)}`,
       `Pickup: ${truncateSmsField(booking.pickup.address, 160)}`,
       `Destination: ${truncateSmsField(booking.destination.address, 160)}`,
-      `Fare: ${formatMoney(booking.fare, booking.currency)}`,
+      ...(booking.websiteId === "velora" ? [] : [`Fare: ${formatMoney(booking.fare, booking.currency)}`]),
       ADMIN_BOOKINGS_URL,
     ].join("\n"),
     640,
@@ -1152,6 +1204,25 @@ function buildCustomerBookingEmail(booking: BookingRecord) {
   const subject = `Booking request received – ${booking.pickup.label} to ${booking.destination.label}${
     stops.length > 0 ? ` (+${stops.length} stop${stops.length === 1 ? "" : "s"})` : ""
   }`;
+  const fareFields: [string, string][] = [];
+  const veloraFare = formatVeloraCustomerFare(booking);
+  if (veloraFare) fareFields.push(["Estimated fare", veloraFare]);
+  if (booking.websiteId === "airport_taxi") {
+    fareFields.push(["Estimated ride fare", formatCustomerFareEstimate(booking)]);
+    if (
+      booking.paymentMethod === "online" &&
+      typeof booking.onlinePaymentSurchargeCents === "number" &&
+      typeof booking.paymentTotalCents === "number"
+    ) {
+      fareFields.push(
+        [
+          `Online card surcharge (${booking.onlinePaymentSurchargePercent ?? 0}%)`,
+          formatMoney(booking.onlinePaymentSurchargeCents / 100, booking.currency),
+        ],
+        ["Amount authorized online", formatMoney(booking.paymentTotalCents / 100, booking.currency)],
+      );
+    }
+  }
   const fields: [string, string][] = [
     ["Booking ID", booking.displayId],
     ["Route", formatRouteMetrics(booking)],
@@ -1161,21 +1232,7 @@ function buildCustomerBookingEmail(booking: BookingRecord) {
     ["Pickup time", formatBookingTime(booking)],
     ...getReturnTripFields(booking),
     ["Vehicle", booking.vehicle],
-    ["Estimated ride fare", formatCustomerFareEstimate(booking)],
-    ...(booking.paymentMethod === "online" &&
-    typeof booking.onlinePaymentSurchargeCents === "number" &&
-    typeof booking.paymentTotalCents === "number"
-      ? ([
-          [
-            `Online card surcharge (${booking.onlinePaymentSurchargePercent ?? 0}%)`,
-            formatMoney(booking.onlinePaymentSurchargeCents / 100, booking.currency),
-          ],
-          [
-            "Amount authorized online",
-            formatMoney(booking.paymentTotalCents / 100, booking.currency),
-          ],
-        ] as [string, string][])
-      : []),
+    ...fareFields,
     [
       "Payment",
       booking.paymentMethod === "online"
@@ -1267,7 +1324,7 @@ async function sendCustomerEmail(input: {
     );
     if (!from) throw new Error("Resend sender is not configured.");
 
-    const response = await getResendClient(websiteId).emails.send(
+    const response = await (await getResendClient(websiteId)).emails.send(
       {
         from,
         to,
@@ -1754,7 +1811,7 @@ function deriveAirportDirection(
   return null;
 }
 
-function validateAndDeriveAirport(payload: BookingRequestPayload) {
+function validateAndDeriveAirport(payload: Pick<BookingRequestPayload, "pickup" | "destination" | "airportDirection" | "airportTerminalId">) {
   if (
     payload.airportTerminalId &&
     !isActiveAirportTerminalId(payload.airportTerminalId)
@@ -2718,6 +2775,7 @@ async function fetchRouteMetrics(
   pickup: Location,
   stops: Location[],
   destination: Location,
+  useManualAddresses = false,
 ): Promise<RouteMetrics> {
   const apiKey = googleMapsServerApiKey.value();
 
@@ -2725,16 +2783,21 @@ async function fetchRouteMetrics(
     throw new HttpsError("failed-precondition", "Server Maps key is not configured.");
   }
 
+  const waypoint = (location: Location) => useManualAddresses && location.source === "manual"
+    ? location.address.replace(/\|/g, " ")
+    : `${location.lat},${location.lng}`;
   const params = new URLSearchParams({
-    origin: `${pickup.lat},${pickup.lng}`,
-    destination: `${destination.lat},${destination.lng}`,
+    origin: waypoint(pickup),
+    destination: waypoint(destination),
     mode: "driving",
     units: "metric",
     key: apiKey,
   });
 
+  if (useManualAddresses) params.set("region", "au");
+
   if (stops.length > 0) {
-    params.set("waypoints", stops.map((stop) => `${stop.lat},${stop.lng}`).join("|"));
+    params.set("waypoints", stops.map(waypoint).join("|"));
   }
 
   const response = await fetch(`https://maps.googleapis.com/maps/api/directions/json?${params}`);
@@ -3200,6 +3263,24 @@ function truncateSmsField(value: string, maxLength: number) {
 }
 
 function buildBookingConfirmedMessage(booking: BookingRecord, taxiNumber?: string) {
+  const fareLines: string[] = [];
+  const veloraFare = formatVeloraCustomerFare(booking);
+  if (veloraFare) {
+    fareLines.push(`Fare: ${veloraFare}`);
+  } else if (booking.websiteId === "airport_taxi") {
+    fareLines.push(`Estimated ride fare: ${formatCustomerFareEstimate(booking)}`);
+    if (booking.paymentMethod === "online" && typeof booking.paymentTotalCents === "number") {
+      fareLines.push(
+        `Card surcharge (${booking.onlinePaymentSurchargePercent ?? 0}%): $${(
+          (booking.onlinePaymentSurchargeCents ?? 0) / 100
+        ).toFixed(2)}`,
+        `Authorized: $${(booking.paymentTotalCents / 100).toFixed(2)}`,
+      );
+    }
+  } else if (booking.websiteId !== "velora" && hasDispatchFare(booking)) {
+    fareLines.push(`Fare: ${formatCustomerFareEstimate(booking)}`);
+  }
+
   if (isPartnerWebsiteBooking(booking)) {
     const taxiDetails = taxiNumber
       ? `Taxi: ${truncateSmsField(taxiNumber, 20)}. Your driver will contact you when safe.`
@@ -3212,17 +3293,9 @@ function buildBookingConfirmedMessage(booking: BookingRecord, taxiNumber?: strin
         `Destination: ${truncateSmsField(booking.destination.label, 60)}`,
         `Pickup time: ${formatBookingTime(booking)}`,
         `Trip: ${formatReturnJobTripLabel(booking) ?? (booking.isReturn ? `Return; ${formatReturnTime(booking)}` : "One way")}`,
-        `Estimated ride fare: ${formatCustomerFareEstimate(booking)}`,
-        ...(booking.paymentMethod === "online" && typeof booking.paymentTotalCents === "number"
-          ? [
-              `Card surcharge (${booking.onlinePaymentSurchargePercent ?? 0}%): $${(
-                (booking.onlinePaymentSurchargeCents ?? 0) / 100
-              ).toFixed(2)}`,
-              `Authorized: $${(booking.paymentTotalCents / 100).toFixed(2)}`,
-            ]
-          : []),
+        ...fareLines,
         taxiDetails,
-        `Need help? Reply, call ${BUSINESS_PHONE_DISPLAY}, or email ${getBookingWebsite(booking).email}.`,
+        `Need help? Reply, call ${getBookingSupportPhone(booking)}, or email ${getBookingWebsite(booking).email}.`,
         getBookingWebsite(booking).label,
       ].join("\n"),
       640,
@@ -3242,20 +3315,12 @@ function buildBookingConfirmedMessage(booking: BookingRecord, taxiNumber?: strin
       `📍 Pickup: ${truncateSmsField(booking.pickup.label, 60)}`,
       `📍 Destination: ${truncateSmsField(booking.destination.label, 60)}`,
       `Trip: ${formatReturnJobTripLabel(booking) ?? (booking.isReturn ? `Return; ${formatReturnTime(booking)}` : "One way")}`,
-      `💲 Estimated ride fare: ${formatCustomerFareEstimate(booking)}`,
-      ...(booking.paymentMethod === "online" && typeof booking.paymentTotalCents === "number"
-        ? [
-            `Online card surcharge (${booking.onlinePaymentSurchargePercent ?? 0}%): $${(
-              (booking.onlinePaymentSurchargeCents ?? 0) / 100
-            ).toFixed(2)}`,
-            `Amount authorized online: $${(booking.paymentTotalCents / 100).toFixed(2)}`,
-          ]
-        : []),
+      ...fareLines,
       "",
       taxiLine,
       "",
       "Need assistance or booking your next ride?",
-      `📞 ${BUSINESS_PHONE_DISPLAY}`,
+      `📞 ${getBookingSupportPhone(booking)}`,
       "📱 Reply to this message",
       `📧 ${BUSINESS_EMAIL}`,
       `🌐 ${BUSINESS_WEBSITE}`,
@@ -3354,6 +3419,7 @@ function buildTaxiNumberUpdateMessage(taxiNumber: string) {
 
 function buildBookingReceivedMessage(booking: BookingRecord): string {
   if (isPartnerWebsiteBooking(booking)) {
+    const veloraFare = formatVeloraCustomerFare(booking);
     return readSmsMessage(
       [
         `Hi ${truncateSmsField(booking.contact.name, 60) || "there"},`,
@@ -3361,8 +3427,9 @@ function buildBookingReceivedMessage(booking: BookingRecord): string {
         `Pickup: ${truncateSmsField(booking.pickup.label, 60)}`,
         `Pickup time: ${formatBookingTime(booking)}`,
         `Trip: ${formatReturnJobTripLabel(booking) ?? (booking.isReturn ? `Return (${formatReturnTime(booking)})` : "One way")}`,
+        ...(veloraFare ? [`Estimated fare: ${veloraFare}`] : []),
         "We'll send your taxi details and ETA shortly.",
-        `Need help? Reply, call ${BUSINESS_PHONE_DISPLAY}, or email ${getBookingWebsite(booking).email}.`,
+        `Need help? Reply, call ${getBookingSupportPhone(booking)}, or email ${getBookingWebsite(booking).email}.`,
       ].join("\n"),
       640,
     );
@@ -3385,7 +3452,7 @@ function buildBookingCompletedMessage(booking: BookingRecord): string {
       [
         `Hi ${truncateSmsField(booking.contact.name, 60)},`,
         `${getBookingWebsite(booking).label} booking ${truncateSmsField(booking.displayId, 20)} is complete. Thank you for travelling with us.`,
-        `Need another ride? Reply, call ${BUSINESS_PHONE_DISPLAY}, or email ${getBookingWebsite(booking).email}.`,
+        `Need another ride? Reply, call ${getBookingSupportPhone(booking)}, or email ${getBookingWebsite(booking).email}.`,
       ].join("\n"),
       640,
     );
@@ -3397,7 +3464,7 @@ function buildBookingCompletedMessage(booking: BookingRecord): string {
       "",
       "Thank you for travelling with Northern Silver Taxi Sydney. We appreciate your business and look forward to serving you again.",
       "",
-      `Need another ride? Reply to this message or call ${BUSINESS_PHONE_DISPLAY}.`,
+      `Need another ride? Reply to this message or call ${getBookingSupportPhone(booking)}.`,
     ].join("\n"),
   );
 }
@@ -3409,7 +3476,7 @@ function buildBookingRejectedMessage(booking: BookingRecord): string {
         `Hi ${truncateSmsField(booking.contact.name, 60)},`,
         `We can't accept ${getBookingWebsite(booking).label} booking ${truncateSmsField(booking.displayId, 20)} for the requested pickup area.`,
         "Sorry for the inconvenience.",
-        `Need help? Reply, call ${BUSINESS_PHONE_DISPLAY}, or email ${getBookingWebsite(booking).email}.`,
+        `Need help? Reply, call ${getBookingSupportPhone(booking)}, or email ${getBookingWebsite(booking).email}.`,
       ].join("\n"),
       640,
     );
@@ -3435,7 +3502,7 @@ function buildBookingCancelledMessage(booking: BookingRecord): string {
       [
         `Hi ${truncateSmsField(booking.contact.name, 60)},`,
         `${getBookingWebsite(booking).label} booking ${truncateSmsField(booking.displayId, 20)} has been cancelled as requested.`,
-        `Need help or another booking? Reply or call ${BUSINESS_PHONE_DISPLAY}.`,
+        `Need help or another booking? Reply or call ${getBookingSupportPhone(booking)}.`,
       ].join("\n"),
       640,
     );
@@ -3459,13 +3526,15 @@ function buildBookingCancelledMessage(booking: BookingRecord): string {
 
 function buildTomorrowBookingMessage(booking: BookingRecord): string {
   if (isPartnerWebsiteBooking(booking)) {
+    const veloraFare = formatVeloraCustomerFare(booking);
     return readSmsMessage(
       [
         `Hi ${truncateSmsField(booking.contact.name, 60)},`,
         `${getBookingWebsite(booking).label} booking ${truncateSmsField(booking.displayId, 20)} is confirmed for tomorrow.`,
+        ...(veloraFare ? [`Fare: ${veloraFare}`] : []),
         `Pickup time: ${formatBookingTime(booking)}`,
         "Your driver should arrive about 15 minutes early. Taxi details will be sent about 1 hour before pickup.",
-        `Need help? Reply, call ${BUSINESS_PHONE_DISPLAY}, or email ${getBookingWebsite(booking).email}.`,
+        `Need help? Reply, call ${getBookingSupportPhone(booking)}, or email ${getBookingWebsite(booking).email}.`,
       ].join("\n"),
       640,
     );
@@ -3487,13 +3556,15 @@ function buildTomorrowBookingMessage(booking: BookingRecord): string {
 
 function buildFutureBookingMessage(booking: BookingRecord): string {
   if (isPartnerWebsiteBooking(booking)) {
+    const veloraFare = formatVeloraCustomerFare(booking);
     return readSmsMessage(
       [
         `Hi ${truncateSmsField(booking.contact.name, 60)},`,
         `${getBookingWebsite(booking).label} booking ${truncateSmsField(booking.displayId, 20)} is confirmed.`,
         `Pickup time: ${formatBookingTime(booking)}`,
+        ...(veloraFare ? [`Fare: ${veloraFare}`] : []),
         "Your driver should arrive about 15 minutes early. Taxi details will be sent about 1 hour before pickup.",
-        `Need help? Reply, call ${BUSINESS_PHONE_DISPLAY}, or email ${getBookingWebsite(booking).email}.`,
+        `Need help? Reply, call ${getBookingSupportPhone(booking)}, or email ${getBookingWebsite(booking).email}.`,
       ].join("\n"),
       640,
     );
@@ -3514,7 +3585,8 @@ function buildFutureBookingMessage(booking: BookingRecord): string {
 }
 
 /** Sent after an admin edit. Field limits keep four stops within the gateway's ceiling. */
-function buildBookingUpdatedMessage(booking: BookingRecord): string {
+function buildBookingUpdatedMessage(booking: BookingRecord, fareChanged: boolean): string {
+  const veloraFare = fareChanged ? formatVeloraCustomerFare(booking) : null;
   const tripLines = [
     `Pickup: ${truncateSmsField(booking.pickup.label, 50)}`,
     ...(booking.stops ?? []).map(
@@ -3524,7 +3596,10 @@ function buildBookingUpdatedMessage(booking: BookingRecord): string {
     `Pickup time: ${formatBookingTime(booking)}`,
     `Vehicle: ${truncateSmsField(booking.vehicle, 24)}`,
     `Passengers: ${booking.passengerCount}`,
-    `Fare: ${formatCustomerFareEstimate(booking)}`,
+    ...(veloraFare ? [`Fare: ${veloraFare}`] : []),
+    ...(booking.websiteId !== "velora" && (fareChanged || booking.websiteId === "airport_taxi" || booking.bookingSource === "call_booking")
+      ? [`Fare: ${formatCustomerFareEstimate(booking)}`]
+      : []),
   ];
 
   if (isPartnerWebsiteBooking(booking)) {
@@ -3533,7 +3608,7 @@ function buildBookingUpdatedMessage(booking: BookingRecord): string {
         `Hi ${truncateSmsField(booking.contact.name, 40) || "there"},`,
         `${getBookingWebsite(booking).label} booking ${truncateSmsField(booking.displayId, 20)} has been updated.`,
         ...tripLines,
-        `Need help? Reply, call ${BUSINESS_PHONE_DISPLAY}, or email ${getBookingWebsite(booking).email}.`,
+        `Need help? Reply, call ${getBookingSupportPhone(booking)}, or email ${getBookingWebsite(booking).email}.`,
       ].join("\n"),
       640,
     );
@@ -3547,7 +3622,7 @@ function buildBookingUpdatedMessage(booking: BookingRecord): string {
       "",
       ...tripLines,
       "",
-      `Need help? Reply to this message or call ${BUSINESS_PHONE_DISPLAY}.`,
+      `Need help? Reply to this message or call ${getBookingSupportPhone(booking)}.`,
       "",
       "Thank you for choosing Northern Silver Taxi Sydney.",
     ].join("\n"),
@@ -3584,7 +3659,7 @@ function buildBookingRefundMessage(booking: BookingRecord, amountCents: number):
       [
         `Hi ${truncateSmsField(booking.contact.name, 60)},`,
         `Your $${(amountCents / 100).toFixed(2)} refund for ${getBookingWebsite(booking).label} booking ${truncateSmsField(booking.displayId, 20)} has been processed to the original payment method.`,
-        `Need help? Reply, call ${BUSINESS_PHONE_DISPLAY}, or email ${getBookingWebsite(booking).email}.`,
+        `Need help? Reply, call ${getBookingSupportPhone(booking)}, or email ${getBookingWebsite(booking).email}.`,
       ].join("\n"),
       640,
     );
@@ -5381,10 +5456,228 @@ async function calculateBookingPricing(payload: BookingRequestPayload) {
   };
 }
 
+function readVeloraFareSettings(data: unknown): VeloraFareConfig {
+  const input = asObject(data, "Velora fare settings");
+  const fareMultiplier = readNumber(input.fareMultiplier, "Fare multiplier", MIN_FARE_MULTIPLIER, MAX_FARE_MULTIPLIER);
+  const eveningSurchargePercent = readNumber(input.eveningSurchargePercent, "Night surcharge", 0, 100);
+  const airportPickupToll = readNumber(input.airportPickupToll, "Airport pickup toll", 0, 100);
+  if (typeof input.eveningPricingEnabled !== "boolean" || !Number.isInteger(eveningSurchargePercent) ||
+      !isValidFareTime(input.eveningStartTime) || !isValidFareTime(input.eveningEndTime) ||
+      (input.eveningPricingEnabled && input.eveningStartTime === input.eveningEndTime)) {
+    throw new HttpsError("invalid-argument", "Check the night pricing percentage and hours.");
+  }
+  return {
+    fareMultiplier, eveningSurchargePercent, airportPickupToll,
+    eveningPricingEnabled: input.eveningPricingEnabled,
+    eveningStartTime: input.eveningStartTime,
+    eveningEndTime: input.eveningEndTime,
+  };
+}
+
+function veloraFareSettingsRef() {
+  return getDb().collection(VELORA_FARE_COLLECTION).doc(VELORA_FARE_DOCUMENT);
+}
+
+export const getVeloraFareSettings = onCall({ region: REGION }, async (request) => {
+  await assertAdmin(request.auth?.uid);
+  const settings = await veloraFareSettingsRef().get();
+  return settings.exists ? readVeloraFareSettings(settings.data()) : DEFAULT_VELORA_FARE;
+});
+
+export const updateVeloraFareSettings = onCall({ region: REGION }, async (request) => {
+  await assertAdmin(request.auth?.uid);
+  const config = readVeloraFareSettings(request.data);
+  await veloraFareSettingsRef().set({
+    ...config,
+    updatedBy: request.auth!.uid,
+    updatedAt: FieldValue.serverTimestamp(),
+  });
+  return config;
+});
+
+type VeloraFareTrip = Pick<BookingRequestPayload,
+  "pickup" | "destination" | "stops" | "scheduledAt" | "vehicle" | "passengerCount" |
+  "babySeat" | "airportDirection" | "airportTerminalId"
+>;
+
+function validateVeloraFareTrip(trip: VeloraFareTrip, now: Date) {
+  const capacity = Object.hasOwn(VELORA_VEHICLE_CAPACITY, trip.vehicle) ? VELORA_VEHICLE_CAPACITY[trip.vehicle] : 0;
+  if (trip.passengerCount > capacity) {
+    throw new HttpsError("invalid-argument", "Choose a vehicle with enough seats.");
+  }
+  const pickupTime = trip.scheduledAt ? parseSydneyDateTimeLocal(trip.scheduledAt) : now;
+  if (!pickupTime || pickupTime < now || pickupTime.getTime() > now.getTime() + MAX_BOOKING_WINDOW_MS) {
+    throw new HttpsError("invalid-argument", "Choose a future pickup within the next 90 days.");
+  }
+  return { pickupTime, airportDirection: validateAndDeriveAirport(trip) };
+}
+
+async function priceVeloraFareTrip(trip: VeloraFareTrip, timing: ReturnType<typeof validateVeloraFareTrip>) {
+  const [route, settings] = await Promise.all([
+    fetchRouteMetrics(trip.pickup, trip.stops, trip.destination, true),
+    veloraFareSettingsRef().get(),
+  ]);
+  const config = settings.exists ? readVeloraFareSettings(settings.data()) : DEFAULT_VELORA_FARE;
+  const fareBreakdown = calculateVeloraFare({
+    distanceKm: route.distanceKm, vehicle: trip.vehicle, passengerCount: trip.passengerCount,
+    babySeat: trip.babySeat, airportDirection: timing.airportDirection, airportTerminalId: trip.airportTerminalId,
+    minuteOfDay: getSydneyMinuteOfDay(timing.pickupTime), config,
+  });
+  return { route, fareBreakdown };
+}
+
+export const previewVeloraFare = onCall(
+  { region: REGION, secrets: [googleMapsServerApiKey] },
+  async (request) => {
+    const input = asObject(request.data, "fare preview");
+    const airportDirection = input.airportDirection ?? null;
+    if (airportDirection !== null && airportDirection !== "pickup" && airportDirection !== "dropoff") {
+      throw new HttpsError("invalid-argument", "airportDirection is invalid.");
+    }
+    const trip: VeloraFareTrip = {
+      pickup: readLocation(input.pickup, "pickup"),
+      destination: readLocation(input.destination, "destination"),
+      stops: readStops(input.stops),
+      scheduledAt: readBookingType(input.bookingType) === "later" ? readString(input.scheduledAt, "scheduledAt", 80) : null,
+      vehicle: readString(input.vehicle, "vehicle", 80),
+      passengerCount: readPassengerCount(input.passengerCount),
+      babySeat: input.babySeat === true,
+      airportDirection,
+      airportTerminalId: input.airportTerminalId == null ? null : readString(input.airportTerminalId, "airportTerminalId", 80),
+    };
+    const { route, fareBreakdown } = await priceVeloraFareTrip(trip, validateVeloraFareTrip(trip, new Date()));
+    const { calculatedFareCents, minimumAdjustmentCents, eveningSurchargeCents, airportPickupTollCents } = fareBreakdown;
+    return {
+      fareCents: fareBreakdown.finalFareCents,
+      routeDistanceKm: route.distanceKm,
+      routeDurationText: route.durationText,
+      fareBreakdown: { calculatedFareCents, minimumAdjustmentCents, eveningSurchargeCents, airportPickupTollCents },
+    };
+  },
+);
+
+export const submitVeloraBooking = onCall(
+  { region: REGION, secrets: [googleMapsServerApiKey, ...bookingEmailSecrets] },
+  async (request) => {
+    const input = asObject(request.data, "booking");
+    const requestId = readString(input.requestId, "Request ID", 36);
+    if (!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(requestId)) {
+      throw new HttpsError("invalid-argument", "Invalid booking request ID.");
+    }
+    const paymentMethod = input.paymentMethod;
+    if (paymentMethod !== "pay_to_driver" && paymentMethod !== "pay_card_to_driver" && paymentMethod !== "cabcharge") {
+      throw new HttpsError("invalid-argument", "Choose a payment preference.");
+    }
+
+    const bookingData = {
+      pickup: input.pickup, destination: input.destination, stops: input.stops,
+      bookingType: input.bookingType, scheduledAt: input.scheduledAt, vehicle: input.vehicle,
+      passengerCount: input.passengerCount, luggage: input.luggage, bookFullVehicle: input.bookFullVehicle,
+      babySeat: input.babySeat, airportDirection: input.airportDirection, airportTerminalId: input.airportTerminalId,
+      contact: input.contact, notes: input.notes, legalAccepted: input.legalAccepted,
+      fixedPrice: true, paymentMethod, websiteId: "velora",
+    };
+    const fingerprint = bookingRequestFingerprint(bookingData);
+    const bookingId = checkoutAttemptKey(`velora:${requestId}`);
+    const bookingRef = getDb().collection("bookings").doc(bookingId);
+    const attemptRef = getDb().collection("veloraBookingAttempts").doc(bookingId);
+    const previous = await attemptRef.get();
+    if (previous.exists) {
+      if (previous.get("fingerprint") !== fingerprint) {
+        throw new HttpsError("failed-precondition", "This request ID belongs to different trip details.");
+      }
+      return previous.get("receipt");
+    }
+
+    const { analyticsSessionId, ...payload } = readBookingPayload(bookingData);
+    void analyticsSessionId;
+    if (paymentMethod === "cabcharge" && payload.vehicle !== "Premium") {
+      throw new HttpsError("invalid-argument", "Cabcharge is available for First Class Sedan bookings.");
+    }
+    if (!payload.contact.phoneE164 || (payload.contact.email && !isValidContactEmail(payload.contact.email))) {
+      throw new HttpsError("invalid-argument", "Check your contact number and email.");
+    }
+    const createdAt = new Date();
+    const timing = validateVeloraFareTrip(payload, createdAt);
+    const { airportDirection } = timing;
+    if (payload.airportTerminalId && airportDirection === "pickup" && !/^Flight: \S/m.test(payload.notes)) {
+      throw new HttpsError("invalid-argument", "Enter your flight number.");
+    }
+
+    const { route, fareBreakdown: veloraFareBreakdown } = await priceVeloraFareTrip(payload, timing);
+    const cancelToken = createCustomerCancelToken();
+    const datePrefix = getDisplayDatePrefix();
+    const counterRef = getDb().collection("counters").doc("dailyBookingSequence");
+    const result = await getDb().runTransaction(async (transaction) => {
+      const attempt = await transaction.get(attemptRef);
+      if (attempt.exists) {
+        if (attempt.get("fingerprint") !== fingerprint) {
+          throw new HttpsError("failed-precondition", "This request ID belongs to different trip details.");
+        }
+        return { receipt: attempt.get("receipt"), booking: null };
+      }
+      const counter = await transaction.get(counterRef);
+      const sequence = counter.get("dateKey") === datePrefix ? (Number(counter.get("seq")) || 0) + 1 : 1;
+      const displayId = `${datePrefix}${String(sequence).padStart(2, "0")}`;
+      const receipt = {
+        bookingId, displayId, cancelToken, status: "pending" as const,
+        paymentStatus: "pay_to_driver" as const, paymentMethod,
+        fareCents: veloraFareBreakdown.finalFareCents,
+      };
+      const booking: BookingRecord = {
+        ...payload,
+        displayId,
+        status: receipt.status,
+        paymentStatus: receipt.paymentStatus,
+        airportDirection,
+        routeDistanceKm: route.distanceKm,
+        routeDistanceMeters: route.distanceMeters,
+        routeDurationText: route.durationText,
+        routeMetricsStatus: "calculated",
+        fare: veloraFareBreakdown.finalFareCents / 100,
+        amountCents: veloraFareBreakdown.finalFareCents,
+        rideFareCents: veloraFareBreakdown.finalFareCents,
+        currency: CURRENCY,
+        pricingVersion: "v2",
+        veloraFareBreakdown,
+        customerCancelToken: cancelToken,
+      };
+      const timestamp = Timestamp.fromDate(createdAt);
+      transaction.create(bookingRef, { ...booking, createdAt: timestamp, updatedAt: timestamp });
+      transaction.create(attemptRef, { fingerprint, receipt, createdAt: timestamp });
+      addInitialOperationalEventsToBatch(transaction, {
+        bookingId, paymentMethod, eventAt: createdAt,
+        amountCents: booking.amountCents, rideFareCents: booking.amountCents, currency: CURRENCY,
+      });
+      transaction.set(counterRef, { dateKey: datePrefix, seq: sequence, updatedAt: timestamp });
+      transaction.create(getDb().collection("bookingStatuses").doc(bookingId), {
+        status: receipt.status, paymentStatus: receipt.paymentStatus, updatedAt: timestamp,
+      });
+      const phone = getBookingSmsPhone(booking);
+      if (phone) {
+        const job = buildSmsJob(phone, buildBookingReceivedMessage(booking), "booking_status", null,
+          { id: bookingId, displayId }, { bookingStatus: "pending" });
+        transaction.create(getDb().collection("smsJobs").doc(`booking-status-${bookingId}-pending`),
+          { ...job, createdAt: timestamp, updatedAt: timestamp });
+      }
+      return { receipt, booking };
+    });
+
+    if (result.booking) {
+      await Promise.allSettled([
+        tryNotifyBookingRecipients(bookingId, result.booking),
+        trySendCustomerBookingEmail(bookingId, result.booking),
+      ]);
+    }
+    return result.receipt;
+  },
+);
+
 export const previewBookingPayment = onCall(
   { region: REGION, secrets: [googleMapsServerApiKey] },
   async (request) => {
     const payload = readBookingPayload(request.data);
+    if (payload.websiteId === "velora") throw new HttpsError("failed-precondition", "Velora accepts booking requests through its booking form.");
     const pricing = await calculateBookingPricing(payload);
 
     return {
@@ -5417,6 +5710,7 @@ export const updateFareSettings = onCall(
     // Northern. Each website owns a separate document, so a save can only ever
     // touch the website it names.
     const websiteId = readWebsiteId(asObject(request.data, "fare settings").websiteId);
+    if (websiteId === "velora") throw new HttpsError("invalid-argument", "Use Velora fare settings.");
     const fareConfig = readFareConfigUpdate(request.data);
 
     await getDb()
@@ -5525,7 +5819,7 @@ async function assertContactMessageRateLimit(ip: string) {
 }
 
 /**
- * Public contact-form endpoint for both websites.
+ * Public contact-form endpoint for the shared websites.
  *
  * Unauthenticated by design, like createBookingCheckout. The websiteId only tags
  * the enquiry with its origin; it grants nothing.
@@ -5661,6 +5955,7 @@ export const createBookingCheckout = onCall(
     const rawInput = asObject(request.data, "booking");
     const rawAttemptId = readString(rawInput.checkoutAttemptId, "checkoutAttemptId", 80);
     const rawWebsiteId = readWebsiteId(rawInput.websiteId);
+    if (rawWebsiteId === "velora") throw new HttpsError("failed-precondition", "Velora accepts booking requests through its booking form.");
     const requestFingerprint = bookingRequestFingerprint(rawInput);
     const attemptRef = getDb().collection("checkoutAttempts").doc(checkoutAttemptKey(rawAttemptId));
     try {
@@ -6959,7 +7254,7 @@ export const updateBookingDetails = onCall(
         ...bookingFareFields,
         ...(replacesQuote ? { fareEditedAt: now } : {}),
       };
-      const message = buildBookingUpdatedMessage(nextBooking);
+      const message = buildBookingUpdatedMessage(nextBooking, fareChanged);
       const displayId = booking.displayId || bookingId;
       const phone = notify.sms ? getBookingSmsPhone(nextBooking) : null;
       const riderPhone = notify.rider ? booking.riderPhone ?? null : null;

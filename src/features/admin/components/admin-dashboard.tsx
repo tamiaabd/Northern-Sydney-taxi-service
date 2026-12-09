@@ -115,6 +115,7 @@ import {
 import { AdminContentEditor } from "@/features/admin/components/admin-content-editor";
 import { AdminAnalytics } from "@/features/admin/components/admin-analytics";
 import { AdminFareControl } from "@/features/admin/components/admin-fare-control";
+import { AdminVeloraFareControl } from "@/features/admin/components/admin-velora-fare-control";
 import { WebsiteBadge } from "./website-badge";
 import { AdminMessages } from "@/features/admin/components/admin-messages";
 import { AdminArrivalForm } from "./admin-arrival-form";
@@ -230,9 +231,12 @@ type BookingHubView = "all" | "website" | "call" | "recipients";
 /** Website scope, independent of the status and call/website filters. */
 type WebsiteFilter = "all" | WebsiteId;
 
-const silverCabLinks = [
+const localWebsiteLinks = [
   { href: "https://silver-cab-sydney-2026.web.app/admin/content", label: "Silver Cab Sydney Content" },
   { href: "https://silver-cab-sydney-2026.web.app/admin/analytics", label: "Silver Cab Sydney Analytics" },
+  { href: "https://velorachauffeurhirecars.com.au/admin/content", label: "Velora Hire Cars Content" },
+  { href: "https://velorachauffeurhirecars.com.au/admin/analytics", label: "Velora Hire Cars Analytics" },
+  { href: "https://velorachauffeurhirecars.com.au/admin/legacy", label: "Velora Booking History" },
 ];
 
 const countdownStyles: Record<PickupCountdownTone, string> = {
@@ -1341,9 +1345,14 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
     const choice = await askNotificationChoice({
       title: `Mark this booking as ${statusLabels[status]}?`,
       contact: selectedBooking.contact,
-      note: selectedBooking.tripLeg
-        ? "Each trip of a return booking is messaged separately."
-        : undefined,
+      note: [
+        selectedBooking.tripLeg && "Each trip of a return booking is messaged separately.",
+        status === "accepted" &&
+          selectedBooking.websiteId !== "velora" &&
+          selectedBooking.fareEditedAt &&
+          selectedBooking.tripLeg !== "return" &&
+          "The selected messages will include the fare saved by dispatch.",
+      ].filter(Boolean).join(" "),
     });
     if (choice === null) return;
 
@@ -1656,11 +1665,11 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
             <Link href="/admin/profile" className="hidden h-10 w-10 items-center justify-center rounded-md text-navy transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:inline-flex" aria-label="Admin profile"><UserRound className="h-5 w-5" aria-hidden="true" /></Link>
           </div>
         </div>
-        {menuOpen && <nav className="viewport-menu border-t border-slate-200 bg-white px-4 py-3 shadow-lg xl:hidden" aria-label="Admin menu"><div className="mx-auto grid max-w-2xl grid-cols-2 gap-2">{adminDestinations.map((item) => { const Icon = item.icon; return <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-sm font-semibold text-navy transition-colors hover:bg-slate-50"><Icon className="h-4 w-4" aria-hidden="true" />{item.label}</Link>; })}</div><div className="mx-auto mt-3 max-w-2xl border-t border-slate-200 pt-3 lg:hidden"><p className="text-xs font-semibold text-slate-500">Requires a Silver Cab Sydney admin account.</p><div className="mt-2 grid grid-cols-2 gap-2">{silverCabLinks.map((item) => <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center rounded-md border border-slate-200 bg-white px-3 text-sm font-semibold text-navy transition-colors hover:bg-slate-50">{item.label}</a>)}</div></div></nav>}
+        {menuOpen && <nav className="viewport-menu border-t border-slate-200 bg-white px-4 py-3 shadow-lg xl:hidden" aria-label="Admin menu"><div className="mx-auto grid max-w-2xl grid-cols-2 gap-2">{adminDestinations.map((item) => { const Icon = item.icon; return <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-sm font-semibold text-navy transition-colors hover:bg-slate-50"><Icon className="h-4 w-4" aria-hidden="true" />{item.label}</Link>; })}</div><div className="mx-auto mt-3 max-w-2xl border-t border-slate-200 pt-3 lg:hidden"><p className="text-xs font-semibold text-slate-500">Use the admin account for the website you open.</p><div className="mt-2 grid grid-cols-2 gap-2">{localWebsiteLinks.map((item) => <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center rounded-md border border-slate-200 bg-white px-3 text-sm font-semibold text-navy transition-colors hover:bg-slate-50">{item.label}</a>)}</div></div></nav>}
       </header>
 
       {view === "home" && <AdminHome user={user} openBookingCount={openBookingCount} bookings={pagedBookings} today={today} nowMs={nowMs} />}
-      {view === "fare" && <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6"><AdminFareControl /></div>}
+      {view === "fare" && <div className="mx-auto max-w-7xl space-y-5 px-4 py-5 sm:px-6"><AdminFareControl /><AdminVeloraFareControl /></div>}
       {view === "calendar" && (
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
           {db ? (
@@ -1677,9 +1686,9 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
           )}
         </div>
       )}
-      <nav aria-label="Silver Cab Sydney website tools" className="mx-auto hidden max-w-7xl flex-wrap gap-4 px-4 pt-5 text-sm font-semibold text-navy sm:px-6 lg:flex">
-        {silverCabLinks.map((item) => <a key={item.href} className="underline" href={item.href}>{item.label}</a>)}
-        <span className="font-normal text-slate-500">Requires a Silver Cab Sydney admin account.</span>
+      <nav aria-label="Website admin tools" className="mx-auto hidden max-w-7xl flex-wrap gap-4 px-4 pt-5 text-sm font-semibold text-navy sm:px-6 lg:flex">
+        {localWebsiteLinks.map((item) => <a key={item.href} className="underline" href={item.href}>{item.label}</a>)}
+        <span className="font-normal text-slate-500">Use the admin account for the website you open.</span>
       </nav>
 
       {view === "messages" && <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6"><AdminMessages /></div>}
@@ -2174,6 +2183,30 @@ export function AdminDashboard({ view = "home" }: { view?: AdminPageView }) {
                       {getFareFacts(selectedBooking).map((fact) => <InfoBlock key={fact.label} {...fact} />)}
                     </div>
                   )}
+
+                  {selectedBooking.veloraFareBreakdown && (() => {
+                    const fare = selectedBooking.veloraFareBreakdown;
+                    const rows = [
+                      ["Calculated fare", fare.calculatedFareCents],
+                      ["Applicable minimum", fare.applicableMinimumFareCents],
+                      ["Minimum adjustment", fare.minimumAdjustmentCents],
+                      ["Night surcharge", fare.eveningSurchargeCents],
+                      ["Airport pickup toll", fare.airportPickupTollCents],
+                      ["Calculated total", fare.finalFareCents],
+                    ] as const;
+                    return (
+                      <section className="rounded-lg border border-slate-200 bg-white p-4">
+                        <h3 className="mb-2 text-sm font-bold text-navy">Velora fare breakdown</h3>
+                        <dl className="space-y-1 text-sm">
+                          {rows.map(([label, cents]) => (
+                            <div key={label} className="flex justify-between gap-3">
+                              <dt>{label}</dt><dd>{formatMoney(cents / 100, "AUD")}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </section>
+                    );
+                  })()}
 
                   {selectedBooking.fareBreakdown && (
                     <CollapsibleOnMobile
